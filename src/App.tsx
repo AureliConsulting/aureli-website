@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { getCalApi } from "@calcom/embed-react";
 import "./styles/App.css";
+import "./styles/home-premium.css";
 import { Footer } from "./components/Footer";
 import { Navbar } from "./components/Navbar";
 import { WorkflowModal } from "./components/WorkflowModal";
@@ -15,11 +16,26 @@ import { Home } from "./pages/Home";
 import { Services } from "./pages/Services";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) return;
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname]);
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function HashScroller() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = window.decodeURIComponent(hash.slice(1));
+    window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, [hash]);
 
   return null;
 }
@@ -92,6 +108,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <HashScroller />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path="/" element={<Home onOpenWorkflow={setModalWorkflow} />} />

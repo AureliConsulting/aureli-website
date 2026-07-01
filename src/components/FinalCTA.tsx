@@ -6,12 +6,12 @@ export function FinalCTA() {
       <div className="final-cta__glow" aria-hidden="true" />
       <div className="final-cta__inner">
         <h2 className="final-cta__title">
-          Build a predictable outbound system for your business
+          You are one system away from predictable pipeline.
         </h2>
         <p className="final-cta__subtitle">
-          Stop relying on inconsistent outreach and fragmented tools. We design
-          GTM infrastructure that turns outbound into a repeatable revenue
-          engine.
+          Book a GTM audit and we will map the outbound infrastructure your team
+          needs to source, enrich, contact, follow up, and book qualified
+          prospects.
         </p>
         <div className="hero-cta">
           <Link to="/contact" className="btn btn-primary btn-lg">

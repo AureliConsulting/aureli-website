@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
+import { FAQItem } from "../components/FAQItem";
 import { FinalCTA } from "../components/FinalCTA";
 import { Hero } from "../components/Hero";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { SectionHeader } from "../components/SectionHeader";
 import { ServiceCard } from "../components/ServiceCard";
 import { TrustStrip } from "../components/TrustStrip";
+import { faqs } from "../data/faqs";
 import { services } from "../data/services";
-import { proofBlocks, sampleOutcomes } from "../data/testimonials";
 import { workflows } from "../data/workflows";
 import type { WorkflowItem } from "../data/types";
 
@@ -14,16 +15,22 @@ interface HomeProps {
   onOpenWorkflow: (workflow: WorkflowItem) => void;
 }
 
-const homeSystems = [
-  "Outbound Email Infrastructure",
-  "LinkedIn Pipeline System",
-  "Lead Intelligence & Enrichment",
-  "Appointment Conversion System",
-  "CRM & Revenue Operations",
-  "Cold Calling Infrastructure",
-]
-  .map((title) => services.find((service) => service.title === title))
-  .filter((service): service is (typeof services)[number] => Boolean(service));
+const bottlenecks = [
+  "No more scattered lead lists.",
+  "No more manual follow-ups.",
+  "No more disconnected CRMs.",
+  "No more guessing which prospects are qualified.",
+  "No more outbound campaigns that die after one week.",
+];
+
+const proofCapabilities = [
+  "24/7 lead routing",
+  "Multi-channel outbound",
+  "CRM visibility",
+  "Automated follow-up",
+  "Lead enrichment",
+  "Appointment handoff",
+];
 
 export function Home({ onOpenWorkflow }: HomeProps) {
   return (
@@ -31,85 +38,87 @@ export function Home({ onOpenWorkflow }: HomeProps) {
       <Hero />
       <TrustStrip />
 
-      <div className="home-video-about-flow">
-        <section className="home-video-section" aria-label="Who we are video placeholder">
-          <div className="home-video-card">
-            <div className="home-video-card__poster" role="img" aria-label="Placeholder for Aureli who we are video">
-              <div className="home-video-card__mark">
-                <span>The</span>
-                <strong>System</strong>
-              </div>
-              <div className="home-video-card__copy">
-                <span>[ ] Who we are / what we do</span>
-                <p>
-                  Outbound systems are not static anymore. Pipeline needs
-                  sourcing, enrichment, outreach, CRM tracking, and booking
-                  working as one motion.
-                </p>
-              </div>
-              <button className="home-video-card__play" type="button" aria-label="Video placeholder">
-                Placeholder video
-              </button>
-            </div>
-          </div>
+      <main className="home-main">
+        <section className="home-statement" data-reveal>
+          <p>
+            Outbound is not a campaign. It is the infrastructure between your
+            market, your message, your CRM, and your calendar.
+          </p>
         </section>
 
-        <section className="home-about" id="about" data-reveal>
-          <div className="home-about__panel home-about__heading">
-            <span className="section__eyebrow">Brief about</span>
-            <h2>Aureli turns outbound motion into operating infrastructure.</h2>
-          </div>
-          <div className="home-about__panel home-about__copy">
-            <div className="home-about__video-dock" aria-hidden="true" />
-            <p>
-              Aureli designs and deploys the infrastructure behind modern
-              outbound - connecting lead sourcing, enrichment, outreach,
-              follow-ups, CRM tracking, and appointment booking into one
-              repeatable revenue engine.
-            </p>
-            <Link className="btn btn-ghost" to="/about">
-              Learn about Aureli
-            </Link>
-          </div>
-        </section>
-      </div>
-
-      <section className="philosophy" id="philosophy" data-reveal>
-        <p className="philosophy__text">
-          Outbound isn&apos;t a campaign.
-          <br />
-          It&apos;s <span className="philosophy__accent gradient-text">infrastructure</span>.
-        </p>
-      </section>
-
-      <main>
-        <section className="section pinned-section" id="services">
+        <section className="section home-systems pinned-section" id="systems">
           <div className="pinned-section__title" aria-hidden="true">
             Systems
           </div>
           <div className="pinned-section__content">
             <SectionHeader
-              eyebrow="What we build"
-              title="Core systems that power predictable pipeline"
-              subtitle="Each system is designed to remove operational bottlenecks and create a more consistent outbound process."
+              eyebrow="Expertise"
+              title="Systems we build"
+              subtitle="Aureli connects the pieces of outbound into a GTM engine your team can run, measure, and improve."
             />
             <div className="grid grid--systems">
-              {homeSystems.map((service) => (
+              {services.map((service) => (
                 <ServiceCard key={service.title} {...service} />
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section section--workflows pinned-section" id="workflows">
+        <section className="section home-bottlenecks" id="bottlenecks" data-reveal>
+          <div className="home-bottlenecks__copy">
+            <span className="section__eyebrow">Bottlenecks</span>
+            <h2>We solve the bottlenecks that kill outbound.</h2>
+            <ul>
+              {bottlenecks.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="outcome-card" aria-label="Example system outcome">
+            <span>Example system outcome</span>
+            <p>
+              Lead sourcing, enrichment, personalization, sending, reply
+              routing, and CRM updates connected into one workflow.
+            </p>
+            <Link className="btn btn-ghost" to="/#case-studies">
+              View system examples
+            </Link>
+          </aside>
+        </section>
+
+        <section className="section home-proof" id="proof">
+          <SectionHeader
+            eyebrow="Capabilities"
+            title="Proof without inflated performance claims"
+            subtitle="These are system capabilities, not invented client metrics."
+            centered
+          />
+          <div className="proof-grid" data-reveal>
+            {proofCapabilities.map((capability, index) => (
+              <article className="proof-card" key={capability}>
+                <span className="proof-card__label">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{capability}</h3>
+                <p>
+                  Built into the workflow so outbound activity can move through
+                  the right system stage without manual reconciliation.
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section home-case-studies pinned-section" id="case-studies">
           <div className="pinned-section__title" aria-hidden="true">
-            Showcase
+            Studies
           </div>
           <div className="pinned-section__content">
             <SectionHeader
-              eyebrow="Case study preview"
-              title="Systems showcase"
-              subtitle="Example workflow builds, framed around the operational problem solved and the system created."
+              eyebrow="System showcase"
+              title="Premium builds for outbound operations"
+              subtitle="Each card shows the operational problem, tools used, and example outcome. Open a card to inspect the workflow."
               centered
             />
             <div className="home-showcase-grid" role="list">
@@ -141,17 +150,20 @@ export function Home({ onOpenWorkflow }: HomeProps) {
                   <div className="home-showcase-card__body">
                     <span className="case-card__badge">{workflow.category}</span>
                     <h3>{workflow.title}</h3>
+                    <p>
+                      <strong>Problem solved:</strong> {workflow.problem}
+                    </p>
                     <div className="home-showcase-card__tools">
                       {workflow.toolsUsed.slice(0, 4).map((tool) => (
                         <span key={tool}>{tool}</span>
                       ))}
                     </div>
                     <p>
-                      <strong>Problem solved:</strong> {workflow.problem}
-                    </p>
-                    <p>
                       <strong>Outcome:</strong> {workflow.outcome}
                     </p>
+                    <button className="case-card__action" type="button">
+                      View system
+                    </button>
                   </div>
                 </article>
               ))}
@@ -159,43 +171,34 @@ export function Home({ onOpenWorkflow }: HomeProps) {
           </div>
         </section>
 
-        <section className="section section--alt pinned-section" id="process">
+        <section className="section home-process pinned-section" id="process">
           <div className="pinned-section__title" aria-hidden="true">
             Process
           </div>
           <div className="pinned-section__content">
             <SectionHeader
               eyebrow="How it works"
-              title="Deployment starts with the GTM motion"
-              subtitle="Every outbound system is built around your offer, ICP, sales process, and operational workflow."
+              title="Four steps from outbound chaos to GTM infrastructure."
+              subtitle="Every build starts with the actual revenue motion, then connects the tools, stages, automations, and handoffs around it."
             />
             <ProcessTimeline />
+            <Link className="btn btn-primary process-cta" to="/contact">
+              Book a GTM Audit
+            </Link>
           </div>
         </section>
 
-        <section className="section section--proof pinned-section" id="proof">
-          <div className="pinned-section__title" aria-hidden="true">
-            Proof
-          </div>
-          <div className="pinned-section__content">
-            <SectionHeader
-              eyebrow="Proof blocks"
-              title="Credibility without fake testimonials"
-              subtitle="Neutral proof areas describe what the systems include without inventing client metrics."
-            />
-            <div className="proof-pin" data-reveal>
-              <div className="proof-pin__track">
-                {[...proofBlocks, ...sampleOutcomes].map(({ title, detail }, index) => (
-                  <article className="proof-card" key={`${title}-${index}`}>
-                    <span className="proof-card__label">
-                      {index < proofBlocks.length ? "Proof block" : "Sample outcome"}
-                    </span>
-                    <h3>{title}</h3>
-                    <p>{detail}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
+        <section className="section faq" id="faq">
+          <SectionHeader
+            eyebrow="FAQ"
+            title="Questions before the GTM audit"
+            subtitle="Clear expectations before we map your outbound infrastructure."
+            centered
+          />
+          <div className="faq__list">
+            {faqs.map((faq) => (
+              <FAQItem key={faq.question} {...faq} />
+            ))}
           </div>
         </section>
       </main>

@@ -1,27 +1,32 @@
 export const faqs = [
   {
-    question: "How customized are the systems?",
+    question: "How fast can we launch?",
     answer:
-      "Every build is shaped around your offer, ICP, sales process, current tooling, and handoff requirements.",
+      "Timing depends on scope and access to tools. A focused outbound system usually starts with an audit, architecture review, and phased deployment plan.",
   },
   {
-    question: "Can these systems integrate with our existing CRM?",
+    question: "Can this work with our existing CRM?",
     answer:
       "Yes. Builds can connect with HubSpot, Salesforce, Pipedrive, Airtable, and custom CRM workflows.",
   },
   {
-    question: "Do you guarantee booked calls or revenue?",
+    question: "Do you only build cold email systems?",
     answer:
-      "No. Aureli does not publish unverified performance guarantees. We build the infrastructure, tracking, and operating system required to run outbound more consistently.",
+      "No. Cold email is one part of the infrastructure. Aureli also builds LinkedIn systems, lead sourcing, enrichment, CRM automation, booking flows, and appointment handoffs.",
   },
   {
-    question: "Is this done-for-you or collaborative?",
+    question: "Is this done-for-you?",
     answer:
       "Usually both. Aureli handles the infrastructure build while staying aligned with your team on messaging, ICP, compliance, and sales handoffs.",
   },
   {
-    question: "How fast can we launch?",
+    question: "What tools do you integrate with?",
     answer:
-      "Timing depends on scope and access to tools. A focused outbound system often starts with an audit, architecture review, and phased deployment plan.",
+      "Common builds involve Apollo, Clay, Instantly, Smartlead, HubSpot, Airtable, n8n, LinkedIn, Twilio, Cal.com, and similar GTM tools.",
+  },
+  {
+    question: "What happens during the GTM audit?",
+    answer:
+      "We map your offer, ICP, lead sources, outbound workflow, CRM handoffs, reporting gaps, and bottlenecks, then identify the infrastructure needed to run the motion reliably.",
   },
 ];

@@ -10,69 +10,63 @@ export const services = [
     num: "01",
     title: "Outbound Email Infrastructure",
     description:
-      "Cold email systems built around deliverability, sequence logic, reply handling, and CRM handoff.",
+      "Deliverability, domains, inboxes, sequences, reply handling, and CRM handoff built as one system.",
   },
   {
     num: "02",
     title: "LinkedIn Pipeline System",
     description:
-      "LinkedIn workflows designed to start conversations with decision-makers and route interest into booking.",
+      "Connection, conversation, qualification, and booking workflows for decision-maker outreach.",
   },
   {
     num: "03",
-    title: "Cold Calling Infrastructure",
-    description:
-      "Structured calling systems with scripts, qualification flows, tracking, and appointment-setting logic.",
-  },
-  {
-    num: "04",
-    title: "Handwritten Outreach Campaigns",
-    description:
-      "Offline outreach systems for high-value accounts, coordinated with digital follow-up and CRM tracking.",
-  },
-  {
-    num: "05",
     title: "Lead Intelligence & Enrichment",
     description:
       "Sourcing, enrichment, verification, scoring, and routing for prospects that match your ICP.",
   },
   {
-    num: "06",
+    num: "04",
     title: "Appointment Conversion System",
     description:
       "Booking, reminder, and follow-up workflows that move interested prospects into confirmed calls.",
   },
   {
-    num: "07",
+    num: "05",
     title: "CRM & Revenue Operations",
     description:
       "Pipeline tracking, automated updates, lead ownership, reporting, and revenue operations workflows.",
+  },
+  {
+    num: "06",
+    title: "Cold Calling Infrastructure",
+    description:
+      "Structured calling systems with scripts, qualification flows, tracking, and appointment-setting logic.",
   },
 ];
 
 export const processSteps = [
   {
     id: "01",
-    label: "GTM Audit & Mapping",
+    label: "Audit & Mapping",
     detail:
-      "We review your outbound process, offer, lead sources, tooling, handoffs, and conversion gaps.",
+      "We review your offer, ICP, lead sources, outbound workflow, CRM, and current bottlenecks.",
   },
   {
     id: "02",
-    label: "Infrastructure Buildout",
+    label: "System Architecture",
     detail:
-      "We configure workflows, outreach systems, integrations, CRM logic, and tracking architecture.",
+      "We design the flow across sourcing, enrichment, outreach, follow-up, booking, and reporting.",
   },
   {
     id: "03",
-    label: "Launch & Optimization",
+    label: "Build & Integrate",
     detail:
-      "After deployment, we monitor deliverability, reply handling, appointment flow, and operational friction.",
+      "We connect your tools, automate the workflow, and test the system with real pipeline data.",
   },
   {
     id: "04",
-    label: "Scale & Iterate",
+    label: "Launch & Optimize",
     detail:
-      "We refine targeting, sequences, reporting, and channel mix so the system can scale cleanly.",
+      "We monitor performance, fix leaks, improve routing, and scale the system.",
   },
 ];

@@ -7,6 +7,10 @@ interface ServiceCardProps {
 export function ServiceCard({ num, title, description }: ServiceCardProps) {
   return (
     <article className="card card--rise" data-aos="fade-up">
+      <span className="card__visual" aria-hidden="true">
+        <span />
+        <span />
+      </span>
       <span className="card__num" aria-hidden="true">
         {num}
       </span>

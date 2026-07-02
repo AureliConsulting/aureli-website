@@ -10,6 +10,11 @@ export function ProcessTimeline() {
             <h3>{label}</h3>
             <p>{detail}</p>
           </div>
+          <div className="timeline__mockup" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
         </div>
       ))}
     </div>

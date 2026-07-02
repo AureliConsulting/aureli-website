@@ -110,6 +110,103 @@ export function Home({ onOpenWorkflow }: HomeProps) {
           </div>
         </section>
 
+        <section className="section home-choose" id="why-aureli">
+          <SectionHeader
+            eyebrow="Why Aureli"
+            title="Why B2B teams choose Aureli"
+            subtitle="A premium outbound build should feel operationally calm: clear systems, connected tools, and clean handoffs."
+            centered
+          />
+
+          <div className="choose-mosaic" data-reveal>
+            <div className="choose-column choose-column--left">
+              <article className="choose-card choose-card--stat">
+                <div>
+                  <strong>6</strong>
+                  <span>core outbound systems</span>
+                </div>
+                <span className="choose-card__icon" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </article>
+
+              <article className="choose-card choose-card--planet">
+                <p>Outbound infrastructure built for teams that need pipeline motion, not scattered activity.</p>
+                <div className="choose-avatars" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              </article>
+
+              <article className="choose-card choose-card--flags" aria-label="Channels supported">
+                <span>Email</span>
+                <span>LinkedIn</span>
+                <span>Calls</span>
+              </article>
+            </div>
+
+            <article className="choose-card choose-card--media" aria-label="GTM infrastructure walkthrough">
+              <div className="choose-media__header">
+                <span className="choose-media__avatar" aria-hidden="true" />
+                <div>
+                  <strong>Aureli GTM Audit</strong>
+                  <span>Infrastructure walkthrough</span>
+                </div>
+              </div>
+              <div className="choose-media__screen">
+                <span />
+                <span />
+                <span />
+              </div>
+              <button className="choose-media__play" type="button" aria-label="Video placeholder">
+                <span aria-hidden="true" />
+              </button>
+            </article>
+
+            <div className="choose-column choose-column--right">
+              <article className="choose-card choose-card--stat choose-card--compact">
+                <div>
+                  <strong>10+</strong>
+                  <span>GTM tools connected</span>
+                </div>
+                <span className="choose-card__icon" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </article>
+
+              <article className="choose-card choose-card--chips">
+                {["Lead sourcing", "Enrichment", "Cold email", "LinkedIn", "CRM ops", "Booking", "Routing", "Reporting"].map((chip) => (
+                  <span key={chip}>{chip}</span>
+                ))}
+              </article>
+
+              <article className="choose-card choose-card--stat choose-card--compact">
+                <div>
+                  <strong>4</strong>
+                  <span>deployment stages</span>
+                </div>
+                <span className="choose-card__icon choose-card__icon--briefcase" aria-hidden="true">
+                  <span />
+                  <span />
+                </span>
+              </article>
+
+              <article className="choose-card choose-card--cta">
+                <p>Map your outbound system</p>
+                <Link className="btn btn-primary" to="/contact">
+                  Book a GTM Audit
+                </Link>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="section home-case-studies pinned-section" id="case-studies">
           <div className="pinned-section__title" aria-hidden="true">
             Studies

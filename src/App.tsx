@@ -10,6 +10,7 @@ import type { WorkflowItem } from "./data/types";
 import { useScrollEffects } from "./hooks/useScrollEffects";
 import { useTheme } from "./hooks/useTheme";
 import { About } from "./pages/About";
+import { BookAudit } from "./pages/BookAudit";
 import { CaseStudies } from "./pages/CaseStudies";
 import { Contact } from "./pages/Contact";
 import { Home } from "./pages/Home";
@@ -120,7 +121,8 @@ function App() {
         />
         <Route path="/projects/:projectId" element={<ProjectDetail />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact theme={theme} />} />
+        <Route path="/book" element={<BookAudit theme={theme} />} />
+        <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
       <WorkflowModal

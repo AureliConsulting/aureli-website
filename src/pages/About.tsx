@@ -75,7 +75,7 @@ export function About() {
             Bring your current outbound process, tools, and pipeline goals.
             Aureli will map the infrastructure gaps.
           </p>
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link to="/book" className="btn btn-primary btn-lg">
             Book GTM audit
           </Link>
         </div>

@@ -20,7 +20,7 @@ export function Hero() {
           engine.
         </p>
         <div className="hero-cta">
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/book" className="btn btn-primary">
             Book a GTM Audit
           </Link>
           <Link to="/#systems" className="btn btn-ghost btn-ghost--light">

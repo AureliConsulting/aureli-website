@@ -14,7 +14,7 @@ export function FinalCTA() {
           prospects.
         </p>
         <div className="hero-cta">
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link to="/book" className="btn btn-primary btn-lg">
             Book GTM Audit
           </Link>
           <Link to="/services" className="btn btn-ghost">

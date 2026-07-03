@@ -224,7 +224,7 @@ export function Home() {
 
               <article className="choose-card choose-card--cta">
                 <p>Map your outbound system</p>
-                <Link className="btn btn-primary" to="/contact">
+                <Link className="btn btn-primary" to="/book">
                   Book a GTM Audit
                 </Link>
               </article>
@@ -260,7 +260,7 @@ export function Home() {
               subtitle="Every build starts with the actual revenue motion, then connects the tools, stages, automations, and handoffs around it."
             />
             <ProcessTimeline />
-            <Link className="btn btn-primary process-cta" to="/contact">
+            <Link className="btn btn-primary process-cta" to="/book">
               Book a GTM Audit
             </Link>
           </div>

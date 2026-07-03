@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { bookingUrl, brandName, navLinks } from "../data/nav";
+import { brandName, navLinks } from "../data/nav";
 import type { Theme } from "../hooks/useTheme";
 
 interface NavbarProps {
@@ -97,9 +97,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 </svg>
               )}
             </button>
-            <a href={bookingUrl} className="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
+            <NavLink to="/book" className="btn btn-primary btn-sm">
               Book GTM audit
-            </a>
+            </NavLink>
           </div>
         </div>
       </div>

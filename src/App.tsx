@@ -13,6 +13,7 @@ import { About } from "./pages/About";
 import { CaseStudies } from "./pages/CaseStudies";
 import { Contact } from "./pages/Contact";
 import { Home } from "./pages/Home";
+import { ProjectDetail } from "./pages/ProjectDetail";
 import { Services } from "./pages/Services";
 
 function ScrollToTop() {
@@ -111,12 +112,13 @@ function App() {
       <HashScroller />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <Routes>
-        <Route path="/" element={<Home onOpenWorkflow={setModalWorkflow} />} />
+        <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
         <Route
           path="/case-studies"
           element={<CaseStudies onOpenWorkflow={setModalWorkflow} />}
         />
+        <Route path="/projects/:projectId" element={<ProjectDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact theme={theme} />} />
       </Routes>

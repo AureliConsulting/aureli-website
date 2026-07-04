@@ -23,10 +23,6 @@ export function CaseStudies({ onOpenWorkflow }: CaseStudiesProps) {
       <section className="page-hero">
         <div className="hero-gradient" aria-hidden="true" />
         <div className="hero-content" data-reveal>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span>Case Studies</span>
-          </div>
           <h1 className="hero-title">Example GTM systems and workflow builds.</h1>
           <p className="hero-subtitle">
             These are presented as example systems and sample outcomes, not

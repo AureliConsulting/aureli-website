@@ -10,7 +10,6 @@ export function ProjectDetail() {
     return (
       <main className="project-detail project-detail--missing">
         <section className="project-detail__hero">
-          <span className="section__eyebrow">Project not found</span>
           <h1>That project page does not exist.</h1>
           <Link className="btn btn-primary" to="/#case-studies">
             Back to projects
@@ -26,7 +25,6 @@ export function ProjectDetail() {
         <Link className="project-detail__back" to="/#case-studies">
           Back to projects
         </Link>
-        <span className="section__eyebrow">{workflow.category}</span>
         <h1>{workflow.title}</h1>
         <p>{workflow.longDesc}</p>
         <div className="project-detail__meta">
@@ -62,7 +60,7 @@ export function ProjectDetail() {
       </section>
 
       <section className="project-detail__tools">
-        <span className="section__eyebrow">Tools used</span>
+        <h2>Tools used</h2>
         <div>
           {workflow.toolsUsed.map((tool) => (
             <span className={`tech-badge ${getTechClass(tool)}`} key={tool}>

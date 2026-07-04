@@ -78,13 +78,6 @@ export function WorkflowModal({ workflow, onClose }: WorkflowModalProps) {
 
         {workflow && (
           <div>
-            <div
-              className={`section-eyebrow ${
-                workflow.categoryStyle === "n8n" ? "n8n-eyebrow" : "ai-eyebrow"
-              } modal-eyebrow`}
-            >
-              {workflow.category}
-            </div>
             <h2 className="modal-title" id="modal-title">
               {workflow.title}
             </h2>

@@ -9,10 +9,6 @@ export function Contact() {
       <section className="page-hero">
         <div className="hero-gradient" aria-hidden="true" />
         <div className="hero-content" data-reveal>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span>Contact Aureli</span>
-          </div>
           <h1 className="hero-title">Questions before we map your GTM system?</h1>
           <p className="hero-subtitle">
             Use this page for general contact details. If you are ready to book

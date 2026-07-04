@@ -14,10 +14,6 @@ export function Services() {
       <section className="page-hero">
         <div className="hero-gradient" aria-hidden="true" />
         <div className="hero-content" data-reveal>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span>GTM Systems / Services</span>
-          </div>
           <h1 className="hero-title">Most outbound problems are infrastructure problems.</h1>
           <p className="hero-subtitle">
             Aureli builds the systems behind outbound email, LinkedIn,

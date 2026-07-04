@@ -5,10 +5,10 @@ import { Hero } from "../components/Hero";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { ProjectCarousel } from "../components/ProjectCarousel";
 import { SectionHeader } from "../components/SectionHeader";
-import { ServiceCard } from "../components/ServiceCard";
+// import { ServiceCard } from "../components/ServiceCard";
 import { TrustStrip } from "../components/TrustStrip";
 import { faqs } from "../data/faqs";
-import { services } from "../data/services";
+// import { services } from "../data/services";
 import { workflows } from "../data/workflows";
 
 const bottlenecks = [
@@ -28,6 +28,24 @@ const proofCapabilities = [
   "Appointment handoff",
 ];
 
+const fitItems = [
+  "B2B service, SaaS, or product teams selling to a defined ICP.",
+  "Companies with a clear offer and enough market volume to support outbound.",
+  "Teams with deal values that justify personalized cold email systems.",
+  "Founders or sales teams ready to follow up, qualify, and book meetings.",
+  "Businesses that need sourcing, enrichment, sending, CRM, and reporting connected.",
+  "Operators who want outbound built as infrastructure, not a one-off campaign.",
+];
+
+const notFitItems = [
+  "Teams still testing product-market fit or changing the offer every week.",
+  "Companies with tiny addressable markets or no clear buying persona.",
+  "Low-ticket offers where custom outbound economics do not make sense.",
+  "Businesses without someone accountable for sales conversations.",
+  "Teams looking for scraped lists, spam volume, or inflated reply-rate claims.",
+  "Companies that are not ready to measure, maintain, and improve the system.",
+];
+
 export function Home() {
   return (
     <>
@@ -42,7 +60,7 @@ export function Home() {
           </p>
         </section>
 
-        <section className="section home-systems pinned-section" id="systems">
+        {/* <section className="section home-systems pinned-section" id="systems">
           <div className="pinned-section__title" aria-hidden="true">
             Systems
           </div>
@@ -58,7 +76,7 @@ export function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         <section
           className="section home-bottlenecks"
@@ -66,7 +84,6 @@ export function Home() {
           data-reveal
         >
           <div className="home-bottlenecks__copy">
-            <span className="section__eyebrow">Bottlenecks</span>
             <h2>We solve the bottlenecks that kill outbound.</h2>
             <ul>
               {bottlenecks.map((item) => (
@@ -118,7 +135,7 @@ export function Home() {
             centered
           />
 
-          <div className="choose-mosaic" data-reveal>
+          <div className="choose-mosaic choose-mosaic--without-media" data-reveal>
             <div className="choose-column choose-column--left">
               <article className="choose-card choose-card--stat">
                 <div>
@@ -155,7 +172,7 @@ export function Home() {
               </article>
             </div>
 
-            <article
+            {/* <article
               className="choose-card choose-card--media"
               aria-label="GTM infrastructure walkthrough"
             >
@@ -178,7 +195,7 @@ export function Home() {
               >
                 <span aria-hidden="true" />
               </button>
-            </article>
+            </article> */}
 
             <div className="choose-column choose-column--right">
               <article className="choose-card choose-card--stat choose-card--compact">
@@ -229,6 +246,35 @@ export function Home() {
                 </Link>
               </article>
             </div>
+          </div>
+        </section>
+
+        <section className="section home-fit" id="fit">
+          <SectionHeader
+            eyebrow="Fit"
+            title="Who Aureli is built for"
+            subtitle="Aureli is for B2B teams that are ready to turn cold email and GTM operations into a repeatable outbound system."
+            centered
+          />
+
+          <div className="fit-panels" data-reveal>
+            <article className="fit-panel fit-panel--for">
+              <h3>Who this is for</h3>
+              <ul>
+                {fitItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+
+            <article className="fit-panel fit-panel--not">
+              <h3>This is not for</h3>
+              <ul>
+                {notFitItems.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
           </div>
         </section>
 

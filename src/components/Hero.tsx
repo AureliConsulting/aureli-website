@@ -6,10 +6,6 @@ export function Hero() {
       <div className="hero-gradient" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
       <div className="hero-content" data-reveal>
-        <div className="hero-badge">
-          <span className="hero-badge-dot" />
-          <span>Outbound infrastructure for B2B teams</span>
-        </div>
         <h1 className="hero-title">
           We build outbound systems that turn prospecting into predictable
           pipeline.
@@ -23,8 +19,8 @@ export function Hero() {
           <Link to="/book" className="btn btn-primary">
             Book a GTM Audit
           </Link>
-          <Link to="/#systems" className="btn btn-ghost btn-ghost--light">
-            View Systems
+          <Link to="/#case-studies" className="btn btn-ghost btn-ghost--light">
+            View Case Studies
           </Link>
         </div>
       </div>

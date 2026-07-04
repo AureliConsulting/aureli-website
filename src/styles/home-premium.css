@@ -285,6 +285,7 @@ body {
 .home-systems,
 .home-proof,
 .home-choose,
+.home-fit,
 .home-case-studies,
 .home-process,
 .faq {
@@ -313,6 +314,13 @@ body {
     linear-gradient(180deg, #11110f 0%, #080807 100%);
 }
 
+.home-fit {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(122, 155, 132, 0.12), transparent 36rem),
+    radial-gradient(ellipse at 86% 18%, rgba(190, 70, 70, 0.08), transparent 34rem),
+    #070807;
+}
+
 .home-case-studies {
   overflow: hidden;
   background:
@@ -337,6 +345,8 @@ body {
 .home-proof > .proof-grid,
 .home-choose > .section-header,
 .home-choose > .choose-mosaic,
+.home-fit > .section-header,
+.home-fit > .fit-panels,
 .home-case-studies > .pinned-section__content,
 .home-process > .pinned-section__content,
 .faq > .section-header,
@@ -660,6 +670,11 @@ body {
   align-items: stretch;
 }
 
+.choose-mosaic--without-media {
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  max-width: 860px;
+}
+
 .choose-column {
   display: grid;
   gap: 1rem;
@@ -972,6 +987,112 @@ body {
   position: relative;
   z-index: 1;
   justify-self: center;
+}
+
+.fit-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.4rem);
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+}
+
+.fit-panel {
+  position: relative;
+  min-height: 520px;
+  padding: clamp(1.6rem, 3vw, 2.55rem);
+  overflow: hidden;
+  border: 1px solid rgba(245, 245, 242, 0.09);
+  border-radius: clamp(24px, 3vw, 36px);
+  background:
+    linear-gradient(180deg, rgba(245, 245, 242, 0.055), rgba(245, 245, 242, 0.025)),
+    rgba(8, 10, 9, 0.82);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(245, 245, 242, 0.055);
+}
+
+.fit-panel::before {
+  content: "";
+  position: absolute;
+  inset: auto -20% -36% 22%;
+  height: 58%;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.fit-panel--for::before {
+  background: radial-gradient(ellipse, rgba(122, 155, 132, 0.55), transparent 68%);
+}
+
+.fit-panel--not::before {
+  background: radial-gradient(ellipse, rgba(160, 85, 85, 0.38), transparent 70%);
+}
+
+.fit-panel h3 {
+  max-width: 12ch;
+  color: var(--color-off-white);
+  font-size: clamp(2.15rem, 4vw, 4.4rem);
+  line-height: 0.95;
+  font-weight: 780;
+  letter-spacing: 0;
+}
+
+.fit-panel ul {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.05rem;
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+  color: rgba(245, 245, 242, 0.8);
+}
+
+.fit-panel li {
+  position: relative;
+  padding-left: 2rem;
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  line-height: 1.45;
+}
+
+.fit-panel li::before,
+.fit-panel li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 15px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--color-sage);
+}
+
+.fit-panel--for li::before {
+  transform: translateY(1px) rotate(45deg);
+  width: 8px;
+}
+
+.fit-panel--for li::after {
+  left: 5px;
+  transform: rotate(-45deg);
+}
+
+.fit-panel--not li {
+  color: rgba(245, 245, 242, 0.6);
+}
+
+.fit-panel--not li::before,
+.fit-panel--not li::after {
+  top: 0.73em;
+  background: #c46262;
+}
+
+.fit-panel--not li::before {
+  transform: rotate(45deg);
+}
+
+.fit-panel--not li::after {
+  transform: rotate(-45deg);
 }
 
 .project-carousel {
@@ -1625,7 +1746,7 @@ body {
 }
 
 .project-detail__grid span,
-.project-detail__tools > span {
+.project-detail__tools h2 {
   color: var(--color-sage);
   font-size: 0.72rem;
   font-weight: 760;
@@ -1892,6 +2013,7 @@ body {
   .home-systems,
   .home-proof,
   .home-choose,
+  .home-fit,
   .home-case-studies,
   .home-process,
   .faq {
@@ -1915,6 +2037,7 @@ body {
 
   .grid--systems,
   .home-showcase-grid,
+  .fit-panels,
   .proof-grid,
   .home-bottlenecks__copy ul,
   .project-detail__grid {
@@ -1973,6 +2096,15 @@ body {
 
   .choose-card--flags {
     overflow-x: auto;
+  }
+
+  .fit-panel {
+    min-height: auto;
+    border-radius: 24px;
+  }
+
+  .fit-panel h3 {
+    max-width: 13ch;
   }
 
   .grid--systems .card,

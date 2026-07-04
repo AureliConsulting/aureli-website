@@ -16,10 +16,6 @@ export function About() {
       <section className="page-hero">
         <div className="hero-gradient" aria-hidden="true" />
         <div className="hero-content" data-reveal>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span>About Aureli</span>
-          </div>
           <h1 className="hero-title">A GTM infrastructure agency for outbound teams.</h1>
           <p className="hero-subtitle">
             Aureli builds the operating layer behind outbound: sourcing,

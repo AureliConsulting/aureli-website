@@ -15,10 +15,6 @@ export function BookAudit({ theme }: BookAuditProps) {
       <section className="page-hero">
         <div className="hero-gradient" aria-hidden="true" />
         <div className="hero-content" data-reveal>
-          <div className="hero-badge">
-            <span className="hero-badge-dot" />
-            <span>Book a GTM audit</span>
-          </div>
           <h1 className="hero-title">Map the outbound system your pipeline needs.</h1>
           <p className="hero-subtitle">
             The audit reviews your current GTM motion, tooling, handoffs, and

@@ -5,9 +5,9 @@ body {
 }
 
 .home-main {
-  max-width: 1480px;
-  gap: clamp(5.5rem, 11vw, 10rem);
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(5rem, 10vw, 8rem);
+  max-width: none;
+  gap: 0;
+  padding: clamp(4.5rem, 8vw, 7rem) 0 0;
 }
 
 .btn {
@@ -264,7 +264,8 @@ body {
 
 .home-statement {
   max-width: 1180px;
-  margin: 0 auto;
+  margin: 0 auto clamp(5.5rem, 11vw, 10rem);
+  padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
 .home-statement p {
@@ -287,15 +288,61 @@ body {
 .home-case-studies,
 .home-process,
 .faq {
-  padding: clamp(2rem, 4vw, 3.25rem);
-  border: 1px solid rgba(245, 245, 242, 0.07);
-  border-radius: clamp(26px, 4vw, 44px);
+  width: 100%;
+  padding: clamp(5rem, 9vw, 8.5rem) clamp(1rem, 4vw, 3rem);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.home-systems {
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(122, 155, 132, 0.11), transparent 42rem),
-    rgba(9, 10, 10, 0.66);
-  box-shadow:
-    0 28px 100px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(245, 245, 242, 0.035);
+    radial-gradient(ellipse at 18% 8%, rgba(122, 155, 132, 0.14), transparent 38rem),
+    linear-gradient(180deg, #0b100e 0%, #080a09 100%);
+}
+
+.home-proof {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(245, 245, 242, 0.055), transparent 34rem),
+    #050505;
+}
+
+.home-choose {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 155, 132, 0.08), transparent 44rem),
+    linear-gradient(180deg, #11110f 0%, #080807 100%);
+}
+
+.home-case-studies {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(122, 155, 132, 0.1), transparent 46rem),
+    #030303;
+}
+
+.home-process {
+  background:
+    radial-gradient(ellipse at 16% 12%, rgba(245, 245, 242, 0.055), transparent 34rem),
+    linear-gradient(180deg, #0e1010 0%, #070808 100%);
+}
+
+.faq {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 155, 132, 0.09), transparent 40rem),
+    #050706;
+}
+
+.home-systems > .pinned-section__content,
+.home-proof > .section-header,
+.home-proof > .proof-grid,
+.home-choose > .section-header,
+.home-choose > .choose-mosaic,
+.home-case-studies > .pinned-section__content,
+.home-process > .pinned-section__content,
+.faq > .section-header,
+.faq > .faq__list {
+  width: min(1180px, 100%);
+  margin-inline: auto;
 }
 
 .section__eyebrow,
@@ -449,6 +496,8 @@ body {
 }
 
 .home-bottlenecks {
+  width: min(1180px, calc(100% - 2rem));
+  margin: clamp(5rem, 9vw, 8rem) auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(330px, 0.56fr);
   gap: clamp(1rem, 3vw, 1.35rem);
@@ -926,8 +975,9 @@ body {
 }
 
 .project-carousel {
-  --project-card-width: clamp(330px, 36vw, 560px);
-  --project-gap: clamp(1rem, 2.4vw, 2rem);
+  --project-card-width: clamp(300px, 30vw, 460px);
+  --project-gap: clamp(1rem, 2vw, 1.6rem);
+  --project-side-space: max(1rem, calc((100vw - var(--project-card-width)) / 2));
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
@@ -936,7 +986,7 @@ body {
 }
 
 .project-carousel__topline {
-  width: min(1040px, calc(100vw - 2rem));
+  width: min(1180px, calc(100vw - 2rem));
   margin: 0 auto clamp(1.15rem, 2vw, 1.8rem);
   display: flex;
   align-items: center;
@@ -981,25 +1031,36 @@ body {
   transform: translateY(-1px);
 }
 
+.project-carousel__viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-inline: var(--project-side-space);
+}
+
 .project-carousel__track {
   display: flex;
   align-items: stretch;
-  gap: var(--project-gap);
   width: max-content;
-  padding: 0 max(1rem, calc((100vw - 1040px) / 2));
-  transform: translate3d(
-    calc(var(--active-index) * -1 * (var(--project-card-width) + var(--project-gap))),
-    0,
-    0
-  );
-  transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.project-carousel__track.is-static {
+  transform: translate3d(0, 0, 0);
+}
+
+.project-carousel__group {
+  display: flex;
+  align-items: stretch;
+  gap: var(--project-gap);
+  padding-right: var(--project-gap);
 }
 
 .project-tile {
   position: relative;
   isolation: isolate;
   flex: 0 0 var(--project-card-width);
-  min-height: clamp(300px, 26vw, 420px);
+  min-height: clamp(300px, 25vw, 400px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1115,7 +1176,7 @@ body {
 .project-tile h3 {
   max-width: 10ch;
   color: #fff;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.1vw, 4.5rem);
   line-height: 0.92;
   font-weight: 700;
@@ -1687,7 +1748,6 @@ body {
   .grid--systems .card,
   .proof-card,
   .home-showcase-card,
-  .project-carousel__track,
   .project-tile,
   .btn {
     transition: none;
@@ -1825,8 +1885,8 @@ body {
   }
 
   .home-main {
-    gap: 5rem;
-    padding: 4rem 1rem 5rem;
+    gap: 0;
+    padding: 4rem 0 0;
   }
 
   .home-systems,
@@ -1834,7 +1894,11 @@ body {
   .home-choose,
   .home-case-studies,
   .home-process,
-  .faq,
+  .faq {
+    border-radius: 0;
+    padding: 4rem 1rem;
+  }
+
   .home-bottlenecks__copy,
   .outcome-card {
     border-radius: 26px;
@@ -1860,6 +1924,7 @@ body {
   .project-carousel {
     --project-card-width: min(82vw, 390px);
     --project-gap: 0.9rem;
+    --project-side-space: max(1rem, calc((100vw - var(--project-card-width)) / 2));
   }
 
   .project-carousel__topline {

@@ -20,8 +20,8 @@ export function ProjectDetail() {
   }
 
   return (
-    <main className="project-detail">
-      <section className="project-detail__hero">
+    <main className="project-detail" data-animate-detail>
+      <section className="project-detail__hero" data-animate-detail-block>
         <Link className="project-detail__back" to="/#case-studies">
           Back to projects
         </Link>
@@ -35,35 +35,39 @@ export function ProjectDetail() {
         </div>
       </section>
 
-      <section className="project-detail__grid">
-        <article>
+      <section className="project-detail__grid" data-animate-stagger>
+        <article data-animate-card>
           <span>Problem</span>
           <p>{workflow.problem}</p>
         </article>
-        <article>
+        <article data-animate-card>
           <span>System built</span>
           <p>{workflow.systemBuilt}</p>
         </article>
-        <article>
+        <article data-animate-card>
           <span>Outcome</span>
           <p>{workflow.outcome}</p>
         </article>
       </section>
 
-      <section className="project-detail__flow" aria-label="Project workflow">
+      <section className="project-detail__flow" data-animate-stagger aria-label="Project workflow">
         {workflow.nodes.map((node, index) => (
-          <div className={`project-detail__node project-detail__node--${node.type}`} key={`${node.label}-${index}`}>
+          <div
+            className={`project-detail__node project-detail__node--${node.type}`}
+            data-animate-node
+            key={`${node.label}-${index}`}
+          >
             <span>{String(index + 1).padStart(2, "0")}</span>
             <strong>{node.label}</strong>
           </div>
         ))}
       </section>
 
-      <section className="project-detail__tools">
+      <section className="project-detail__tools" data-animate-stagger>
         <h2>Tools used</h2>
         <div>
           {workflow.toolsUsed.map((tool) => (
-            <span className={`tech-badge ${getTechClass(tool)}`} key={tool}>
+            <span className={`tech-badge ${getTechClass(tool)}`} data-animate-node key={tool}>
               {tool}
             </span>
           ))}

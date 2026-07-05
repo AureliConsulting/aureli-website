@@ -25,6 +25,7 @@ export function WorkflowCard({ workflow, onOpen }: WorkflowCardProps) {
       aria-label={`${workflow.title}. Open case study details.`}
       onClick={open}
       onKeyDown={onKeyDown}
+      data-animate-card
       data-aos="fade-up"
     >
       <div className="card-header">

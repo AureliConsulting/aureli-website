@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
+
+const heroPipeline = ["Source", "Enrich", "Send", "Reply", "Book", "CRM"];
 
 export function Hero() {
   return (
@@ -23,6 +26,19 @@ export function Hero() {
             View Case Studies
           </Link>
         </div>
+      </div>
+      <div className="hero-pipeline" data-animate-flow aria-hidden="true">
+        <div className="hero-pipeline__line" />
+        {heroPipeline.map((step, index) => (
+          <div
+            className="hero-pipeline__node"
+            style={{ "--flow-index": index } as CSSProperties}
+            key={step}
+          >
+            <span className="hero-pipeline__dot" />
+            <span>{step}</span>
+          </div>
+        ))}
       </div>
       <div className="scroll-indicator" aria-hidden="true">
         <div className="scroll-line" />

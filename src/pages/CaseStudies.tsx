@@ -56,7 +56,12 @@ export function CaseStudies({ onOpenWorkflow }: CaseStudiesProps) {
                 </button>
               ))}
             </div>
-            <div className="workflow-grid" role="list">
+            <div
+              className="workflow-grid"
+              data-animate-stagger
+              key={activeFilter}
+              role="list"
+            >
               {filteredWorkflows.map((workflow) => (
                 <WorkflowCard key={workflow.id} workflow={workflow} onOpen={onOpenWorkflow} />
               ))}

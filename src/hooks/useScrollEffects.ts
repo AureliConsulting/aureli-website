@@ -176,6 +176,111 @@ export function useScrollEffects(theme: Theme, routeKey = "") {
           yoyo: true,
         });
       });
+
+      const heroPipeline = document.querySelector<HTMLElement>("[data-animate-flow]");
+      if (heroPipeline) {
+        gsap.fromTo(
+          heroPipeline.querySelectorAll<HTMLElement>(".hero-pipeline__node"),
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.07,
+            ease: "power3.out",
+            delay: 0.25,
+          },
+        );
+      }
+
+      document.querySelectorAll<HTMLElement>("[data-animate-timeline]").forEach((timeline) => {
+        gsap.fromTo(
+          timeline,
+          { "--timeline-progress": "0%" },
+          {
+            "--timeline-progress": "100%",
+            ease: "none",
+            scrollTrigger: {
+              trigger: timeline,
+              start: "top 78%",
+              end: "bottom 56%",
+              scrub: 0.8,
+            },
+          },
+        );
+
+        timeline.querySelectorAll<HTMLElement>(".timeline__step").forEach((step) => {
+          ScrollTrigger.create({
+            trigger: step,
+            start: "top 72%",
+            end: "bottom 42%",
+            toggleClass: { targets: step, className: "is-active" },
+          });
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>(".fit-panel li").forEach((item, index) => {
+        gsap.fromTo(
+          item,
+          { "--marker-progress": 0 },
+          {
+            "--marker-progress": 1,
+            duration: 0.42,
+            delay: index * 0.035,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 88%",
+              toggleActions: "play none none none",
+            },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-animate-stagger]").forEach((container) => {
+        if (container.closest(".workflow-modal")) return;
+
+        const targets = container.querySelectorAll<HTMLElement>(
+          "[data-animate-card], [data-animate-node]",
+        );
+        if (!targets.length) return;
+
+        gsap.fromTo(
+          targets,
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.58,
+            stagger: 0.055,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: container,
+              start: "top 86%",
+              toggleActions: "play none none none",
+            },
+          },
+        );
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-animate-detail-block]").forEach((block) => {
+        gsap.fromTo(
+          block.children,
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: block,
+              start: "top 82%",
+              toggleActions: "play none none none",
+            },
+          },
+        );
+      });
     });
 
     const onResize = () => ScrollTrigger.refresh();

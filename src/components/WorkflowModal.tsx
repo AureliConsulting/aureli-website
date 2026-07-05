@@ -62,7 +62,7 @@ export function WorkflowModal({ workflow, onClose }: WorkflowModalProps) {
       onClose={close}
     >
       <div className="modal-backdrop" onClick={close} />
-      <div className="modal-panel">
+      <div className="modal-panel" data-animate-modal>
         <button
           ref={closeButtonRef}
           className="modal-close"
@@ -82,12 +82,14 @@ export function WorkflowModal({ workflow, onClose }: WorkflowModalProps) {
               {workflow.title}
             </h2>
 
-            <div className="modal-flow" aria-label="Pipeline steps">
+            <div className="modal-flow" data-animate-stagger aria-label="Pipeline steps">
               {workflow.nodes.map((node, i) => (
                 <Fragment key={`${node.label}-${i}`}>
-                  <span className={`flow-node flow-node--${node.type}`}>{node.label}</span>
+                  <span className={`flow-node flow-node--${node.type}`} data-animate-node>
+                    {node.label}
+                  </span>
                   {i < workflow.nodes.length - 1 && (
-                    <span className="flow-arrow" aria-hidden="true">
+                    <span className="flow-arrow" data-animate-node aria-hidden="true">
                       -&gt;
                     </span>
                   )}
@@ -136,29 +138,29 @@ export function WorkflowModal({ workflow, onClose }: WorkflowModalProps) {
               </div>
             </div>
 
-            <div className="modal-stats-row">
-              <div className="modal-stat">
+            <div className="modal-stats-row" data-animate-stagger>
+              <div className="modal-stat" data-animate-node>
                 <span className="modal-stat-val">{workflow.stepsCount}</span>
                 <span className="modal-stat-lbl">Steps</span>
               </div>
-              <div className="modal-stat">
+              <div className="modal-stat" data-animate-node>
                 <span className="modal-stat-val">{workflow.complexity}%</span>
                 <span className="modal-stat-lbl">Complexity</span>
               </div>
-              <div className="modal-stat">
+              <div className="modal-stat" data-animate-node>
                 <span className="modal-stat-val">{workflow.triggerType}</span>
                 <span className="modal-stat-lbl">Trigger</span>
               </div>
-              <div className="modal-stat">
+              <div className="modal-stat" data-animate-node>
                 <span className="modal-stat-val">{getStatusLabel(workflow.status)}</span>
                 <span className="modal-stat-lbl">Status</span>
               </div>
             </div>
 
             <p className="modal-section-title">Tools used</p>
-            <div className="modal-tech">
+            <div className="modal-tech" data-animate-stagger>
               {workflow.toolsUsed.map((tech) => (
-                <span key={tech} className={`tech-badge ${getTechClass(tech)}`}>
+                <span key={tech} className={`tech-badge ${getTechClass(tech)}`} data-animate-node>
                   {tech}
                 </span>
               ))}

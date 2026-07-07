@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
+// import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
-const heroPipeline = ["Source", "Enrich", "Send", "Reply", "Book", "CRM"];
+// const heroPipeline = ["Source", "Enrich", "Send", "Reply", "Book", "CRM"];
 
 export function Hero() {
   return (
@@ -27,7 +27,7 @@ export function Hero() {
           </Link>
         </div>
       </div>
-      <div className="hero-pipeline" data-animate-flow aria-hidden="true">
+      {/* <div className="hero-pipeline" data-animate-flow aria-hidden="true">
         <div className="hero-pipeline__line" />
         {heroPipeline.map((step, index) => (
           <div
@@ -39,7 +39,7 @@ export function Hero() {
             <span>{step}</span>
           </div>
         ))}
-      </div>
+      </div> */}
       <div className="scroll-indicator" aria-hidden="true">
         <div className="scroll-line" />
       </div>

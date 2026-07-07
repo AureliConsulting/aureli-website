@@ -12,7 +12,7 @@ import { useTheme } from "./hooks/useTheme";
 import { About } from "./pages/About";
 import { BookAudit } from "./pages/BookAudit";
 import { CaseStudies } from "./pages/CaseStudies";
-import { Contact } from "./pages/Contact";
+// import { Contact } from "./pages/Contact";
 import { Home } from "./pages/Home";
 import { ProjectDetail } from "./pages/ProjectDetail";
 import { Services } from "./pages/Services";
@@ -122,7 +122,7 @@ function App() {
         <Route path="/projects/:projectId" element={<ProjectDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/book" element={<BookAudit theme={theme} />} />
-        <Route path="/contact" element={<Contact />} />
+        {/* <Route path="/contact" element={<Contact />} /> */}
       </Routes>
       <Footer />
       <WorkflowModal

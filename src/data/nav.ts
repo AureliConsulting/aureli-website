@@ -3,7 +3,7 @@ export const navLinks = [
   { label: "Case Studies", href: "/#case-studies" },
   { label: "Process", href: "/#process" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Contact", href: "/contact" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 export const brandName = "Aureli";

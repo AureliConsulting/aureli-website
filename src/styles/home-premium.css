@@ -307,6 +307,172 @@ body {
   animation-delay: calc(var(--flow-index) * 240ms);
 }
 
+.home-video-about-flow {
+  position: relative;
+  min-height: 210svh;
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(122, 155, 132, 0.13), transparent 42rem),
+    #050505;
+  border-bottom: 1px solid rgba(245, 245, 242, 0.08);
+}
+
+.home-video-section {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: clamp(5.6rem, 8vw, 6.8rem) clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+}
+
+.home-video-stage {
+  position: relative;
+  width: min(1280px, calc(100vw - 5rem), 150svh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  flex: none;
+}
+
+.home-video-card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  border: 1px solid rgba(245, 245, 242, 0.12);
+  border-radius: 20px;
+  background: #070a09;
+  box-shadow:
+    0 34px 110px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(122, 155, 132, 0.035);
+  transform-origin: left center;
+  will-change: transform, border-radius;
+}
+
+.home-video-card__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(74, 113, 158, 0.18), transparent 30rem),
+    linear-gradient(145deg, #09100d, #080b0b 58%, #0b1114);
+}
+
+.home-video-card__poster {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.home-video-card__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 4;
+  width: clamp(48px, 7vw, 76px);
+  height: clamp(48px, 7vw, 76px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(245, 245, 242, 0.16);
+  border-radius: 50%;
+  background: rgba(8, 10, 10, 0.82);
+  color: #fff;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.48);
+  transform: translate(-50%, -50%);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.home-video-card__play span {
+  width: 0;
+  height: 0;
+  margin-left: 5%;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid currentColor;
+}
+
+.home-video-card__controls {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 2rem);
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(0.8rem, 1.5vw, 1.2rem);
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(245, 245, 242, 0.58);
+  font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+}
+
+.home-video-card__controls > i {
+  position: relative;
+  height: 2px;
+  background: rgba(245, 245, 242, 0.2);
+}
+
+.home-video-card__controls > i span {
+  display: block;
+  width: 26%;
+  height: 100%;
+  background: var(--color-sage);
+}
+
+.home-video-summary {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: auto;
+  z-index: 3;
+  width: 46%;
+  min-width: 0;
+  transform: translateY(-50%);
+}
+
+.home-video-summary h1 {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  color: var(--color-off-white);
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.25vw, 3.5rem);
+  font-weight: 760;
+  line-height: 1.02;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.home-video-summary h1 span {
+  color: var(--color-sage);
+}
+
+.home-video-summary p {
+  width: 100%;
+  max-width: 38rem;
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+  color: rgba(245, 245, 242, 0.62);
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.home-video-summary .hero-cta {
+  justify-content: flex-start;
+  margin-top: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
 .trust-strip {
   padding: 1.2rem 0 1.35rem;
   background: #050505;
@@ -1327,6 +1493,7 @@ body {
 .project-tile {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
   flex: 0 0 var(--project-card-width);
   min-height: clamp(300px, 25vw, 400px);
   display: flex;
@@ -1444,13 +1611,18 @@ body {
 }
 
 .project-tile h3 {
-  max-width: 10ch;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   color: #fff;
   font-family: var(--font-heading);
-  font-size: clamp(2.4rem, 4.1vw, 4.5rem);
-  line-height: 0.92;
+  font-size: clamp(2.25rem, 3.3vw, 3.35rem);
+  font-size: clamp(2.25rem, 11cqw, 3.35rem);
+  line-height: 0.94;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.24);
 }
 
@@ -2110,6 +2282,40 @@ body {
   .btn {
     transition: none;
   }
+
+  .home-video-about-flow {
+    min-height: 0;
+  }
+
+  .home-video-section {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding-top: 7rem;
+  }
+
+  .home-video-stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .home-video-card,
+  .home-video-summary {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .home-video-card {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (max-width: 1180px) {
@@ -2242,6 +2448,59 @@ body {
     justify-content: center;
   }
 
+  .home-video-about-flow {
+    min-height: 0;
+  }
+
+  .home-video-section {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 0;
+    display: block;
+    padding: 6.6rem 1rem 3.5rem;
+    overflow: visible;
+  }
+
+  .home-video-stage {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    display: grid;
+    gap: 2rem;
+  }
+
+  .home-video-card {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    transform: none;
+  }
+
+  .home-video-card__play {
+    width: 52px;
+    height: 52px;
+  }
+
+  .home-video-summary {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+  }
+
+  .home-video-summary h1 {
+    max-width: 16ch;
+    font-size: clamp(2.35rem, 11.5vw, 3.6rem);
+  }
+
+  .home-video-summary .hero-cta {
+    width: 100%;
+  }
+
   .home-main {
     gap: 0;
     padding: 4rem 0 0;
@@ -2307,7 +2566,7 @@ body {
   }
 
   .project-tile h3 {
-    font-size: clamp(2.25rem, 11vw, 3.3rem);
+    font-size: clamp(2.15rem, 11cqw, 3rem);
   }
 
   .project-tile__category {

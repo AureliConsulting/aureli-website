@@ -104,47 +104,68 @@ export function useScrollEffects(theme: Theme, routeKey = "") {
       const homeVideoCard = document.querySelector<HTMLElement>(
         ".home-video-card",
       );
-      const homeVideoDock = document.querySelector<HTMLElement>(
-        ".home-about__video-dock",
+      const homeVideoStage = document.querySelector<HTMLElement>(
+        ".home-video-stage",
+      );
+      const homeVideoSummary = document.querySelector<HTMLElement>(
+        ".home-video-summary",
       );
 
-      if (!isMobile && homeVideoFlow && homeVideoCard && homeVideoDock) {
-        gsap.fromTo(
-          homeVideoCard,
-          {
-            x: 0,
-            y: 0,
-            scale: 1,
-            borderRadius: "0px",
-            transformOrigin: "top left",
+      if (
+        !isMobile &&
+        homeVideoFlow &&
+        homeVideoCard &&
+        homeVideoStage &&
+        homeVideoSummary
+      ) {
+        gsap.set(homeVideoSummary, { autoAlpha: 0, x: 56 });
+
+        const videoTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: homeVideoFlow,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.8,
+            invalidateOnRefresh: true,
           },
-          {
-            x: () => {
-              const card = homeVideoCard.getBoundingClientRect();
-              const dock = homeVideoDock.getBoundingClientRect();
-              return dock.left - card.left;
+        });
+
+        videoTimeline
+          .fromTo(
+            homeVideoCard,
+            {
+              y: 0,
+              scale: 1,
+              borderRadius: "20px",
+              transformOrigin: "left center",
             },
-            y: () => {
-              const card = homeVideoCard.getBoundingClientRect();
-              return window.innerHeight * 0.32 - card.top;
+            {
+              y: 0,
+              scale: 0.49,
+              borderRadius: "16px",
+              ease: "power2.inOut",
+              duration: 0.76,
             },
-            scale: () => {
-              const card = homeVideoCard.getBoundingClientRect();
-              const dock = homeVideoDock.getBoundingClientRect();
-              return Math.max(0.28, Math.min(0.52, dock.width / card.width));
+            0,
+          )
+          .to(
+            homeVideoSummary,
+            {
+              autoAlpha: 1,
+              x: 0,
+              ease: "power2.out",
+              duration: 0.38,
             },
-            borderRadius: "28px",
-            ease: "none",
-            scrollTrigger: {
-              trigger: homeVideoFlow,
-              endTrigger: homeVideoDock,
-              start: "top 72px",
-              end: "top 32%",
-              scrub: 0.8,
-              invalidateOnRefresh: true,
+            0.46,
+          )
+          .to(
+            homeVideoCard,
+            {
+              boxShadow: "0 24px 80px rgba(0, 0, 0, 0.42)",
+              duration: 0.28,
             },
-          },
-        );
+            0.42,
+          );
       }
 
       // Horizontal pinned proof blocks

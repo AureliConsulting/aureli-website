@@ -104,6 +104,23 @@ export function Home() {
           </aside>
         </section>
 
+        <section className="section home-process pinned-section" id="process">
+          <div className="pinned-section__title" aria-hidden="true">
+            Process
+          </div>
+          <div className="pinned-section__content">
+            <SectionHeader
+              eyebrow="How it works"
+              title="Four steps from outbound chaos to GTM infrastructure."
+              subtitle="Every build starts with the actual revenue motion, then connects the tools, stages, automations, and handoffs around it."
+            />
+            <ProcessTimeline />
+            <Link className="btn btn-primary process-cta" to="/book">
+              Book a GTM Audit
+            </Link>
+          </div>
+        </section>
+
         <section className="section home-proof" id="proof">
           <SectionHeader
             eyebrow="Capabilities"
@@ -292,23 +309,6 @@ export function Home() {
               centered
             />
             <ProjectCarousel workflows={workflows} />
-          </div>
-        </section>
-
-        <section className="section home-process pinned-section" id="process">
-          <div className="pinned-section__title" aria-hidden="true">
-            Process
-          </div>
-          <div className="pinned-section__content">
-            <SectionHeader
-              eyebrow="How it works"
-              title="Four steps from outbound chaos to GTM infrastructure."
-              subtitle="Every build starts with the actual revenue motion, then connects the tools, stages, automations, and handoffs around it."
-            />
-            <ProcessTimeline />
-            <Link className="btn btn-primary process-cta" to="/book">
-              Book a GTM Audit
-            </Link>
           </div>
         </section>
 

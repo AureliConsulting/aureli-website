@@ -152,7 +152,7 @@ export function Home() {
             centered
           />
 
-          <div className="choose-mosaic choose-mosaic--without-media" data-reveal>
+          <div className="choose-mosaic" data-reveal>
             <div className="choose-column choose-column--left">
               <article className="choose-card choose-card--stat">
                 <div>
@@ -189,7 +189,7 @@ export function Home() {
               </article>
             </div>
 
-            {/* <article
+            <article
               className="choose-card choose-card--media"
               aria-label="GTM infrastructure walkthrough"
             >
@@ -201,18 +201,19 @@ export function Home() {
                 </div>
               </div>
               <div className="choose-media__screen">
-                <span />
-                <span />
-                <span />
+                <img
+                  src="/images/showcase/why-aureli-control-room.webp"
+                  alt="Aureli control room showing connected outbound systems"
+                  loading="lazy"
+                />
               </div>
-              <button
+              <span
                 className="choose-media__play"
-                type="button"
-                aria-label="Video placeholder"
+                aria-hidden="true"
               >
-                <span aria-hidden="true" />
-              </button>
-            </article> */}
+                <span />
+              </span>
+            </article>
 
             <div className="choose-column choose-column--right">
               <article className="choose-card choose-card--stat choose-card--compact">

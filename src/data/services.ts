@@ -50,23 +50,31 @@ export const processSteps = [
     label: "Audit & Mapping",
     detail:
       "We review your offer, ICP, lead sources, outbound workflow, CRM, and current bottlenecks.",
+    image: "/images/process/process-01-audit.webp",
+    imageAlt: "GTM audit dashboard mapping outbound bottlenecks",
   },
   {
     id: "02",
     label: "System Architecture",
     detail:
       "We design the flow across sourcing, enrichment, outreach, follow-up, booking, and reporting.",
+    image: "/images/process/process-02-architecture.webp",
+    imageAlt: "Outbound system architecture connecting GTM stages",
   },
   {
     id: "03",
     label: "Build & Integrate",
     detail:
       "We connect your tools, automate the workflow, and test the system with real pipeline data.",
+    image: "/images/process/process-03-build.webp",
+    imageAlt: "Automation workflow being built and integrated",
   },
   {
     id: "04",
     label: "Launch & Optimize",
     detail:
       "We monitor performance, fix leaks, improve routing, and scale the system.",
+    image: "/images/process/process-04-launch.webp",
+    imageAlt: "Live outbound system monitoring dashboard",
   },
 ];

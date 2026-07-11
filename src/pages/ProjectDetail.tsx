@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { workflows } from "../data/workflows";
 import { getStatusLabel, getTechClass } from "../utils/workflow";
@@ -5,6 +6,23 @@ import { getStatusLabel, getTechClass } from "../utils/workflow";
 export function ProjectDetail() {
   const { projectId } = useParams();
   const workflow = workflows.find((item) => item.id === projectId);
+  const [expandedImage, setExpandedImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!expandedImage) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setExpandedImage(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [expandedImage]);
 
   if (!workflow) {
     return (
@@ -50,6 +68,32 @@ export function ProjectDetail() {
         </article>
       </section>
 
+      {workflow.images && workflow.images.length > 0 && (
+        <section className="project-detail__gallery" data-animate-stagger>
+          <div className="project-detail__gallery-heading">
+            <span>System evidence</span>
+            <h2>Inside the build</h2>
+          </div>
+          <div className="project-detail__gallery-grid">
+            {workflow.images.map((image, index) => (
+              <button
+                type="button"
+                onClick={() => setExpandedImage(image)}
+                aria-label={`Expand ${workflow.title} system screenshot ${index + 1}`}
+                key={image}
+              >
+                <img
+                  src={image}
+                  alt={`${workflow.title} system screenshot ${index + 1}`}
+                  loading="lazy"
+                />
+                <span>Expand view</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="project-detail__flow" data-animate-stagger aria-label="Project workflow">
         {workflow.nodes.map((node, index) => (
           <div
@@ -73,6 +117,29 @@ export function ProjectDetail() {
           ))}
         </div>
       </section>
+
+      {expandedImage && (
+        <div
+          className="project-detail__lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${workflow.title} expanded system screenshot`}
+          onClick={() => setExpandedImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setExpandedImage(null)}
+            aria-label="Close expanded screenshot"
+          >
+            Close
+          </button>
+          <img
+            src={expandedImage}
+            alt={`${workflow.title} expanded system screenshot`}
+            onClick={(event) => event.stopPropagation()}
+          />
+        </div>
+      )}
     </main>
   );
 }

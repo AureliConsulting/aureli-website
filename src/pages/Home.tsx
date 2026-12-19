@@ -13,12 +13,36 @@ import { faqs } from "../data/faqs";
 import { workflows } from "../data/workflows";
 
 const proofCapabilities = [
-  "24/7 lead routing",
-  "Multi-channel outbound",
-  "CRM visibility",
-  "Automated follow-up",
-  "Lead enrichment",
-  "Appointment handoff",
+  {
+    title: "Prospect Research",
+    description:
+      "We research thousands of potential customers to identify companies that fit your market, their decision-makers, and why they might need you.",
+  },
+  {
+    title: "Buying Signals",
+    description:
+      "We monitor hiring activity, company growth, expansion, and other business developments to identify timely reasons to reach out.",
+  },
+  {
+    title: "Personalized Outreach",
+    description:
+      "From cold emails and LinkedIn messages to handwritten letters and personalized videos, we give prospects a reason to remember you.",
+  },
+  {
+    title: "Strategic Follow-Ups",
+    description:
+      "We follow up with relevant insights, useful resources, and new conversation starters to keep your business on their radar.",
+  },
+  {
+    title: "Pipeline Visibility",
+    description:
+      "See who we're contacting, who's responding, which opportunities are developing, and what's generating meetings for your business.",
+  },
+  {
+    title: "Qualified Meetings",
+    description:
+      "We handle interested replies, qualify prospects against your criteria, and book meetings directly onto your calendar.",
+  },
 ];
 
 const fitItems = [
@@ -224,21 +248,17 @@ export function Home() {
         <section className="section home-proof" id="proof">
           <SectionHeader
             eyebrow="Capabilities"
-            title="Proof without inflated performance claims"
-            subtitle="These are system capabilities, not invented client metrics."
+            title="Your business development department, on demand."
             centered
           />
           <div className="proof-grid" data-reveal>
-            {proofCapabilities.map((capability, index) => (
-              <article className="proof-card" key={capability}>
+            {proofCapabilities.map(({ title, description }, index) => (
+              <article className="proof-card" key={title}>
                 <span className="proof-card__label">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <h3>{capability}</h3>
-                <p>
-                  Built into the workflow so outbound activity can move through
-                  the right system stage without manual reconciliation.
-                </p>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </article>
             ))}
           </div>

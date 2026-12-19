@@ -1,52 +1,82 @@
-const stackItems = [
-  { name: "Apollo", className: "trust-logo--apollo" },
-  { name: "Instantly", className: "trust-logo--instantly" },
-  { name: "Clay", className: "trust-logo--clay" },
-  { name: "n8n", className: "trust-logo--n8n" },
-  { name: "HubSpot", className: "trust-logo--hubspot" },
-  { name: "Airtable", className: "trust-logo--airtable" },
-  { name: "Smartlead", className: "trust-logo--smartlead" },
-  { name: "LinkedIn", className: "trust-logo--linkedin" },
-  { name: "Twilio", className: "trust-logo--twilio" },
-  { name: "Cal.com", className: "trust-logo--cal" },
+const stackRows = [
+  {
+    label: "Sales & GTM",
+    tools: [
+      { name: "Salesforce", logo: "salesforce.svg" },
+      { name: "HubSpot", logo: "hubspot.svg" },
+      { name: "LinkedIn Sales Navigator", logo: "sales-navigator.png" },
+      { name: "Apollo.io", logo: "apollo.png" },
+      { name: "Clay", logo: "clay.png" },
+      { name: "Pipedrive", logo: "pipedrive.png" },
+      { name: "Attio", logo: "attio.png" },
+      { name: "GoHighLevel", logo: "gohighlevel.png" },
+      { name: "Outreach", logo: "outreach.png" },
+      { name: "Salesloft", logo: "salesloft.png" },
+      { name: "Calendly", logo: "calendly.png" },
+      { name: "Google Workspace", logo: "google-workspace.png" },
+    ],
+  },
+  {
+    label: "Data & Outreach",
+    tools: [
+      { name: "Instantly", logo: "instantly.png" },
+      { name: "Smartlead", logo: "smartlead.png" },
+      { name: "HeyReach", logo: "heyreach.png" },
+      { name: "MillionVerifier", logo: "millionverifier.png" },
+      { name: "Icypeas", logo: "icypeas.png" },
+      { name: "Hunter.io", logo: "hunter.png" },
+      { name: "ZoomInfo", logo: "zoominfo.png" },
+      { name: "Cognism", logo: "cognism.jpg" },
+      { name: "Lemlist", logo: "lemlist.png" },
+      { name: "Snov.io", logo: "snov.png" },
+      { name: "Scribeless", logo: "scribeless.png" },
+      { name: "Vayne", logo: "vayne.png" },
+    ],
+  },
+  {
+    label: "AI & Engineering",
+    tools: [
+      { name: "OpenAI", logo: "openai.png" },
+      { name: "Anthropic", logo: "anthropic.png" },
+      { name: "n8n", logo: "n8n.svg" },
+      { name: "Make", logo: "make.png" },
+      { name: "Zapier", logo: "zapier.png" },
+      { name: "Exa", logo: "exa.png" },
+      { name: "Firecrawl", logo: "firecrawl.svg" },
+      { name: "DeepSeek", logo: "deepseek.png" },
+      { name: "PostgreSQL", logo: "postgresql.svg" },
+      { name: "Supabase", logo: "supabase.svg" },
+      { name: "Docker", logo: "docker.svg" },
+      { name: "Python", logo: "python.svg" },
+    ],
+  },
 ];
 
-function PlaceholderLogoMark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="7" cy="7" r="3" />
-      <circle cx="17" cy="7" r="3" />
-      <circle cx="12" cy="17" r="3" />
-      <path d="M9.4 8.4 11 14" />
-      <path d="M14.6 8.4 13 14" />
-      <path d="M10 17h4" />
-    </svg>
-  );
-}
-
 export function TrustStrip() {
-  const repeatedItems = [...stackItems, ...stackItems, ...stackItems];
-
   return (
     <section className="trust-strip" aria-label="Outbound stack">
       <div className="trust-strip__label">Built around the modern GTM stack</div>
-      <div className="trust-logo-marquee">
-        <div className="trust-logo-track">
-          {repeatedItems.map((tool, index) => (
-            <span
-              className="trust-logo-shell"
-              key={`${tool.name}-${index}`}
-              role={index < stackItems.length ? "img" : undefined}
-              aria-label={index < stackItems.length ? tool.name : undefined}
-              aria-hidden={index >= stackItems.length}
-            >
-              <span className={`trust-logo-mark ${tool.className}`}>
-                <PlaceholderLogoMark />
-              </span>
-            </span>
-          ))}
+      {stackRows.map(({ label, tools }) => (
+        <div className="trust-logo-marquee" role="group" aria-label={label} key={label}>
+          <div className="trust-logo-track">
+            {[0, 1, 2].map((copy) => (
+              <div className="trust-logo-set" aria-hidden={copy > 0} key={copy}>
+                {tools.map(({ name, logo }) => (
+                  <span className="trust-logo-shell" title={name} key={name}>
+                    <img
+                      className="trust-logo-mark"
+                      src={`/images/stack/${logo}`}
+                      alt={name}
+                      width="38"
+                      height="38"
+                    />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ))}
     </section>
   );
 }

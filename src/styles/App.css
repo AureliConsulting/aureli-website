@@ -2557,71 +2557,24 @@ h3,
 
 .trust-logo-track {
   display: flex;
-  align-items: center;
-  gap: clamp(1.35rem, 4vw, 3.25rem);
   width: max-content;
-  animation: trust-logo-drift 44s linear infinite;
-  padding-inline: clamp(1.5rem, 5vw, 4rem);
+  animation: trust-logo-drift 34s linear infinite;
+}
+
+.trust-logo-set {
+  display: flex;
+  flex: none;
+  justify-content: space-around;
+  min-width: 50vw;
 }
 
 .trust-logo-marquee:hover .trust-logo-track {
   animation-play-state: paused;
 }
 
-.trust-logo-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  color: var(--color-off-white);
-  animation: trust-logo-rotate 18s linear infinite;
-}
-
-.trust-logo-mark svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.trust-logo--hubspot svg circle,
-.trust-logo--apollo svg circle,
-.trust-logo--clay svg path:first-child,
-.trust-logo--instantly svg path,
-.trust-logo--airtable svg path,
-.trust-logo--n8n svg circle {
-  fill: currentColor;
-}
-
-.trust-logo--hubspot svg path,
-.trust-logo--n8n svg path,
-.trust-logo--clay svg path:not(:first-child),
-.trust-logo--apollo svg path {
-  fill: none;
-}
-
-.trust-logo--apollo { background: #5d5fef; }
-.trust-logo--hubspot { background: #ff7a59; }
-.trust-logo--n8n { background: #ea4b71; }
-.trust-logo--clay { background: #7A9B84; color: #171A1C; }
-.trust-logo--instantly { background: #4f8cff; }
-.trust-logo--airtable {
-  background:
-    conic-gradient(from 210deg, #f7b500 0 33%, #18bfff 0 66%, #f82b60 0);
-}
-
+/* Move one of the three identical sets for a seamless loop. */
 @keyframes trust-logo-drift {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-@keyframes trust-logo-rotate {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  to { transform: translateX(calc(-100% / 3)); }
 }
 
 .philosophy {

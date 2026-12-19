@@ -12,7 +12,7 @@ export const faqs = [
   {
     question: "Do you only build cold email systems?",
     answer:
-      "No. Cold email is one part of the infrastructure. Aureli also builds LinkedIn systems, lead sourcing, enrichment, CRM automation, booking flows, and appointment handoffs.",
+      "No. We use a combination of cold email, LinkedIn, handwritten letters, personalized videos, cold calling, and creative direct mail. Every campaign is tailored to your audience, your offer, and how your potential customers prefer to be approached.",
   },
   {
     question: "Is this done-for-you?",

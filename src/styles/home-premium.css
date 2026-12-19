@@ -423,9 +423,17 @@ body {
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
-.trust-logo-track {
-  gap: clamp(0.85rem, 2.2vw, 1.4rem);
-  animation-duration: 34s;
+.trust-logo-marquee + .trust-logo-marquee {
+  margin-top: clamp(0.5rem, 1vw, 0.8rem);
+}
+
+.trust-logo-marquee:nth-last-child(2) .trust-logo-track {
+  animation-direction: reverse;
+  animation-delay: -10s;
+}
+
+.trust-logo-marquee:last-child .trust-logo-track {
+  animation-delay: -5s;
 }
 
 .trust-logo-shell {
@@ -434,6 +442,7 @@ body {
   justify-content: center;
   width: clamp(58px, 6vw, 76px);
   height: clamp(46px, 5vw, 58px);
+  margin-inline: clamp(0.425rem, 1.1vw, 0.7rem);
   padding: 0;
   border: 1px solid rgba(245, 245, 242, 0.09);
   border-radius: 18px;
@@ -446,27 +455,11 @@ body {
   flex: 0 0 auto;
 }
 
-.trust-logo-shell .trust-logo-mark {
+.trust-logo-mark {
   width: clamp(30px, 3vw, 38px);
   height: clamp(30px, 3vw, 38px);
-  animation: none;
-}
-
-.trust-logo--smartlead {
-  background: linear-gradient(135deg, #50d890, #1b6f50);
-}
-
-.trust-logo--linkedin {
-  background: #0a66c2;
-}
-
-.trust-logo--twilio {
-  background: #f22f46;
-}
-
-.trust-logo--cal {
-  background: #f5f5f2;
-  color: #080a09;
+  object-fit: contain;
+  border-radius: 22%;
 }
 
 .home-statement {
@@ -2276,6 +2269,26 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .trust-logo-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .trust-logo-track {
+    width: 100%;
+  }
+
+  .trust-logo-set {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.5rem;
+  }
+
+  .trust-logo-set[aria-hidden="true"] {
+    display: none;
+  }
+
   .trust-logo-track,
   .hero-pipeline__line::after,
   .hero-pipeline__dot,

@@ -6,6 +6,14 @@ import {
   version,
   email,
 } from "../../shared/offer.mjs";
+const notices = {
+  audit:
+    "We use your contact details and sales information to review your request and arrange an audit.",
+  demo: "We use your business details to prepare your demo and record your contact choices.",
+  list: "We use your contact details and targeting criteria to research and deliver your list.",
+  withdraw:
+    "We check your code against our records and log a withdrawal if it matches an active demo.",
+};
 export function Form({ kind }: { kind: keyof typeof forms }) {
   const field = (name: string, conditional = false) => {
     const label = fields[name as keyof typeof fields];
@@ -82,7 +90,11 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
     >
       <div id="status" role="status" tabIndex={-1}></div>
       <div id="inputs">
-        <p>All visible text fields are required.</p>
+        <p className="small">
+          {notices[kind]}{" "}
+          <a href="/privacy#collection">Privacy notice at collection</a>
+        </p>
+        {kind !== "withdraw" && <p>All visible text fields are required.</p>}
         <input
           type="text"
           hidden
@@ -115,10 +127,6 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
             </p>
           </>
         )}
-        <p className="small">
-          We use your details to handle this request. No newsletter signup.{" "}
-          <a href="/privacy">Privacy notice</a>
-        </p>
         <button className="btn" type="submit">
           {
             {

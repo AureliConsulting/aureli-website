@@ -14,6 +14,7 @@ import {
   collab,
 } from "./parts";
 import { Form } from "./form";
+import { PrivacyPolicy } from "./privacy";
 import { published } from "../../shared/editorial.mjs";
 import {
   actions,
@@ -486,43 +487,9 @@ add(
 );
 add(
   "/privacy",
-  "Privacy notice",
-  "How Aureli Consulting handles requests, demonstration permissions and optional measurement.",
-  <>
-    <h2>Information you provide</h2>
-    <p>
-      We use your name, business contact details, company and project context to
-      handle the service you request. For demonstrations we record your selected
-      channels, contact details for those options, consent version, time and any
-      withdrawal. We ask separately for business mailing details if needed. We
-      do not subscribe you to a newsletter.
-    </p>
-    <h2>Storage and providers</h2>
-    <p>
-      This review build stores requests in a private local PostgreSQL database.
-      Internal alerts carry a reference and request type. A keyed network
-      identifier limits abuse in hourly windows. Expired limits are cleared on
-      subsequent requests. Request records and alerts currently remain until
-      manually removed. No automatic deletion schedule is active.
-    </p>
-    <p>
-      Fonts and videos are served here. Cal.com receives a visit only if you
-      open its scheduling page, which follows its own privacy terms. We do not
-      embed a calendar.
-    </p>
-    <h2>Your choices</h2>
-    <p>
-      Optional action and video counters are off by default and run only in page
-      memory in test mode. We save preferences on your device until changed or
-      cleared. Global Privacy Control disables optional measurement. Use Privacy
-      choices in the footer at any time.
-    </p>
-    <p>
-      <a href="/withdraw">Withdraw demonstration permission</a> or email{" "}
-      <a href={"mailto:" + email}>{email}</a> for access, corrections, deletion
-      or help. We may need to verify your request.
-    </p>
-  </>,
+  "Privacy Policy",
+  "How Aureli Consulting handles website requests and professional contact information, including how to opt out of prospect lists and outreach.",
+  <PrivacyPolicy />,
   "policy",
 );
 add(

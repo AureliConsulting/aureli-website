@@ -97,7 +97,8 @@ export function Footer() {
               ["/withdraw", "Withdraw permission"],
             ],
             [
-              ["/privacy", "Privacy"],
+              ["/privacy", "Privacy Policy"],
+              ["/privacy#opt-out", "Opt out of prospect lists"],
               ["/terms", "Terms"],
             ],
           ].map((group, i) => (
@@ -118,8 +119,8 @@ export function Footer() {
         </button>
         <h2 id="choice-title">Your privacy choices</h2>
         <p>
-          Forms work with both options off. Optional measurements are in test
-          mode and stay in this tab. We save your choices on this device.{" "}
+          Forms work with both options off. Events stay on this page and
+          disappear when you leave. We save your choices on this device.{" "}
           <a href="/privacy">Privacy details</a>
         </p>
         <label>

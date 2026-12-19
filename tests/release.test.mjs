@@ -237,6 +237,29 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   }
   assert.equal(titles.size, pages.length);
   assert.equal(descriptions.size, pages.length);
+  const privacy = await html("/privacy");
+  for (const id of [
+    "opt-out",
+    "collection",
+    "prospects",
+    "tracking",
+    "retention",
+    "rights",
+  ]) {
+    assert.ok(privacy.includes('id="' + id + '"'));
+  }
+  assert.ok(home.includes('href="/privacy#opt-out"'));
+  assert.match(privacy, /Global Privacy Control/);
+  assert.match(privacy, /Do Not Track/);
+  for (const path of [
+    "/test-aureli",
+    "/free-prospect-list",
+    "/book",
+    "/withdraw",
+  ]) {
+    const form = (await html(path)).split("<form ")[1];
+    assert.match(form.split("<input")[0], /href="\/privacy#collection"/);
+  }
   const results = await html("/case-studies");
   assert.match(
     results,

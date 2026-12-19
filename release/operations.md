@@ -42,7 +42,7 @@ The current client emits local aureli:test events only. It passes a controlled r
 
 ## Privacy and release gates
 
-The local notice describes this local setup. Before public deployment replace local-only processing details with the actual host, database, notification and scheduling arrangements. Confirm controller identity and contact, purposes and appropriate legal basis, retention and deletion schedule for each table, inbox, backups and logs, subprocessors, access controls, regional transfers, withdrawal and rights handling, including sensitive physical delivery coordination. Have privacy and contractual wording reviewed for the actual jurisdictions and signed offers. No compliance certification is implied.
+See the [California privacy review](california-privacy-review.md) before approving the [website policy](../src/release/privacy.tsx). Confirm tracking, hosting, retention, suppression, disclosures, processor arrangements, privacy request methods and applicable obligations for reused prospect records. Align the effective date with publication and get review for the jurisdictions and signed offers involved.
 
 1. Resolve all blocked items in [issue register](issue-register.csv). Approve commercial wording, permissions, audio and privacy. Obtain explicit release authorization from Ali. No merge or public preview is authorized here.
 2. Verify the intended Vercel project, production branch and immutable rollback deployment. Inventory any current indexed URLs. Preserve old routing and DNS configuration for reversal. The candidate apex still serves the legacy business and www failed certificate validation in this test.

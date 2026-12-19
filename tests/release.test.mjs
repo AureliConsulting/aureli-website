@@ -8,6 +8,7 @@ import { validate, submit, drain } from "../server/intake.mjs";
 import { intake } from "../server/http.mjs";
 import {
   guarantee,
+  meetingCosts,
   facts,
   plans,
   site,
@@ -81,6 +82,31 @@ test("attendance, cancellations and reschedules are separate", () => {
   for (const flag of ["scheduled", "decisionMaker", "profile", "interest"])
     assert.equal(tally([{ ...calls[0], [flag]: false }]).bookings, 0);
 });
+test("List exclusions are optional, validated and saved when supplied", () => {
+  const input = {
+    ...demo,
+    kind: "list",
+    target: "wholesale",
+    offer: "dock equipment",
+    region: "Ohio",
+    roles: "ops",
+  };
+  assert.deepEqual(validate(input).errors, {});
+  assert.deepEqual(validate({ ...input, exclusions: "  " }).errors, {});
+  assert.equal(
+    validate({ ...input, exclusions: "Competitors" }).data.exclusions,
+    "Competitors",
+  );
+  assert.ok(
+    validate({ ...input, exclusions: "x".repeat(1001) }).errors.exclusions,
+  );
+  assert.ok(validate({ ...input, roles: "" }).errors.roles);
+});
+test("Three months at the minimum plus attended fees", () => {
+  assert.equal(meetingCosts(8).total, "$5,000–$9,000");
+  assert.equal(meetingCosts(0).variable, "$0");
+  assert.equal(meetingCosts(10).total, "$5,500–$10,500");
+});
 test("only permission-dependent details accepted", () => {
   for (const channels of [
     [],
@@ -114,8 +140,14 @@ test("only permission-dependent details accepted", () => {
   ])
     assert.ok(validate({ ...demo, website: bad }).errors.website);
   for (const kind of ["demo", "list", "audit"])
-    for (const key of forms[kind])
-      assert.ok(validate({ ...demo, kind, [key]: "" }).errors[key]);
+    for (const key of forms[kind]) {
+      const required = !(kind === "list" && key === "exclusions");
+      assert.equal(
+        Boolean(validate({ ...demo, kind, [key]: "" }).errors[key]),
+        required,
+        key,
+      );
+    }
 });
 test("stored, deduplicated, independently retried and withdrawn", async () => {
   const directory = await mkdtemp(tmpdir() + "/aureli-synthetic-");
@@ -215,7 +247,8 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   );
   const titles = new Set(),
     descriptions = new Set();
-  assert.equal(pages.length, 17);
+  assert.equal(pages.length, 16);
+  assert.ok(!pages.includes("/services/collaborative-implementation"));
   assert.ok(!pages.includes("/about"));
   assert.ok(!pages.includes("/withdraw"));
   for (const path of pages) {
@@ -261,16 +294,38 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
     assert.match(form.split("<input")[0], /href="\/privacy#collection"/);
   }
   const results = await html("/case-studies");
-  assert.match(
-    results,
-    /Media client<\/h2><p class="outcome">Seven qualified meetings in 30 days<\/p>/,
+  assert.ok(results.includes(facts.media));
+  assert.ok(
+    home.includes(facts.vegaExcerpt) && results.includes(facts.vegaQuote),
   );
+  assert.ok(facts.vegaQuote.includes(facts.vegaExcerpt.slice(1)));
+  assert.match(home, /id="proof"[\s\S]+id="why-aureli"[\s\S]+id="systems"/);
+  for (const path of [
+    "/",
+    "/services",
+    "/services/managed-outbound",
+    "/free-prospect-list",
+    "/case-studies",
+    "/insights/choose-an-engagement",
+  ]) {
+    assert.doesNotMatch(
+      await html(path),
+      /Sam Rivera|Elm Crossing|dock equipment|Why email Sam|sample email and reply|Dock specifications/i,
+    );
+  }
+  assert.match(
+    await html("/services/managed-outbound"),
+    /id="channels"[\s\S]+data-action="demo"/,
+  );
+  assert.doesNotMatch(home, /class="rail"|data-steps/);
+  const worksheet = await html("/insights/choose-an-engagement");
+  assert.match(worksheet, /download="aureli-conversation-review.csv"/);
+  assert.doesNotMatch(worksheet, />\/book</);
   for (const page of [home, results]) {
     assert.doesNotMatch(
       page,
       /Core capabilities|Service paths|Steps per path|Moe describes|href="\/about"/i,
     );
-    assert.ok(page.includes(facts.vegaQuote));
   }
   assert.ok(results.includes(facts.moe));
   assert.ok(results.includes(facts.removed));

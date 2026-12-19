@@ -302,14 +302,15 @@ section {
   gap: 4%;
 }
 .hero h1 {
-  font-size: clamp(2.3rem, 4.32vw, 3.6rem);
+  font-size: clamp(2rem, 3.4vw, 2.86rem);
   margin: 1.3rem 0 1.6rem;
   letter-spacing: -0.05em;
 }
 .hero h1 em {
   display: block;
-  font-size: 1.39em;
-  line-height: 1.08;
+  font-size: 1.22em;
+  line-height: 1.12;
+  margin-top: 0.1em;
   letter-spacing: -0.03em;
 }
 .hero > div > p,
@@ -389,14 +390,10 @@ figcaption {
 .two {
   grid-template-columns: repeat(2, 1fr);
 }
-.three {
-  grid-template-columns: repeat(3, 1fr);
-}
 .grid {
   row-gap: 2.1rem;
 }
-.panel,
-.cap {
+.panel {
   padding-top: 1.55rem;
   border-top: 1px solid var(--line);
 }
@@ -405,7 +402,6 @@ figcaption {
   margin-top: 0;
 }
 .panel > :last-child,
-.cap p,
 .grid > p {
   margin-bottom: 0;
 }
@@ -442,13 +438,6 @@ figcaption {
 #systems > p {
   margin: 2.25rem 0 0;
   font-size: 0.95rem;
-}
-.cap h3 {
-  margin-top: 1rem;
-  font-size: 1.4rem;
-}
-.cap p {
-  font-size: 1rem;
 }
 .offers {
   background: var(--wash);
@@ -641,9 +630,6 @@ blockquote {
   letter-spacing: -0.035em;
   color: var(--green);
 }
-#plans .grid + p {
-  margin-top: 2rem;
-}
 .pledge {
   margin: 2rem 0;
   padding: clamp(1.25rem, 4vw, 3rem);
@@ -754,6 +740,9 @@ footer {
 .inner > .grid + section,
 .inner > p + section {
   margin-top: var(--space);
+}
+.inner > .btn + h2 {
+  margin-top: 2.8rem;
 }
 .inner > section + h2 {
   margin-top: 0;
@@ -914,9 +903,6 @@ dialog .row {
   .form .grid {
     grid-template-columns: 100%;
   }
-  .three {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .split {
     gap: 2.4rem;
   }
@@ -926,7 +912,7 @@ dialog .row {
     margin: auto;
   }
   .hero h1 {
-    font-size: clamp(1.85rem, 9.35vw, 3.9rem);
+    font-size: clamp(1.75rem, 7.65vw, 3.1rem);
     margin: 1rem 0 1.3rem;
   }
   .hero > div > p {
@@ -986,7 +972,6 @@ dialog .row {
   .toggle {
     font-size: 0.86rem;
   }
-  .three,
   .testimony {
     grid-template-columns: 100%;
   }
@@ -1010,15 +995,6 @@ dialog .row {
   .switches .pill {
     padding: 0.74rem 0.68rem;
     font-size: 0.835rem;
-  }
-  .cap {
-    padding-top: 1.1rem;
-  }
-  .cap h3 {
-    margin: 0.35rem 0;
-  }
-  .cap p {
-    margin-top: 0.5rem;
   }
   .grid {
     row-gap: 1.6rem;
@@ -1067,6 +1043,200 @@ dialog .row {
   }
   .bar .brand-logo img {
     width: 2.25rem;
+  }
+}
+.hero-action {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hero-action > span {
+  max-width: 26ch;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.5;
+}
+.hero-action .btn {
+  flex: none;
+}
+.collaboration .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+.secondary-result {
+  border-block: 1px solid var(--line);
+  padding: 1.45rem 0;
+  max-width: none;
+}
+.secondary-result strong {
+  margin-right: 1.25rem;
+}
+.collaboration {
+  align-items: start;
+}
+.collaboration p:first-child {
+  margin-top: 0;
+}
+.routing {
+  max-width: 66ch;
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+}
+.routing li {
+  margin-bottom: 0.85rem;
+  color: var(--body);
+}
+.worksheet {
+  padding: 1.6rem 0;
+  border-block: 1px solid var(--line);
+  margin: 2rem 0;
+}
+.worksheet dl {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 0.94rem;
+}
+.worksheet dt,
+.invoice label {
+  font-weight: 660;
+}
+.worksheet dd,
+.invoice dd {
+  margin: 0;
+}
+.rates article,
+.invoice {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 5%;
+  padding: 1.55rem 0;
+  border-top: 1px solid var(--line);
+}
+.rates h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+.rates p {
+  margin: 0;
+}
+.rates summary {
+  justify-content: flex-start;
+  font-size: 0.98rem;
+  padding: 0.8rem 0;
+  color: var(--green);
+}
+.rates details {
+  border: none;
+}
+.rates summary::after {
+  margin: 0;
+}
+.invoice {
+  grid-template-columns: repeat(2, 1fr);
+  background: var(--wash);
+  padding: clamp(1.3rem, 3vw, 2.3rem);
+  margin: 1.2rem 0 2rem;
+  border: 0;
+}
+.invoice h3 {
+  margin: 1rem 0;
+}
+.invoice select {
+  max-width: 7rem;
+  margin-top: 0.55rem;
+}
+.invoice dl {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.invoice dt {
+  color: var(--body);
+}
+.invoice dd {
+  font: 680 1.42rem Manrope;
+  letter-spacing: -0.025em;
+  padding-bottom: 0.8rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+.invoice dd:last-child {
+  color: var(--green);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+.invoice + .pledge {
+  background: none;
+  padding-block: 0.2rem;
+}
+.inner:not(.form, .policy, .error) > :last-child:not(section) {
+  margin-bottom: var(--space);
+}
+.inner:not(.form, .policy, .error) > a:last-child {
+  display: inline-block;
+}
+.form h2 {
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  margin-bottom: 1.25rem;
+}
+.collaboration > div p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 53rem) {
+  .collaboration {
+    gap: 1rem;
+  }
+}
+#status code {
+  display: block;
+  margin: 1rem 0;
+  font-weight: 400;
+  user-select: all;
+}
+#status .btn {
+  margin-right: 0.8rem;
+}
+#status a {
+  display: block;
+  margin-top: 1rem;
+}
+@media (max-width: 53rem) {
+  .invoice,
+  .rates article {
+    grid-template-columns: 100%;
+    gap: 1.2rem;
+  }
+  .rates article {
+    gap: 0.8rem;
+  }
+  .worksheet dl {
+    grid-template-columns: 100%;
+  }
+  .worksheet dl div {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+@media (max-width: 40rem) {
+  .hero-action {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .hero-action .btn {
+    gap: 1.1rem;
+    padding: 0.9rem 1.05rem;
+  }
+  .hero-action > span {
+    flex: 1 1 9rem;
+    font-size: 0.84rem;
+  }
+  .secondary-result strong {
+    display: block;
+  }
+}
+@media (max-width: 23rem) {
+  .hero-action > span {
+    max-width: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

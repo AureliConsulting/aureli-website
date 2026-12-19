@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { pages } from "./pages";
-import { Header, Footer, CTA, nav } from "./parts";
+import { Header, Footer, nav } from "./parts";
 import { site, email } from "../../shared/offer.mjs";
 import { published } from "../../shared/editorial.mjs";
 const org = site + "/#organization";
@@ -110,26 +110,12 @@ export function generate(preview: boolean) {
               {path.startsWith("/services/") && (
                 <a href="/services">← Services</a>
               )}
-              {article && <a href="/insights">← Insights</a>}
+              {article && <a href="/insights">← Buyer guides</a>}
               <h1>{title}</h1>
               {kind !== "results" && <p>{desc}</p>}
             </div>
           )}
           {body}
-          {!["form", "error", "policy"].includes(kind || "") && (
-            <section className="end" id="final-cta">
-              <div>
-                <h2>
-                  Start with <em>a free GTM audit.</em>
-                </h2>
-                <p>
-                  We’ll review who you’re targeting, how you reach them and
-                  where potential customers drop out.
-                </p>
-              </div>
-              <CTA kind="audit" />
-            </section>
-          )}
         </main>
         <Footer />
       </>,

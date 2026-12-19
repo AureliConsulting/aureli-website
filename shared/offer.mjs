@@ -8,21 +8,48 @@ export const actions = {
 };
 export const guarantee =
   "For eligible businesses with an established offer, we guarantee 10 qualified sales calls booked within 90 days of your first live campaign. We assess eligibility individually for both managed outbound plans. If we fall short, we keep running your campaign and waive our management fees until we reach 10. You still cover applicable software, infrastructure, labor, operating costs and any earned meeting fees.";
-export const qualified =
-  "A qualified booking matches the agreed customer profile, involves a relevant decision-maker, shows genuine interest and has a scheduled meeting. A cancellation or no-show still counts toward the guarantee. Meeting fees also require attendance. An unqualified booking counts toward neither. A reschedule counts only once.";
+export const noShow =
+  "A qualified no-show or cancellation counts toward the guarantee. You pay a meeting fee only if the buyer attends.";
+export const qualificationRules =
+  "A qualified booking matches the agreed customer profile, involves a relevant decision-maker, shows genuine interest and has a scheduled time. An unqualified booking counts toward neither. A reschedule counts once.";
+export const qualified = noShow + " " + qualificationRules;
 export const example =
   "On performance pricing, 10 qualifying bookings with two no-shows and eight attended calls meet the target and earn eight meeting fees.";
 export const optional =
   "Depending on scope, we can waive management fees until your system generates its first booked meeting.";
 export const rights =
   "Aureli retains its managed outbound infrastructure. Your agreement specifies access to data, exports, software accounts, workflows and IP, what gets handed over and who hosts, maintains or pays for each item after the engagement.";
+const upfront = 3000;
+const minimumFee = 250;
+const maximumFee = 750;
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
+const money = (n) => dollars.format(n);
+export function meetingCosts(attended) {
+  const fees = (base) =>
+    attended === 0
+      ? money(base)
+      : money(base + minimumFee * attended) +
+        "–" +
+        money(base + maximumFee * attended);
+  return {
+    upfront: money(upfront),
+    label:
+      attended + (attended === 1 ? " attended meeting" : " attended meetings"),
+    variable: fees(0),
+    total: fees(upfront),
+  };
+}
 export const plans = [
   {
     title: "Performance managed outbound",
-    price: "From $1,000/month",
-    extra:
-      "First three months of management paid upfront, from $3,000. Add $250–$750 per qualified, attended meeting depending on niche. Software and labor cost extra. Applicable infrastructure and operating costs also apply.",
-    scope: "We run research, outreach, qualification and iteration.",
+    price: "From " + money(upfront / 3) + "/month",
+    extra: `Pay the first three months upfront, from ${money(upfront)}. Add ${money(minimumFee)}–${money(maximumFee)} per qualified, attended meeting. Software, labor, infrastructure and operating costs are extra.`,
+    scope:
+      "We find prospects, contact them and check each reply against your criteria.",
     ownership:
       "Aureli owns and maintains the managed infrastructure. Confirm support and pass-through costs in your quote.",
     eligibility: "Individual assessment for the managed guarantee.",
@@ -31,7 +58,7 @@ export const plans = [
     title: "Fixed-price managed outbound",
     price: "Individual fixed quote",
     extra:
-      "Your proposal specifies upfront payment, included work and exclusions, including software, labor and operating costs. No automatic meeting fee.",
+      "Your quote sets the upfront and recurring amounts. No automatic meeting fee. Check which software, labor and operating costs it includes.",
     scope:
       "We agree on lead volume, research depth and channels, then run the program.",
     ownership:
@@ -42,7 +69,7 @@ export const plans = [
     title: "GTM engineering",
     price: "Typically $3,500–$7,000",
     extra:
-      "For initial projects. Larger builds, independent deployments and IP acquisition are priced by scope. Ongoing maintenance is quoted separately.",
+      "Initial project range. We quote maintenance separately. Larger builds, independent deployments and IP acquisition depend on scope.",
     scope:
       "We design, integrate and test a custom acquisition system. Upfront terms follow your quote.",
     ownership:
@@ -54,7 +81,7 @@ export const plans = [
     title: "Collaborative implementation",
     price: "From $500",
     extra:
-      "Third-party software is excluded. Upfront terms, support and maintenance depend on scope.",
+      "We agree on payment, support and maintenance up front. Third-party software costs extra.",
     scope: "Your team implements with our guidance and review.",
     ownership:
       "We agree where the work lives, what you can reuse and who maintains it.",
@@ -63,6 +90,8 @@ export const plans = [
 ];
 export const facts = {
   vega: "17 sales meetings in 90 days",
+  vegaExcerpt:
+    "…a system in place that could consistently reach potential clients without even having to manage the entire outreach process myself.",
   vegaQuote:
     "What I really appreciated was having a system in place that could consistently reach potential clients without even having to manage the entire outreach process myself.",
   media: "Seven qualified meetings in 30 days",
@@ -91,7 +120,7 @@ export const fields = {
   target: "Target market",
   region: "Geography",
   roles: "Buyer roles",
-  exclusions: "Who should we exclude?",
+  exclusions: "Who should we exclude? (optional)",
   goals: "What would you like to achieve?",
   process: "How do you find and follow up with buyers today?",
   phone: "Business phone",

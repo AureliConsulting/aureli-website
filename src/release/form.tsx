@@ -32,7 +32,7 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
     const props = {
       id: name,
       name,
-      required: true,
+      required: name !== "exclusions",
       disabled: conditional,
       "aria-describedby": "error-" + name,
     };
@@ -40,16 +40,7 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
       <div key={name} className="field" hidden={conditional} data-field={name}>
         <label htmlFor={name}>{label}</label>
         {area ? (
-          <textarea
-            {...props}
-            rows={3}
-            maxLength={1000}
-            placeholder={
-              name === "exclusions"
-                ? "Enter “none” if there are no exclusions."
-                : undefined
-            }
-          />
+          <textarea {...props} rows={3} maxLength={1000} />
         ) : name === "delivery" ? (
           <select {...props}>
             <option value="">Select a method</option>
@@ -94,7 +85,13 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
           {notices[kind]}{" "}
           <a href="/privacy#collection">Privacy notice at collection</a>
         </p>
-        {kind !== "withdraw" && <p>All visible text fields are required.</p>}
+        {kind !== "withdraw" && (
+          <p>
+            {kind === "list"
+              ? "All fields except exclusions are required."
+              : "All visible text fields are required."}
+          </p>
+        )}
         <input
           type="text"
           hidden
@@ -103,6 +100,12 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
           tabIndex={-1}
         />
         {forms[kind].map((n) => field(n))}
+        {kind === "withdraw" && (
+          <p>
+            Lost your code? Email <a href={"mailto:" + email}>{email}</a> from
+            the address you used for the demo.
+          </p>
+        )}
         {kind === "demo" && (
           <>
             <fieldset aria-describedby="error-channels">

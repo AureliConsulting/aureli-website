@@ -68,6 +68,13 @@ export function validate(body) {
   }
   for (const key of keys) {
     const value = clean(body[key]);
+    if (
+      kind === "list" &&
+      key === "exclusions" &&
+      !value &&
+      (body[key] === undefined || typeof body[key] === "string")
+    )
+      continue;
     if (!value || value.length > 1000 || value.includes("\0"))
       errors[key] = "Enter a value up to 1,000 characters.";
     else data[key] = value;

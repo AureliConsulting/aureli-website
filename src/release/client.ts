@@ -1,5 +1,5 @@
 import "./style.css";
-import { actions } from "../../shared/offer.mjs";
+import { actions, meetingCosts } from "../../shared/offer.mjs";
 const get = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const all = (s: string) => document.querySelectorAll<HTMLElement>(s);
@@ -144,6 +144,17 @@ document.querySelectorAll("video").forEach((video, i) => {
   };
   video.onended = () => event("video_complete", String(i), true);
 });
+const attended = get<HTMLSelectElement>("#attended");
+if (attended) {
+  const updateInvoice = () => {
+    const bill = meetingCosts(Number(attended.value));
+    get("#fee-label").textContent = bill.label;
+    get("#fee-amount").textContent = bill.variable;
+    get("#subtotal").textContent = bill.total;
+  };
+  attended.onchange = updateInvoice;
+  updateInvoice();
+}
 const form = get<HTMLFormElement>("#intake");
 if (form) {
   const kind = form.dataset.kind!,
@@ -227,7 +238,27 @@ if (form) {
         const link = document.createElement("a");
         link.href = "/withdraw";
         link.textContent = "Withdraw permission";
-        status.append(code, link);
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "btn soft";
+        copy.textContent = "Copy code";
+        const feedback = document.createElement("span");
+        feedback.setAttribute("role", "status");
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(receipt);
+            feedback.textContent = "Code copied.";
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            feedback.textContent =
+              "Copy the selected code using your device’s copy command.";
+          }
+        };
+        status.append(code, copy, feedback, link);
       }
       status.focus();
     } catch {

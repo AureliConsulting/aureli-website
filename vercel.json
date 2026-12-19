@@ -10,6 +10,11 @@
       "permanent": true
     },
     {
+      "source": "/services/collaborative-implementation",
+      "destination": "/services#collaborative-implementation",
+      "permanent": true
+    },
+    {
       "source": "/projects/wf-001",
       "destination": "/services/gtm-engineering#infrastructure",
       "permanent": true

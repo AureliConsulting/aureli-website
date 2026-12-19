@@ -48,7 +48,7 @@ try {
     for (const [id, name] of [
       ["#plans", "pricing"],
       ["#why-aureli", "proof"],
-      ["#process", "process"],
+      ["#bottlenecks", "offers"],
     ]) {
       if (
         width === 1440 ||
@@ -60,6 +60,15 @@ try {
       }
     }
     save("layout", metrics);
+  }
+  for (const width of [390, 1440]) {
+    await p.setViewportSize({ width, height: 900 });
+    await p.goto(base + "/services");
+    await p.evaluate(() => document.fonts.ready);
+    await p.locator("#process").evaluate((e) => e.scrollIntoView());
+    await snap("process-" + width);
+    await p.goto(base + "/services/gtm-engineering");
+    assert.equal(await p.locator(".rail img").count(), 36);
   }
   for (const url of [
     ...routes,
@@ -144,7 +153,7 @@ try {
   );
   assert.ok(
     metrics.every(
-      (m) => m.body === m.width && m.logos === 36 && m.h1 > 0 && m.h1 < 840,
+      (m) => m.body === m.width && m.logos === 0 && m.h1 > 0 && m.h1 < 840,
     ),
   );
   console.log(

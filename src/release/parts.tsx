@@ -2,8 +2,11 @@ import {
   actions,
   facts,
   qualified,
+  noShow,
+  qualificationRules,
   example,
   plans,
+  meetingCosts,
   guarantee,
   optional,
   rights,
@@ -14,7 +17,7 @@ import { stackRows } from "./tools";
 import { transcripts } from "./transcripts";
 export const managed = "/services/managed-outbound",
   engineering = "/services/gtm-engineering",
-  collab = "/services/collaborative-implementation";
+  collab = "/services#collaborative-implementation";
 export function CTA({
   kind,
   soft = false,
@@ -34,7 +37,6 @@ export const nav = [
   ["/services", "Services"],
   ["/pricing", "Pricing"],
   ["/case-studies", "Results"],
-  ["/insights", "Insights"],
   actions.list,
 ];
 export function Header({ path }: { path: string }) {
@@ -88,7 +90,11 @@ export function Footer() {
             <a href={"mailto:" + email}>{email}</a>
           </div>
           {[
-            [...nav.slice(0, -1), ["/contact", "Contact"]],
+            [
+              ...nav.slice(0, -1),
+              ["/insights", "Buyer guides"],
+              ["/contact", "Contact"],
+            ],
             [
               actions.audit,
               actions.demo,
@@ -179,8 +185,9 @@ export function Media({ portrait = false }: { portrait?: boolean }) {
       {!portrait && <figcaption>How we work · Ali Sulaiman · 12:33</figcaption>}
       {!portrait && (
         <p className="small">
-          A correction to the video at 9:30 — the waiver covers management fees,
-          not maintenance. <a href="/pricing">Current pricing and terms</a>.
+          At 9:30, Ali says “maintenance fees.” The waiver covers{" "}
+          <strong>management fees</strong>.{" "}
+          <a href="/pricing">Current pricing and terms</a>.
         </p>
       )}
       <details className="transcript">
@@ -208,7 +215,9 @@ export function Testimonial({ featured = false }: { featured?: boolean }) {
         <h2 className="eyebrow">Vega’s PCs</h2>
         <p className="outcome">{facts.vega}</p>
         <figure>
-          <blockquote>“{facts.vegaQuote}”</blockquote>
+          <blockquote>
+            “{featured ? facts.vegaQuote : facts.vegaExcerpt}”
+          </blockquote>
           <figcaption>Michael Vega</figcaption>
         </figure>
         {!featured && <a href="/case-studies">More client results →</a>}
@@ -220,14 +229,15 @@ export function Tools() {
   return (
     <section className="tools">
       <div className="row">
-        <h2>Sales and engineering tools</h2>
+        <h2>Will it work with our tools?</h2>
         <button id="pause" className="pill">
           Pause logos
         </button>
       </div>
       <p>
-        We choose tools with you based on the work involved. Logos don’t imply a
-        partnership or endorsement.
+        We check your current software, permissions and integration options
+        before quoting a build. These examples don’t imply a partnership or
+        endorsement.
       </p>
       {stackRows.map((row) => (
         <div
@@ -262,13 +272,13 @@ export function Paths({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
           managed,
           "Managed Outbound",
           "Run it for us",
-          "You bring the offer and take sales calls. We research buyers, run campaigns and qualify replies on infrastructure we manage.",
+          "You approve the buyers and take calls. We research prospects, send outreach and qualify replies using systems we manage.",
         ],
         [
           engineering,
           "GTM Engineering",
           "Build it for our team",
-          "You choose what your team should control. We connect your data, tools and workflows and agree on deployment and handover together.",
+          "We build the connections between your data, inbox and CRM. Your team runs the process. We agree on hosting, access and handover before the build.",
         ],
       ].map(([url, tag, title, desc]) => (
         <a key={url} className="panel path" href={url}>
@@ -292,17 +302,17 @@ const steps = [
     ],
     [
       "Prospect research",
-      "We verify the account, decision-maker and contact details. A new warehouse could signal a buying window for a logistics supplier.",
-      "New location",
-      "Operations lead",
+      "We check why each company belongs on the list, who makes the buying decision and how to reach that person.",
+      "Company",
+      "Decision-maker",
       "Verified contact",
     ],
     [
       "Personal outreach",
-      "A short email might suit a buyer at their desk. A handwritten note could open a door when their inbox is full. We choose deliberately.",
-      "Buyer habit",
-      "Channel",
-      "Useful opening",
+      "We write to the person who would use or buy your offer. Depending on how they work, that could mean email, a LinkedIn message, a call, a short video or a handwritten letter.",
+      "Research",
+      "First contact",
+      "Follow-up",
     ],
     [
       "Qualification",
@@ -357,51 +367,40 @@ const steps = [
     ],
   ],
 ];
-export function Process({ path }: { path?: number }) {
+export function Process() {
   return (
     <section id="process">
-      <h2>
-        {path === 1 ? "From audit to handover." : "How the work gets done."}
-      </h2>
-      {path === undefined && (
-        <div className="row switches">
-          {["Managed outbound", "GTM engineering"].map((name, i) => (
-            <button
-              key={name}
-              data-path={i}
-              className="pill"
-              aria-pressed={i === 0}
-            >
-              {name}
-            </button>
+      <h2>How we work together</h2>
+      <div className="row switches">
+        {["Managed outbound", "GTM engineering"].map((name, i) => (
+          <button
+            key={name}
+            data-path={i}
+            className="pill"
+            aria-pressed={i === 0}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      {steps.map((group, i) => (
+        <div className="steps" key={i} data-steps={i} hidden={i === 1}>
+          {group.map(([name, desc, ...flow], j) => (
+            <details key={name} name={"process" + i} open={!j}>
+              <summary>
+                <span>0{j + 1}</span>
+                {name}
+              </summary>
+              <p>{desc}</p>
+              <div className="diagram" aria-label="Illustrative flow">
+                {flow.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
+            </details>
           ))}
         </div>
-      )}
-      {steps.map((group, i) =>
-        path !== undefined && path !== i ? null : (
-          <div
-            className="steps"
-            key={i}
-            data-steps={i}
-            hidden={path === undefined && i === 1}
-          >
-            {group.map(([name, desc, ...flow], j) => (
-              <details key={name} name={"process" + i} open={!j}>
-                <summary>
-                  <span>0{j + 1}</span>
-                  {name}
-                </summary>
-                <p>{desc}</p>
-                <div className="diagram" aria-label="Illustrative flow">
-                  {flow.map((s) => (
-                    <span key={s}>{s}</span>
-                  ))}
-                </div>
-              </details>
-            ))}
-          </div>
-        ),
-      )}
+      ))}
     </section>
   );
 }
@@ -410,98 +409,139 @@ export function Pledge() {
     <div className="pledge" id="guarantee">
       <h3>Our managed outbound guarantee</h3>
       <p>{guarantee}</p>
-      <p>{qualified}</p>
+      <p>
+        <strong>{noShow}</strong> {qualificationRules}
+      </p>
+    </div>
+  );
+}
+function Invoice() {
+  const bill = meetingCosts(8);
+  return (
+    <div className="invoice" id="example-invoice">
+      <div>
+        <span className="eyebrow">Example invoice · Performance plan</span>
+        <h3>What would ten bookings cost?</h3>
+        <p>{example}</p>
+        <p>
+          Change the attendance count below. All ten qualified bookings still
+          count toward the guarantee.
+        </p>
+        <label htmlFor="attended">Calls attended out of 10</label>
+        <select id="attended" defaultValue="8">
+          {Array.from({ length: 11 }, (_, i) => (
+            <option key={i} value={i}>
+              {i}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <dl aria-live="polite" aria-atomic="true">
+          <dt>First three months at the minimum</dt>
+          <dd>{bill.upfront}</dd>
+          <dt id="fee-label">{bill.label}</dt>
+          <dd id="fee-amount">{bill.variable}</dd>
+          <dt>Three-month subtotal</dt>
+          <dd id="subtotal">{bill.total}</dd>
+        </dl>
+        <p className="small">
+          Illustration only. Your rate depends on your market. Add software,
+          labor, infrastructure and operating costs.
+        </p>
+        <a href="/insights/meeting-fees">What if someone reschedules? →</a>
+      </div>
     </div>
   );
 }
 export function Pricing({ full = false }: { full?: boolean }) {
   return (
     <section id="plans">
-      <h2>{full ? "Compare the four engagements" : "What does it cost?"}</h2>
-      <div className="grid two">
+      <h2>{full ? "Compare the four options" : "What does it cost?"}</h2>
+      <div className="rates">
         {plans.map((plan) => (
-          <article className="panel" key={plan.title}>
-            <h3>{plan.title}</h3>
-            <strong className="price">{plan.price}</strong>
-            <p>{plan.extra}</p>
-            {full && (
-              <>
-                <p>{plan.scope}</p>
-                <p>{plan.ownership}</p>
-                <p>{plan.eligibility}</p>
-              </>
-            )}
+          <article key={plan.title}>
+            <div>
+              <h3>{plan.title}</h3>
+              <strong className="price">{plan.price}</strong>
+            </div>
+            <div>
+              <p>{plan.extra}</p>
+              {full && (
+                <details>
+                  <summary>Scope, ownership and eligibility</summary>
+                  <p>
+                    {plan.scope} {plan.ownership} {plan.eligibility}
+                  </p>
+                </details>
+              )}
+            </div>
           </article>
         ))}
       </div>
-      <p>
-        We quote final scope individually.{" "}
-        {full ? (
-          rights
-        ) : (
-          <a href="/pricing">Compare ownership and maintenance →</a>
-        )}
-      </p>
+      {full && <Invoice />}
       <Pledge />
-      {full && (
+      {full ? (
         <>
-          <h3>What happens if two people miss their calls?</h3>
+          <h3>What can we take with us?</h3>
+          <p>{rights}</p>
+          <h3>Engineering and collaborative work</h3>
           <p>
-            {example}{" "}
-            <a href="/insights/meeting-fees">Walk through a reschedule</a>.
+            Both are outside the 10-call guarantee. For GTM engineering, there’s
+            a separate option. {optional} You still pay the agreed project and
+            maintenance charges.
           </p>
-          <h3>Engineering has a separate option</h3>
-          <p>
-            {optional} Project and maintenance charges stay separate.
-            Engineering and collaborative work are excluded from the managed
-            guarantee.
-          </p>
+          <a href="/contact">Request a quote for your scope →</a>
         </>
+      ) : (
+        <a href="/pricing#example-invoice">
+          See a three-month invoice and compare terms →
+        </a>
       )}
     </section>
   );
 }
 export const questions = [
+  ["What if a buyer cancels or misses the call?", qualified + " " + example],
   [
-    "Who should I be talking to?",
-    "Start with a customer who buys for a clear reason. Look for companies facing the same problem, then identify who owns the decision and what might make it urgent.",
+    "What do I pay before launch?",
+    plans[0].price +
+      " on the performance plan. " +
+      plans[0].extra +
+      " For other plans your proposal sets the upfront amount.",
   ],
   [
+    "Can we take the system with us?",
+    rights +
+      " For an engineering build, we agree on ownership before work starts.",
+  ],
+  ["What happens if you miss the target?", guarantee],
+  [
     "Do you only use cold email?",
-    "No. We can combine email, LinkedIn, phone, personalized video and handwritten mail. A high-value account may justify a physical package. We choose based on the buyer and your offer.",
+    "No. We can combine cold email, LinkedIn, handwritten letters, personalized videos, phone calls and creative direct mail. We choose the channels based on what you sell and how your buyers prefer to hear from you.",
   ],
   [
     "Can I start without a proven offer?",
-    "Yes. A workshop or collaborative build can help test one approach. The managed guarantee requires an established offer and an individual assessment.",
-  ],
-  ["How do you count meetings?", qualified + " " + example],
-  ["What happens if you miss the target?", guarantee],
-  [
-    "What does performance pricing include?",
-    plans[0].price + ". " + plans[0].extra,
+    "Yes. We can work through a first approach together. The managed guarantee requires an established offer and an individual assessment.",
   ],
   [
-    "Who owns the system?",
-    rights + " Engineering terms are scoped individually.",
+    "Are the contacts on my prospect list exclusive?",
+    "No. A contact may appear on more than one customer’s list. We check our suppression list before delivery. The free list doesn’t include sending messages.",
   ],
   [
-    "What happens to my data?",
-    "We agree which sources, fields, access and exports are needed for your project. Website request records are separate from campaign data. Our privacy notice explains how to ask for access or deletion.",
+    "When will campaigns start?",
+    "The first month typically covers research, setup and launch. We use replies to refine the audience and message in months two and three. The guarantee starts on the first live campaign.",
   ],
   [
-    "When will I see traction?",
-    "The first month typically focuses on setup and launch. In month two we look for patterns in replies. In month three we refine targeting and follow-up. Timing varies, and the managed guarantee clock starts with your first live campaign.",
-  ],
-  [
-    "What happens on a free audit?",
-    "We look at your goals, targeting, current channels, CRM and handoffs together. You can request a review or choose a 30-minute slot. A request alone does not reserve a time.",
+    "What should I bring to the audit?",
+    "Bring a deal you won, one you lost and a recent follow-up. We’ll use them to review targeting and how replies get to the right person.",
   ],
 ];
 export function FAQ({ full = false }: { full?: boolean }) {
   return (
     <section id="faq">
-      <h2>{full ? "Buyer questions" : "Before you decide"}</h2>
-      {questions.slice(0, full ? undefined : 4).map(([q, a]) => (
+      {!full && <h2>Before you decide</h2>}
+      {questions.slice(0, full ? undefined : 3).map(([q, a]) => (
         <details key={q}>
           <summary>{q}</summary>
           <p>{a}</p>

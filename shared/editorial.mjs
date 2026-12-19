@@ -13,15 +13,15 @@ export const entries = [
     paragraphs: [
       [
         "Monday · the booking",
-        "A purchasing director matches the agreed customer profile, wants to discuss a real project and selects a time. Record the company, decision-maker, reason for interest and meeting ID. This is one qualified booking.",
+        "A purchasing director matches the agreed customer profile, wants to discuss a real project and selects a time. That’s one qualified booking. The meeting fee depends on attendance.",
       ],
       [
         "Wednesday · a no-show",
-        "The director misses the call. Keep the original booking in the guarantee count. The performance fee ledger stays empty because nobody attended.",
+        "The director misses the call. The booking still counts toward the guarantee. You owe no meeting fee.",
       ],
       [
         "Friday · the return",
-        "The same director accepts a new time and attends. Update the existing record. There is still one qualifying booking and now one earned meeting fee on the performance plan. If the invite had gone to the wrong role, both counts would stay at zero.",
+        "The same director accepts a new time and attends. You now owe one meeting fee. The reschedule still counts as just one booking. If the invite had gone to the wrong role, both counts would stay at zero.",
       ],
       [
         "What to compare at review",
@@ -35,9 +35,9 @@ export const entries = [
     author: "Aureli Consulting",
     date: "2026-12-19",
     slug: "choose-an-engagement",
-    title: "Who should run your outbound?",
+    title: "Review your last ten sales conversations",
     summary:
-      "Use the last ten sales conversations to decide whether to hire, outsource prospecting or fix the system you already have.",
+      "Download the worksheet to decide whether to hire, outsource prospecting or fix the system you already have.",
     sources: ["/services", "/pricing"],
     related: ["/services/gtm-engineering", "/book"],
     paragraphs: [
@@ -51,7 +51,7 @@ export const entries = [
       ],
       [
         "Replies keep slipping through",
-        "If prospects reply but sales rarely sees the context, follow a single reply from inbox to CRM. A scoped engineering build can assign ownership and surface the original message. Test what happens when two reps own the same account.",
+        "If prospects reply but sales rarely sees the context, follow a single reply from inbox to CRM. A routing rule can send the original message straight to the right rep. Test what happens when two reps own the same account.",
       ],
       [
         "The team wants to own the process",

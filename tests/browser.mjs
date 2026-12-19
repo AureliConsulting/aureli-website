@@ -72,7 +72,7 @@ try {
   }
   log.navigation =
     "skip, touch, Escape and all three navigation destinations passed";
-  await go("/");
+  await go("/services");
   await click('[data-path="1"]');
   await p.locator('[data-steps="1"] summary').nth(2).focus();
   await p.keyboard.press("Enter");
@@ -83,6 +83,7 @@ try {
       .then((t) => t.includes("Integration")),
     true,
   );
+  await go("/services/gtm-engineering");
   await p.locator(".tools").scrollIntoViewIfNeeded();
   await p.waitForSelector(".tools.moving");
   await click("#pause");
@@ -94,6 +95,21 @@ try {
   assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
   log.motion =
     "keyboard process, manual pause, offscreen suspension and reduced motion passed";
+  await go("/pricing");
+  const subtotal = p.locator("#subtotal");
+  assert.equal(await subtotal.innerText(), "$5,000–$9,000");
+  await p.selectOption("#attended", "0");
+  assert.equal(await subtotal.innerText(), "$3,000");
+  await p.selectOption("#attended", "10");
+  assert.equal(await subtotal.innerText(), "$5,500–$10,500");
+  await go("/insights/choose-an-engagement");
+  const download = p.waitForEvent("download");
+  await click(".worksheet a[download]");
+  assert.equal(
+    (await download).suggestedFilename(),
+    "aureli-conversation-review.csv",
+  );
+  await go("/");
   stage = "refused";
   await preferences("reject");
   await go("/");
@@ -172,6 +188,18 @@ try {
   await submit();
   const receipt = await p.locator("#status code").innerText();
   assert.equal(receipt.length, 64);
+  await p.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: async (text) => {
+          if (text !== document.querySelector("#status code").textContent)
+            throw Error("Wrong code");
+        },
+      },
+    });
+  });
+  await click("#status button");
+  assert.match(await p.locator("#status").innerText(), /Code copied/);
   const trace = await events();
   assert.equal(trace.filter((e) => e.name === "form_start").length, 1);
   assert.equal(trace.filter((e) => e.name === "request_saved").length, 1);
@@ -185,7 +213,7 @@ try {
   for (const url of ["/free-prospect-list", "/book"]) {
     await go(url);
     for (const item of await p
-      .locator("form input:not([hidden]),textarea")
+      .locator("form input:not([hidden]),textarea[required]")
       .all())
       await fill(await item.getAttribute("name"));
     await submit();

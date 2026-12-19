@@ -76,7 +76,7 @@ function Home() {
       </section>
       <section id="systems">
         <h2>
-          Who’s running <em>outbound?</em>
+          Who runs <em>outbound?</em>
         </h2>
         <Paths />
         <p>
@@ -87,7 +87,7 @@ function Home() {
       <Process />
       <section id="proof">
         <h2>
-          Everything behind <em>a booked meeting.</em>
+          What goes into <em>a meeting?</em>
         </h2>
         <div className="grid three">
           {capabilities.map(([title, body], i) => (
@@ -102,7 +102,7 @@ function Home() {
       <section id="bottlenecks" className="grid two offers">
         <div className="panel">
           <h2>
-            Think we can get <em>your attention?</em>
+            See how we’d <em>reach you.</em>
           </h2>
           <p>{demo}</p>
           <CTA kind="demo" />
@@ -116,17 +116,17 @@ function Home() {
         </div>
       </section>
       <section id="fit">
-        <h2>When does this make sense?</h2>
+        <h2>Is outbound a fit?</h2>
         <div className="grid two">
           <p>
-            Founders can test a first repeatable approach with us. Established
-            businesses can outsource prospecting. Sales teams can fix the gaps
-            between their tools.
+            If you’re selling to your first few customers, we can help you test
+            who to approach. If your team already closes deals but spends too
+            much time prospecting, we can take that work on.
           </p>
           <p>
-            Pause if you have no one to take sales calls, the market is too
-            small for outreach economics, or you want a bulk blast.{" "}
-            <a href="/services">Compare alternatives →</a>
+            If no one can take sales calls or you can name every buyer in your
+            market, a full campaign may cost more than it’s worth.{" "}
+            <a href="/services">Compare your options →</a>
           </p>
         </div>
       </section>
@@ -203,8 +203,7 @@ add(
   "Our business development services",
   "Choose how much to outsource. We can operate campaigns, build sales infrastructure or guide your team through implementation.",
   <>
-    <h2>Choose your path</h2>
-    <Paths />
+    <Paths heading="h2" />
     <section>
       <h2>Already have a team?</h2>
       <p>Pair your operator with Aureli to implement one workflow together.</p>
@@ -317,70 +316,54 @@ add(
 add(
   "/case-studies",
   "Client results",
-  "A look at sales meetings and pipeline work, with each outcome attributed to its own engagement.",
+  "Hear Michael Vega explain how Vega’s PCs booked 17 sales meetings in 90 days, and read about our work with RemovedFast and Godly Windows.",
   <>
-    <div className="grid two">
-      <article className="panel">
-        <h2>Vega’s PCs</h2>
-        <p className="price">{facts.vega}</p>
-      </article>
-      <article className="panel">
-        <h2>Media client</h2>
-        <p className="price">{facts.media}</p>
-      </article>
-    </div>
-    <section>
+    <Testimonial featured />
+    <section className="result-row">
+      <h2>Media client</h2>
+      <p className="outcome">{facts.media}</p>
+    </section>
+    <section className="result-row">
       <h2>RemovedFast</h2>
       <p>{facts.removed}</p>
-      <h2>Godly Windows</h2>
-      <p>
-        Moe describes hands-on help building the workflow and reviewing ways to
-        improve it.
-      </p>
     </section>
-    <Testimonial />
-    <a href={managed}>See how we work with your team →</a>
+    <section className="result-row">
+      <h2>Godly Windows</h2>
+      <figure>
+        <blockquote>“{facts.moe}”</blockquote>
+        <figcaption>Moe</figcaption>
+      </figure>
+    </section>
   </>,
-);
-add(
-  "/about",
-  "Meet Aureli Consulting",
-  "We’re a hands-on business development partner and go-to-market engineering consultancy. We bring research, sales operations and implementation together.",
-  <>
-    <h2>Ali Sulaiman</h2>
-    <p>Founder, Aureli Consulting</p>
-    <p>
-      Running a computer business gave Ali a practical question to start every
-      prospecting conversation. Who actually needs this, and why now? That’s why
-      our first workshop starts with past customers, their decisions and what
-      made them buy.
-    </p>
-    <h2>Julian</h2>
-    <p>Julian is part of the team at Aureli Consulting.</p>
-    <h2>How much can we take on?</h2>
-    <p>
-      We limit our work to ten active client engagements at a time so each team
-      gets hands-on attention. Ask us about current availability.
-    </p>
-    <a id="contact" href="/contact">
-      Contact the team →
-    </a>
-  </>,
+  "results",
 );
 add(
   "/contact",
   "Contact Aureli",
-  "For project questions, a proposal or help with an existing request, reach the team directly.",
-  <>
-    <h2>Write to us</h2>
-    <p>
-      <a href={"mailto:" + email}>{email}</a>
-    </p>
-    <p>
-      For a campaign conversation, <a href="/book">request a free GTM audit</a>.
-      To end a demonstration, <a href="/withdraw">withdraw permission</a>.
-    </p>
-  </>,
+  "Get in touch with Ali Sulaiman and Julian about a project, a proposal or an existing request.",
+  <div className="grid two" id="contact">
+    <div>
+      <h2>
+        <a href={"mailto:" + email}>{email}</a>
+      </h2>
+      <p>
+        We work with up to ten clients at a time. Tell us what you sell and who
+        you want to reach, and we’ll let you know when we can start.
+      </p>
+      <p>
+        <a href="/book">Request a free GTM audit</a> or{" "}
+        <a href="/withdraw">withdraw demo permission</a>.
+      </p>
+    </div>
+    <div id="team">
+      <h2>Ali Sulaiman, founder</h2>
+      <p>
+        Running a computer business taught Ali to ask why a customer bought when
+        they did. In our first workshop, we look at a deal you won and one you
+        lost to decide which companies to approach next.
+      </p>
+    </div>
+  </div>,
 );
 add(
   "/faq",

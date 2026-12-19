@@ -34,7 +34,6 @@ export const nav = [
   ["/services", "Services"],
   ["/pricing", "Pricing"],
   ["/case-studies", "Results"],
-  ["/about", "About"],
   ["/insights", "Insights"],
   actions.list,
 ];
@@ -89,7 +88,7 @@ export function Footer() {
             <a href={"mailto:" + email}>{email}</a>
           </div>
           {[
-            [...nav.slice(0, 5), ["/contact", "Contact"]],
+            [...nav.slice(0, -1), ["/contact", "Contact"]],
             [
               actions.audit,
               actions.demo,
@@ -161,9 +160,9 @@ export function Media({ portrait = false }: { portrait?: boolean }) {
         playsInline
         preload="none"
         poster={
-          "/media/aureli-" +
-          (portrait ? "gtm-audit" : "outbound") +
-          "-poster.webp"
+          portrait
+            ? "/media/aureli-gtm-audit-poster.webp"
+            : "/media/aureli-outbound-poster.webp"
         }
         width={portrait ? 720 : 1340}
         height={portrait ? 1280 : 720}
@@ -176,16 +175,11 @@ export function Media({ portrait = false }: { portrait?: boolean }) {
           src={"/media/" + id + ".vtt"}
         />
       </video>
-      <figcaption>
-        {portrait
-          ? "Michael Vega · Vega’s PCs"
-          : "Ali Sulaiman · How we work · 12:33"}
-      </figcaption>
+      {!portrait && <figcaption>How we work · Ali Sulaiman · 12:33</figcaption>}
       {!portrait && (
         <p className="small">
-          Pricing has changed. The waiver covers{" "}
-          <strong>management fees</strong>, not maintenance.{" "}
-          <a href="/pricing">See current prices, costs and conditions</a>.
+          A correction to the video at 9:30 — the waiver covers management fees,
+          not maintenance. <a href="/pricing">Current pricing and terms</a>.
         </p>
       )}
       <details className="transcript">
@@ -205,28 +199,18 @@ export function Media({ portrait = false }: { portrait?: boolean }) {
     </figure>
   );
 }
-export function Testimonial() {
+export function Testimonial({ featured = false }: { featured?: boolean }) {
   return (
     <section id="why-aureli" className="split testimony">
       <Media portrait />
       <div>
-        <div className="eyebrow">Godly Windows</div>
+        <h2 className="eyebrow">Vega’s PCs</h2>
+        <p className="outcome">{facts.vega}</p>
         <figure>
-          <blockquote>“{facts.moe}”</blockquote>
-          <figcaption>— Moe, Godly Windows</figcaption>
+          <blockquote>“{facts.vegaQuote}”</blockquote>
+          <figcaption>Michael Vega</figcaption>
         </figure>
-        <ul className="stats">
-          <li>
-            <strong>6</strong> Core capabilities
-          </li>
-          <li>
-            <strong>2</strong> Service paths
-          </li>
-          <li>
-            <strong>5</strong> Steps per path
-          </li>
-        </ul>
-        <CTA kind="audit" />
+        {!featured && <a href="/case-studies">More client results →</a>}
       </div>
     </section>
   );
@@ -235,14 +219,14 @@ export function Tools() {
   return (
     <section className="tools">
       <div className="row">
-        <h2>Tools you may recognize</h2>
+        <h2>Sales and engineering tools</h2>
         <button id="pause" className="pill">
           Pause logos
         </button>
       </div>
       <p>
-        Examples from the sales and engineering ecosystem. We confirm tools for
-        each project. Logos indicate no partnership or endorsement.
+        We choose tools with you based on the work involved. Logos don’t imply a
+        partnership or endorsement.
       </p>
       {stackRows.map((row) => (
         <div
@@ -269,7 +253,7 @@ export function Tools() {
     </section>
   );
 }
-export function Paths() {
+export function Paths({ heading: Heading = "h3" }: { heading?: "h2" | "h3" }) {
   return (
     <div className="grid two">
       {[
@@ -288,7 +272,7 @@ export function Paths() {
       ].map(([url, tag, title, desc]) => (
         <a key={url} className="panel path" href={url}>
           <span className="eyebrow">{tag}</span>
-          <h3>{title}</h3>
+          <Heading>{title}</Heading>
           <p>{desc}</p>
           <span>Explore {tag} ↗</span>
         </a>

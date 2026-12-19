@@ -4,6 +4,12 @@
 
 Prepared locally on feature/aureli-release-review from aea377e, including the approved testimonial design. The original uncommitted Home.tsx and home-premium.css files and website-audit directory are preserved separately. No push, publication, DNS update, live database, tracking, outbound contact or appointment. Review only with synthetic data.
 
+## Ivory design review
+
+[Home](http://127.0.0.1:4180/) · [Client results](http://127.0.0.1:4180/case-studies) · [Contact](http://127.0.0.1:4180/contact)
+
+The ivory design pairs Michael Vega’s words and video with the Vega’s PCs result. Moe’s quote appears under Godly Windows on Results. The homepage walkthrough opens on a frame from the recording. The recording is unchanged. The release has 17 indexable pages plus the withdrawal and error pages. The screenshots, measurements and audit records below document the previous design. Historical references to /about now resolve to /contact.
+
 ## Decisions and handoff
 
 - [Operations, variables, database, Cal, analytics, privacy, Vercel and rollback](operations.md)
@@ -14,7 +20,7 @@ Prepared locally on feature/aureli-release-review from aea377e, including the ap
 
 **Hold publication.** Five audit findings remain blocked. COM-02 concerns the recorded fee conflict. COM-07 requires evidence release clearance. ANA-02 requires verified booking and CRM wiring. SEO-01 and SEO-02 need the approved deployment, domain and certificate checks. Separately provision production database and notifications, finish the privacy and legal review, and confirm manual fulfillment ownership. The unsupported Motogistics number is withheld. These are not conditions for opening the local review.
 
-## Before and after
+## Screenshots from the earlier dark design
 
 | Screen | Fresh incoming capture | Candidate |
 |---|---|---|
@@ -29,10 +35,10 @@ The earlier audit measured 13,365 px height at 390. Incoming local work had redu
 ## Files and routes
 
 - [Release components](../src/release/) own markup, typography, forms, consent, accessible media and client controls. [Commercial records](../shared/offer.mjs) drive both server and browser. [Build](../scripts/build.mjs) emits a separate static HTML file and social preview per route. [Preview](../scripts/preview.mjs) serves the candidate and sandbox. [API](../api/) and [server](../server/) implement intake, PostgreSQL, notification leases and worker.
-- Retain /, /services, /about, /case-studies and /book. The six /projects/wf-001 through wf-006 entries use the [permanent redirect map](../shared/redirects.mjs) with context-specific anchors. Legacy homepage targets include #hero, #systems, #process, #why-aureli, #bottlenecks, #proof, #fit, #case-studies, #faq and #final-cta.
+- Retain /, /services, /case-studies and /book. Redirect /about permanently to /contact, where the team and capacity information now lives. The six /projects/wf-001 through wf-006 entries use the [permanent redirect map](../shared/redirects.mjs) with context-specific anchors. Legacy homepage targets include #hero, #systems, #process, #why-aureli, #bottlenecks, #proof, #fit, #case-studies, #faq and #final-cta.
 - Add /services/managed-outbound, /services/gtm-engineering, /services/collaborative-implementation, /pricing, /contact, /faq, /insights, /insights/meeting-fees, /insights/choose-an-engagement, /test-aureli, /free-prospect-list, /privacy and /terms. Exclude /withdraw and the 404 template from indexing. Dist contains no legacy employee screenshots, project exports, personal research records or audit files.
 
-## Test results
+## Test results for the earlier dark design
 
 TypeScript and production build passed, lint passed, six Node test groups passed. Regression tests use synthetic data and cover the qualified booking ledger, permissions, actual database reopening, transaction rollback, throttling, private receipts, retry, withdrawal, booking event boundaries, outage behavior and page generation.
 

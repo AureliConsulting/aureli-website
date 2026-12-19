@@ -63,10 +63,12 @@ export const plans = [
 ];
 export const facts = {
   vega: "17 sales meetings in 90 days",
+  vegaQuote:
+    "What I really appreciated was having a system in place that could consistently reach potential clients without even having to manage the entire outreach process myself.",
   media: "Seven qualified meetings in 30 days",
   moe: "Working with Ali was great from the beginning he walked me through everything and built it out, as well as offered suggestions to improve things, highly recommend!",
   removed:
-    "We built a cold email pipeline for a reputation management business. It identified local businesses with poor reviews, verified contact details and organized outreach into a four-step sequence.",
+    "RemovedFast helps businesses manage their online reputation. We used poor reviews to find local businesses that might need help, verified their contact details and built a four-step cold email sequence.",
 };
 export const channels = {
   email: "Email",

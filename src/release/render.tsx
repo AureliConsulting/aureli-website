@@ -11,7 +11,11 @@ const company = {
   url: site,
   logo: site + "/images/aureli-logo.png",
   email,
-  founder: { "@type": "Person", name: "Ali Sulaiman", url: site + "/about" },
+  founder: {
+    "@type": "Person",
+    name: "Ali Sulaiman",
+    url: site + "/contact#team",
+  },
 };
 export function generate(preview: boolean) {
   return pages.map(({ path, title, desc, body, kind, hidden }) => {
@@ -103,33 +107,26 @@ export function generate(preview: boolean) {
         >
           {kind !== "home" && (
             <div className="intro">
-              <a href="/">Aureli Consulting</a>
               {path.startsWith("/services/") && (
-                <>
-                  {" "}
-                  / <a href="/services">Services</a>
-                </>
+                <a href="/services">← Services</a>
               )}
-              {article && (
-                <>
-                  {" "}
-                  / <a href="/insights">Insights</a>
-                </>
-              )}
+              {article && <a href="/insights">← Insights</a>}
               <h1>{title}</h1>
-              <p>{desc}</p>
+              {kind !== "results" && <p>{desc}</p>}
             </div>
           )}
           {body}
           {!["form", "error", "policy"].includes(kind || "") && (
             <section className="end" id="final-cta">
-              <h2>
-                Let’s find your <em>next customer.</em>
-              </h2>
-              <p>
-                Bring your offer to a free GTM audit. We’ll look at who to
-                approach and how to start.
-              </p>
+              <div>
+                <h2>
+                  Start with <em>a free GTM audit.</em>
+                </h2>
+                <p>
+                  We’ll review who you’re targeting, how you reach them and
+                  where potential customers drop out.
+                </p>
+              </div>
               <CTA kind="audit" />
             </section>
           )}

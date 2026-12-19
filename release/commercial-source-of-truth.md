@@ -34,7 +34,7 @@ Approximate cue times from the supplied master, measured locally. The original M
 
 - Vega’s PCs has the approved 17 sales meetings in 90 days. The local portrait clip identifies its speaker as Michael Vega. The quote from Moe at Godly Windows is independent. Preserve each original voice and store written releases separately.
 - Anonymous media result limited to seven qualified meetings in 30 days. No client name, dashboard, inferred revenue, identifying title or separate customer asset. Static packaging explicitly omits old project screenshots.
-- RemovedFast's prior project proposal describes a four-step cold email pipeline for local companies with poor reviews. Only that qualitative work is included. Godly Windows uses the original quote and a narrow description of build assistance.
+- RemovedFast's prior project proposal describes a four-step cold email pipeline for local companies with poor reviews. Only that qualitative work is included. Godly Windows uses Moe’s original quote on the Results page. His experience is separate from Michael Vega’s video and meeting count.
 - The repository and relevant prior proposals did not substantiate the exact $100,000+ Motogistics Logistics cold email lifetime-value claim. The documented hiring workflow is a different project. Hold the figure until a primary record ties this client to cold email, the lifetime-value basis and permission. Never present it as collected revenue.
 - The three request paths accept demo preferences, a 100-prospect brief or a free audit. No automatic fulfillment, shipment, delivery promise, booking requirement or combined consent. Physical spending needs human review. Cake also needs the recipient’s explicit confirmation. The code handles intake only.
 

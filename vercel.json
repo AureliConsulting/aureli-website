@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/about",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
       "source": "/projects/wf-001",
       "destination": "/services/gtm-engineering#infrastructure",
       "permanent": true

@@ -101,6 +101,12 @@ try {
   stage = "accepted";
   await preferences("accept");
   await go("/?private=do-not-record");
+  const walkthrough = p.locator(".player video");
+  assert.equal(
+    await walkthrough.getAttribute("poster"),
+    "/media/aureli-outbound-poster.webp",
+  );
+  assert.ok(await walkthrough.evaluate((video) => video.controls));
   for (const v of await p.locator("video").all()) {
     await v.evaluate(async (video) => {
       video.muted = true;
@@ -127,16 +133,14 @@ try {
   await p.waitForURL(base + "/test-aureli");
   await snap("demo");
   const fill = async (name) =>
-    p
-      .locator("#" + name)
-      .fill(
-        {
-          email: "synthetic@example.invalid",
-          website: "https://example.invalid",
-          linkedin: "https://linkedin.com/in/test",
-          phone: "+1 202 555 0100",
-        }[name] || "Synthetic QA",
-      );
+    p.locator("#" + name).fill(
+      {
+        email: "synthetic@example.invalid",
+        website: "https://example.invalid",
+        linkedin: "https://linkedin.com/in/test",
+        phone: "+1 202 555 0100",
+      }[name] || "Synthetic QA",
+    );
   const submit = async () => {
     await click("button[type=submit]");
     await p.waitForFunction(

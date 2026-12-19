@@ -54,13 +54,13 @@ for (const page of pages) {
     lines[lines.length - 1] += word + " ";
   }
   const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#09251c"/><g font-family="Arial" fill="#c4d5ba"><text x="205" y="135" font-size="44">Aureli Consulting</text>' +
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf8f2"/><g font-family="Arial" fill="#0c4939"><text x="205" y="135" font-size="44">Aureli Consulting</text>' +
     lines
       .map(
         (l, i) =>
           '<text x="80" y="' +
           (300 + i * 85) +
-          '" font-size="68" fill="white">' +
+          '" font-size="68" fill="#22231f">' +
           escape(l) +
           "</text>",
       )

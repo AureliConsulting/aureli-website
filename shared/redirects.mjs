@@ -1,4 +1,5 @@
 export const redirects = {
+  "/about": "/contact",
   "/projects/wf-001": "/services/gtm-engineering#infrastructure",
   "/projects/wf-002": "/services/managed-outbound#channels",
   "/projects/wf-003": "/services/managed-outbound#research",

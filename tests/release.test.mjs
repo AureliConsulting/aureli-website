@@ -8,6 +8,7 @@ import { validate, submit, drain } from "../server/intake.mjs";
 import { intake } from "../server/http.mjs";
 import {
   guarantee,
+  facts,
   plans,
   site,
   tally,
@@ -214,7 +215,8 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   );
   const titles = new Set(),
     descriptions = new Set();
-  assert.equal(pages.length, 18);
+  assert.equal(pages.length, 17);
+  assert.ok(!pages.includes("/about"));
   assert.ok(!pages.includes("/withdraw"));
   for (const path of pages) {
     const page = await html(path);
@@ -238,7 +240,16 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   const results = await html("/case-studies");
   assert.match(
     results,
-    /Media client<\/h2><p class="price">Seven qualified meetings in 30 days<\/p>/,
+    /Media client<\/h2><p class="outcome">Seven qualified meetings in 30 days<\/p>/,
   );
+  for (const page of [home, results]) {
+    assert.doesNotMatch(
+      page,
+      /Core capabilities|Service paths|Steps per path|Moe describes|href="\/about"/i,
+    );
+    assert.ok(page.includes(facts.vegaQuote));
+  }
+  assert.ok(results.includes(facts.moe));
+  assert.ok(results.includes(facts.removed));
   assert.equal(published([{ ...published()[0], status: "review" }]).length, 0);
 });

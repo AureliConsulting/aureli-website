@@ -12,14 +12,6 @@ import { faqs } from "../data/faqs";
 // import { services } from "../data/services";
 import { workflows } from "../data/workflows";
 
-const bottlenecks = [
-  "No more scattered lead lists.",
-  "No more manual follow-ups.",
-  "No more disconnected CRMs.",
-  "No more guessing which prospects are qualified.",
-  "No more outbound campaigns that die after one week.",
-];
-
 const proofCapabilities = [
   "24/7 lead routing",
   "Multi-channel outbound",
@@ -192,22 +184,21 @@ export function Home() {
           data-reveal
         >
           <div className="home-bottlenecks__copy">
-            <h2>We solve the bottlenecks that kill outbound.</h2>
-            <ul>
-              {bottlenecks.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <h2>Imagine being the customer you're trying to reach.</h2>
+            <p>
+              We research your prospects, understand their business, and give
+              them a reason to start a conversation.
+            </p>
           </div>
 
-          <aside className="outcome-card" aria-label="Example system outcome">
-            <span>Example system outcome</span>
+          <aside className="outcome-card" aria-labelledby="test-aureli-heading">
+            <h2 id="test-aureli-heading">Actually, let's make you one.</h2>
             <p>
-              Lead sourcing, enrichment, personalization, sending, reply
-              routing, and CRM updates connected into one workflow.
+              Experience our outreach firsthand. Give us a few details and see
+              how we'd get your attention.
             </p>
-            <Link className="btn btn-ghost" to="/#case-studies">
-              View system examples
+            <Link className="btn btn-ghost" to="/book">
+              Test Aureli &rarr;
             </Link>
           </aside>
         </section>

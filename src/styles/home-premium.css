@@ -758,48 +758,27 @@ body {
 
 .home-bottlenecks__copy {
   padding: clamp(1.7rem, 4.2vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
 }
 
 .home-bottlenecks__copy h2 {
   max-width: 840px;
-  margin-top: 1rem;
   color: var(--color-off-white);
-  font-size: clamp(2.45rem, 5.8vw, 6.3rem);
-  line-height: 0.94;
+  font-size: clamp(2.25rem, 4.2vw, 4.4rem);
+  line-height: 1.02;
   font-weight: 790;
   letter-spacing: 0;
   text-wrap: balance;
 }
 
-.home-bottlenecks__copy ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-.home-bottlenecks__copy li {
-  min-height: 58px;
-  display: flex;
-  align-items: center;
-  gap: 0.72rem;
-  padding: 0.85rem 0.95rem;
-  border: 1px solid rgba(245, 245, 242, 0.08);
-  border-radius: 18px;
-  background: rgba(245, 245, 242, 0.035);
-  color: rgba(245, 245, 242, 0.8);
-  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
-  line-height: 1.25;
-}
-
-.home-bottlenecks__copy li::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 99px;
-  background: var(--color-sage);
-  box-shadow: 0 0 18px rgba(122, 155, 132, 0.5);
-  flex: 0 0 auto;
+.home-bottlenecks__copy p,
+.outcome-card p {
+  color: rgba(245, 245, 242, 0.76);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.6;
 }
 
 .outcome-card {
@@ -807,9 +786,9 @@ body {
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2rem;
-  min-height: 460px;
+  justify-content: flex-start;
+  gap: 1.5rem;
+  min-height: 420px;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
 }
@@ -828,20 +807,16 @@ body {
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
-.outcome-card span {
-  color: var(--color-sage);
-  font-size: 0.74rem;
-  font-weight: 760;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.outcome-card h2 {
+  color: var(--color-off-white);
+  font-size: clamp(1.85rem, 3.2vw, 3.1rem);
+  line-height: 1.08;
+  font-weight: 730;
+  text-wrap: balance;
 }
 
-.outcome-card p {
-  color: var(--color-off-white);
-  font-size: clamp(1.5rem, 2.8vw, 2.65rem);
-  line-height: 1.05;
-  font-weight: 730;
-  letter-spacing: 0;
+.outcome-card .btn {
+  margin-top: auto;
 }
 
 .proof-grid {
@@ -2575,7 +2550,6 @@ body {
   .home-showcase-grid,
   .fit-panels,
   .proof-grid,
-  .home-bottlenecks__copy ul,
   .project-detail__grid {
     grid-template-columns: 1fr;
   }

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FAQItem } from "../components/FAQItem";
 import { FinalCTA } from "../components/FinalCTA";
 import { Hero } from "../components/Hero";
+import { InlineVideo } from "../components/InlineVideo";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { ProjectCarousel } from "../components/ProjectCarousel";
 import { SectionHeader } from "../components/SectionHeader";
@@ -55,93 +56,9 @@ export function Home() {
       <main className="home-main">
         <section className="home-statement" data-reveal>
           <p>
-            Outbound is not a campaign. It is the infrastructure between your
-            market, your message, your CRM, and your calendar.
+            Somewhere out there, there is a company looking for exactly what you
+            sell. They just haven't heard of you yet.
           </p>
-        </section>
-
-        {/* <section className="section home-systems pinned-section" id="systems">
-          <div className="pinned-section__title" aria-hidden="true">
-            Systems
-          </div>
-          <div className="pinned-section__content">
-            <SectionHeader
-              eyebrow="Expertise"
-              title="Systems we build"
-              subtitle="Aureli connects the pieces of outbound into a GTM engine your team can run, measure, and improve."
-            />
-            <div className="grid grid--systems">
-              {services.map((service) => (
-                <ServiceCard key={service.title} {...service} />
-              ))}
-            </div>
-          </div>
-        </section> */}
-
-        <section
-          className="section home-bottlenecks"
-          id="bottlenecks"
-          data-reveal
-        >
-          <div className="home-bottlenecks__copy">
-            <h2>We solve the bottlenecks that kill outbound.</h2>
-            <ul>
-              {bottlenecks.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <aside className="outcome-card" aria-label="Example system outcome">
-            <span>Example system outcome</span>
-            <p>
-              Lead sourcing, enrichment, personalization, sending, reply
-              routing, and CRM updates connected into one workflow.
-            </p>
-            <Link className="btn btn-ghost" to="/#case-studies">
-              View system examples
-            </Link>
-          </aside>
-        </section>
-
-        <section className="section home-process pinned-section" id="process">
-          <div className="pinned-section__title" aria-hidden="true">
-            Process
-          </div>
-          <div className="pinned-section__content">
-            <SectionHeader
-              eyebrow="How it works"
-              title="Four steps from outbound chaos to GTM infrastructure."
-              subtitle="Every build starts with the actual revenue motion, then connects the tools, stages, automations, and handoffs around it."
-            />
-            <ProcessTimeline />
-            <Link className="btn btn-primary process-cta" to="/book">
-              Book a GTM Audit
-            </Link>
-          </div>
-        </section>
-
-        <section className="section home-proof" id="proof">
-          <SectionHeader
-            eyebrow="Capabilities"
-            title="Proof without inflated performance claims"
-            subtitle="These are system capabilities, not invented client metrics."
-            centered
-          />
-          <div className="proof-grid" data-reveal>
-            {proofCapabilities.map((capability, index) => (
-              <article className="proof-card" key={capability}>
-                <span className="proof-card__label">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{capability}</h3>
-                <p>
-                  Built into the workflow so outbound activity can move through
-                  the right system stage without manual reconciliation.
-                </p>
-              </article>
-            ))}
-          </div>
         </section>
 
         <section className="section home-choose" id="why-aureli">
@@ -167,16 +84,14 @@ export function Home() {
               </article>
 
               <article className="choose-card choose-card--planet">
-                <p>
-                  Outbound infrastructure built for teams that need pipeline
-                  motion, not scattered activity.
-                </p>
-                <div className="choose-avatars" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <span />
-                </div>
+                <figure className="choose-testimonial">
+                  <blockquote>
+                    &ldquo;Working with Ali was great from the beginning he walked
+                    me through everything and built it out, as well as offered
+                    suggestions to improve things, highly recommend!&rdquo;
+                  </blockquote>
+                  <figcaption>Moe - Godly Windows</figcaption>
+                </figure>
               </article>
 
               <article
@@ -189,30 +104,16 @@ export function Home() {
               </article>
             </div>
 
-            <article
-              className="choose-card choose-card--media"
-              aria-label="GTM infrastructure walkthrough"
-            >
-              <div className="choose-media__header">
-                <span className="choose-media__avatar" aria-hidden="true" />
-                <div>
-                  <strong>Aureli GTM Audit</strong>
-                  <span>Infrastructure walkthrough</span>
-                </div>
-              </div>
+            <article className="choose-card choose-card--media">
               <div className="choose-media__screen">
-                <img
-                  src="/images/showcase/why-aureli-control-room.webp"
-                  alt="Aureli control room showing connected outbound systems"
-                  loading="lazy"
+                <InlineVideo
+                  src={`${import.meta.env.BASE_URL}media/aureli-gtm-audit.mp4`}
+                  poster={`${import.meta.env.BASE_URL}media/aureli-gtm-audit-poster.webp`}
+                  width={720}
+                  height={1280}
+                  aria-label="Why B2B teams choose Aureli video"
                 />
               </div>
-              <span
-                className="choose-media__play"
-                aria-hidden="true"
-              >
-                <span />
-              </span>
             </article>
 
             <div className="choose-column choose-column--right">
@@ -264,6 +165,91 @@ export function Home() {
                 </Link>
               </article>
             </div>
+          </div>
+        </section>
+
+        {/* <section className="section home-systems pinned-section" id="systems">
+          <div className="pinned-section__title" aria-hidden="true">
+            Systems
+          </div>
+          <div className="pinned-section__content">
+            <SectionHeader
+              eyebrow="Expertise"
+              title="Systems we build"
+              subtitle="Aureli connects the pieces of outbound into a GTM engine your team can run, measure, and improve."
+            />
+            <div className="grid grid--systems">
+              {services.map((service) => (
+                <ServiceCard key={service.title} {...service} />
+              ))}
+            </div>
+          </div>
+        </section> */}
+
+        <section
+          className="section home-bottlenecks"
+          id="bottlenecks"
+          data-reveal
+        >
+          <div className="home-bottlenecks__copy">
+            <h2>We solve the bottlenecks that kill outbound.</h2>
+            <ul>
+              {bottlenecks.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="outcome-card" aria-label="Example system outcome">
+            <span>Example system outcome</span>
+            <p>
+              Lead sourcing, enrichment, personalization, sending, reply
+              routing, and CRM updates connected into one workflow.
+            </p>
+            <Link className="btn btn-ghost" to="/#case-studies">
+              View system examples
+            </Link>
+          </aside>
+        </section>
+
+        <section
+          className="section home-process"
+          id="process"
+          aria-labelledby="process-heading"
+        >
+          <div className="home-process__inner">
+            <div className="home-process__header">
+              <h2 id="process-heading">
+                From audit to <span>launch</span>
+              </h2>
+              <Link className="btn btn-primary" to="/book">
+                Book a GTM Audit
+              </Link>
+            </div>
+            <ProcessTimeline />
+          </div>
+        </section>
+
+        <section className="section home-proof" id="proof">
+          <SectionHeader
+            eyebrow="Capabilities"
+            title="Proof without inflated performance claims"
+            subtitle="These are system capabilities, not invented client metrics."
+            centered
+          />
+          <div className="proof-grid" data-reveal>
+            {proofCapabilities.map((capability, index) => (
+              <article className="proof-card" key={capability}>
+                <span className="proof-card__label">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{capability}</h3>
+                <p>
+                  Built into the workflow so outbound activity can move through
+                  the right system stage without manual reconciliation.
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 

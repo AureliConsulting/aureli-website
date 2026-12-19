@@ -1,52 +1,40 @@
 import { Link } from "react-router-dom";
+import { InlineVideo } from "./InlineVideo";
+
+const heroVideo = `${import.meta.env.BASE_URL}media/aureli-outbound-walkthrough.mp4`;
+const heroPoster = `${import.meta.env.BASE_URL}media/aureli-outbound-poster.webp`;
 
 export function Hero() {
   return (
     <section className="home-video-about-flow" id="hero">
       <div className="home-video-section">
         <div className="home-video-stage">
-          <div
-            className="home-video-card"
-            aria-label="Aureli outbound system walkthrough video"
-          >
-            <div className="home-video-card__screen">
-              <img
-                className="home-video-card__poster"
-                src="/images/aureli-video-placeholder.png"
-                alt="Aureli outbound workflow dashboard video placeholder"
-              />
-
-              <span
-                className="home-video-card__play"
-                aria-hidden="true"
-              >
-                <span />
-              </span>
-
-              <div className="home-video-card__controls" aria-hidden="true">
-                <span>0:00</span>
-                <i>
-                  <span />
-                </i>
-                <span>1:52</span>
-              </div>
-            </div>
+          <div className="home-video-card">
+            <InlineVideo
+              src={heroVideo}
+              poster={heroPoster}
+              width={1340}
+              height={720}
+              aria-label="Why cold outbound fails and how Aureli builds a customer acquisition system"
+            />
           </div>
 
           <div className="home-video-summary">
             <h1>
-              We build outbound systems that turn prospecting into{" "}
-              <span>predictable pipeline.</span>
+              We build the sales engine, you <span>close the deals.</span>
             </h1>
             <p>
-              Cold email, lead sourcing, enrichment, CRM automation, and
-              appointment setting connected into one GTM engine.
+              Ten meetings in 90 days or we waive our management fee until we
+              deliver.
             </p>
             <div className="hero-cta">
               <Link to="/book" className="btn btn-primary">
                 Book a GTM Audit
               </Link>
-              <Link to="/#case-studies" className="btn btn-ghost btn-ghost--light">
+              <Link
+                to="/#case-studies"
+                className="btn btn-ghost btn-ghost--light"
+              >
                 View Case Studies
               </Link>
             </div>

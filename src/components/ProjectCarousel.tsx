@@ -19,7 +19,7 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
   const lastFrameTime = useRef<number | null>(null);
   const groupWidth = useRef(0);
   const scrollOffset = useRef(0);
-  const targetOffset = useRef<number | null>(null);
+  const remainingStep = useRef(0);
   const isPaused = useRef(false);
   const prefersReducedMotion = useRef(false);
   const shouldLoop = workflows.length > 1;
@@ -36,10 +36,8 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
     const width = groupWidth.current;
     if (!width) return value;
 
-    while (value >= width * 2) value -= width;
-    while (value < width) value += width;
-
-    return value;
+    // Keep the viewport on the middle copy, including during an arrow animation.
+    return width + ((value % width) + width) % width;
   };
 
   const applyTrackOffset = (value: number) => {
@@ -48,6 +46,7 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
   };
 
   const measureCarousel = () => {
+    remainingStep.current = 0;
     if (!shouldLoop || !firstGroupRef.current) {
       groupWidth.current = 0;
       scrollOffset.current = 0;
@@ -58,7 +57,6 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
     const width = firstGroupRef.current.getBoundingClientRect().width;
     groupWidth.current = width;
     scrollOffset.current = width;
-    targetOffset.current = null;
     applyTrackOffset(width);
   };
 
@@ -93,24 +91,16 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
       const deltaSeconds = (time - lastFrameTime.current) / 1000;
       lastFrameTime.current = time;
 
-      if (!isPaused.current && !prefersReducedMotion.current && groupWidth.current) {
-        const target = targetOffset.current;
-
-        if (target !== null) {
-          const distance = target - scrollOffset.current;
-          const step = Math.sign(distance) * Math.min(Math.abs(distance), STEP_SCROLL_SPEED * deltaSeconds);
-
-          scrollOffset.current += step;
-
-          if (Math.abs(target - scrollOffset.current) < 0.5) {
-            scrollOffset.current = normalizeOffset(target);
-            targetOffset.current = null;
-          }
-        } else {
-          scrollOffset.current = normalizeOffset(scrollOffset.current + AUTO_SCROLL_SPEED * deltaSeconds);
+      if (!prefersReducedMotion.current && groupWidth.current) {
+        const distance = remainingStep.current;
+        if (distance !== 0 || !isPaused.current) {
+          const movement = distance === 0
+            ? AUTO_SCROLL_SPEED * deltaSeconds
+            : Math.sign(distance) * Math.min(Math.abs(distance), STEP_SCROLL_SPEED * deltaSeconds);
+          if (distance !== 0) remainingStep.current -= movement;
+          scrollOffset.current = normalizeOffset(scrollOffset.current + movement);
+          applyTrackOffset(scrollOffset.current);
         }
-
-        applyTrackOffset(scrollOffset.current);
       }
 
       animationFrame.current = window.requestAnimationFrame(tick);
@@ -131,6 +121,7 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
 
   const pauseForHover = (workflowId: string) => {
     clearResumeTimer();
+    remainingStep.current = 0;
     setHoveredId(workflowId);
     isPaused.current = true;
   };
@@ -144,34 +135,24 @@ export function ProjectCarousel({ workflows }: ProjectCarouselProps) {
     }, 2800);
   };
 
-  const getStepSize = () => {
-    const firstTile = firstGroupRef.current?.querySelector<HTMLElement>(".project-tile");
-    const secondTile = firstTile?.nextElementSibling as HTMLElement | null;
-
-    if (firstTile && secondTile) {
-      return secondTile.offsetLeft - firstTile.offsetLeft;
-    }
-
-    return firstTile?.getBoundingClientRect().width ?? 0;
-  };
-
   const stepCarousel = (direction: -1 | 1) => {
-    if (!shouldLoop) return;
+    if (!shouldLoop || !groupWidth.current) return;
 
     clearResumeTimer();
-    const stepSize = getStepSize();
-    if (!stepSize) return;
+    const step = direction * groupWidth.current / workflows.length;
 
     if (prefersReducedMotion.current) {
-      scrollOffset.current = normalizeOffset(scrollOffset.current + direction * stepSize);
+      remainingStep.current = 0;
+      scrollOffset.current = normalizeOffset(scrollOffset.current + step);
       applyTrackOffset(scrollOffset.current);
+      isPaused.current = false;
       return;
     }
 
-    isPaused.current = false;
-    targetOffset.current = scrollOffset.current + direction * stepSize;
+    isPaused.current = true;
+    remainingStep.current = step;
     resumeTimer.current = window.setTimeout(() => {
-      targetOffset.current = null;
+      isPaused.current = false;
       resumeTimer.current = null;
     }, RESUME_AFTER_INTERACTION_MS);
   };

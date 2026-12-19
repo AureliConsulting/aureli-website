@@ -830,59 +830,6 @@ main {
 ══════════════════════════════════════════ */
 .section--alt { gap: 2rem; }
 
-.timeline { display: grid; gap: 1.25rem; }
-
-.timeline--vertical {
-  position: relative;
-  padding-left: 1.5rem;
-}
-
-.timeline--vertical::before {
-  content: "";
-  position: absolute;
-  left: 0.55rem;
-  top: 0.5rem;
-  bottom: 0.5rem;
-  width: 2px;
-  background: linear-gradient(
-    to bottom,
-    var(--primary),
-    var(--accent),
-    rgba(6, 182, 212, 0.2)
-  );
-  border-radius: var(--r-full);
-}
-
-.timeline__step {
-  display: grid;
-  gap: 1rem;
-  padding: 1.65rem;
-  border-radius: var(--r-lg);
-  border: 1px solid var(--border-subtle);
-  background: var(--panel-bg-soft);
-  backdrop-filter: blur(6px);
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-}
-.timeline__step:hover {
-  transform: translateY(-3px);
-  border-color: rgba(124,58,237,0.3);
-  box-shadow: 0 20px 40px -30px rgba(124,58,237,0.2);
-}
-
-.timeline__id {
-  font-weight: 800;
-  font-size: 1.5rem;
-  background: linear-gradient(135deg, var(--primary-light), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  min-width: 2.5rem;
-}
-
-.timeline__content h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
-
 /* ══════════════════════════════════════════
    USE CASE CARDS
 ══════════════════════════════════════════ */
@@ -2083,7 +2030,6 @@ main {
   .modal-title { font-size: 1.3rem; }
   [data-tilt] { transform: none !important; }
   .section--contact { box-shadow: none; grid-template-columns: 1fr; }
-  .timeline__step { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -2895,7 +2841,6 @@ main {
 .card,
 .case-card,
 .proof-card,
-.timeline__content,
 .wf-card {
   border-color: rgba(245, 245, 242, 0.08);
   background: rgba(35, 40, 43, 0.72);
@@ -2912,7 +2857,6 @@ main {
 }
 
 .card__num,
-.timeline__id,
 .proof-card__label,
 .case-card__badge {
   color: var(--color-sage);
@@ -3038,27 +2982,6 @@ main {
   color: var(--color-sage);
   background: rgba(122, 155, 132, 0.08);
   font-size: 0.72rem;
-}
-
-.timeline__step {
-  gap: var(--sp-5);
-}
-
-.timeline__id {
-  border-color: rgba(122, 155, 132, 0.36);
-  background: rgba(122, 155, 132, 0.08);
-}
-
-.timeline__content {
-  padding: 1.3rem 1.5rem;
-}
-
-.timeline__content h3 {
-  color: var(--color-off-white);
-}
-
-.timeline__content p {
-  color: var(--color-muted-gray);
 }
 
 .proof-pin__track {

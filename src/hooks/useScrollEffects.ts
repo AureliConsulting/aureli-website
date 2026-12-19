@@ -214,32 +214,6 @@ export function useScrollEffects(theme: Theme, routeKey = "") {
         );
       }
 
-      document.querySelectorAll<HTMLElement>("[data-animate-timeline]").forEach((timeline) => {
-        gsap.fromTo(
-          timeline,
-          { "--timeline-progress": "0%" },
-          {
-            "--timeline-progress": "100%",
-            ease: "none",
-            scrollTrigger: {
-              trigger: timeline,
-              start: "top 78%",
-              end: "bottom 56%",
-              scrub: 0.8,
-            },
-          },
-        );
-
-        timeline.querySelectorAll<HTMLElement>(".timeline__step").forEach((step) => {
-          ScrollTrigger.create({
-            trigger: step,
-            start: "top 72%",
-            end: "bottom 42%",
-            toggleClass: { targets: step, className: "is-active" },
-          });
-        });
-      });
-
       gsap.utils.toArray<HTMLElement>(".fit-panel li").forEach((item, index) => {
         gsap.fromTo(
           item,

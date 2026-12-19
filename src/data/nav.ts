@@ -6,6 +6,6 @@ export const navLinks = [
   // { label: "Contact", href: "/contact" },
 ];
 
-export const brandName = "Aureli";
+export const brandName = "Aureli Consulting";
 export const bookingPath = "ali-sulaiman-b2yeyp/30min";
 export const bookingUrl = `https://cal.com/${bookingPath}`;

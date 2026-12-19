@@ -235,7 +235,7 @@ export function Home() {
           <div className="home-process__inner">
             <div className="home-process__header">
               <h2 id="process-heading">
-                From audit to <span>launch</span>
+                From audit to <em>launch</em>
               </h2>
               <Link className="btn btn-primary" to="/book">
                 Book a GTM Audit
@@ -248,7 +248,7 @@ export function Home() {
         <section className="section home-proof" id="proof">
           <SectionHeader
             eyebrow="Capabilities"
-            title="Your business development department, on demand."
+            title={<>Your business development department, <em>on demand.</em></>}
             centered
           />
           <div className="proof-grid" data-reveal>

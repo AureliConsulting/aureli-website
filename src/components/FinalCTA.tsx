@@ -6,7 +6,7 @@ export function FinalCTA() {
       <div className="final-cta__glow" aria-hidden="true" />
       <div className="final-cta__inner">
         <h2 className="final-cta__title">
-          You are one system away from predictable pipeline.
+          You are one system away from <em>predictable pipeline.</em>
         </h2>
         <p className="final-cta__subtitle">
           Book a GTM audit and we will map the outbound infrastructure your team

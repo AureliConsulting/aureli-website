@@ -1,6 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/inter'
+import '@fontsource/instrument-serif/latin-400-italic.css'
 import App from './App.tsx'
 import './styles/index.css'
 

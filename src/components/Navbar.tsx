@@ -2,6 +2,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { brandName, navLinks } from "../data/nav";
 import type { Theme } from "../hooks/useTheme";
+import { BrandLogo } from "./BrandLogo";
 
 interface NavbarProps {
   theme: Theme;
@@ -32,27 +33,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     <nav className="nav" ref={navRef} id="nav" aria-label="Primary">
       <div className="nav-inner">
         <NavLink to="/" className="nav-logo" aria-label={`${brandName} Home`}>
-          <svg
-            className="logo-icon"
-            width="22"
-            height="22"
-            viewBox="0 0 22 22"
-            fill="none"
-            aria-hidden="true"
-          >
-            <polygon
-              points="11,1 20,6 20,16 11,21 2,16 2,6"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <polygon
-              points="11,6 16,9 16,14 11,17 6,14 6,9"
-              fill="currentColor"
-              opacity="0.4"
-            />
-          </svg>
-          <span className="logo-text">{brandName}</span>
+          <BrandLogo />
         </NavLink>
 
         <button

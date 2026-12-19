@@ -111,13 +111,9 @@ export function useScrollEffects(theme: Theme, routeKey = "") {
         ".home-video-summary",
       );
 
-      if (
-        !isMobile &&
-        homeVideoFlow &&
-        homeVideoCard &&
-        homeVideoStage &&
-        homeVideoSummary
-      ) {
+      gsap.matchMedia().add("(width > 768px)", () => {
+        if (!homeVideoFlow || !homeVideoCard || !homeVideoStage || !homeVideoSummary) return;
+
         gsap.set(homeVideoSummary, { autoAlpha: 0, x: 56 });
 
         const videoTimeline = gsap.timeline({
@@ -166,7 +162,7 @@ export function useScrollEffects(theme: Theme, routeKey = "") {
             },
             0.42,
           );
-      }
+      });
 
       // Horizontal pinned proof blocks
       const track = document.querySelector<HTMLElement>(".proof-pin");

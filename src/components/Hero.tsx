@@ -21,7 +21,7 @@ export function Hero() {
 
           <div className="home-video-summary">
             <h1>
-              We build the sales engine, you <span>close the deals.</span>
+              We build the sales engine, <em>you close the deals.</em>
             </h1>
             <p>
               Ten meetings in 90 days or we waive our management fee until we

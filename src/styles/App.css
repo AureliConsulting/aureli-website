@@ -194,15 +194,6 @@ main {
 }
 .nav-logo:hover { opacity: 0.85; }
 
-.logo-icon { color: var(--primary); }
-.logo-accent { color: var(--primary); }
-
-.logo-text {
-  font-size: 1.1rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -1548,7 +1539,6 @@ main {
 }
 
 .footer-brand { display: flex; flex-direction: column; gap: var(--sp-2); }
-.footer-logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
 .footer-tagline { color: var(--text-muted); font-size: 0.85rem; margin-top: var(--sp-2); }
 
 .footer-links {
@@ -1573,7 +1563,6 @@ main {
 .footer-bottom p {
   color: var(--text-muted);
   font-size: 0.8rem;
-  font-family: var(--font-mono);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1592,7 +1581,6 @@ main {
   border: 1px solid var(--border-subtle);
   border-radius: var(--r-sm);
   font-size: 0.72rem;
-  font-family: var(--font-mono);
   color: var(--text-muted);
 }
 
@@ -2330,16 +2318,6 @@ h3,
   box-shadow: 0 18px 56px rgba(0, 0, 0, 0.28);
 }
 
-.logo-icon,
-.logo-accent {
-  color: var(--color-sage);
-}
-
-.logo-text,
-.nav-logo {
-  color: var(--color-off-white);
-}
-
 .nav-links > a:not(.btn) {
   color: var(--color-muted-gray);
   letter-spacing: 0;
@@ -2383,15 +2361,6 @@ h3,
   min-height: 42px;
   padding: 0 0.4rem 0 0.15rem;
   color: var(--color-charcoal);
-}
-
-.logo-text,
-.nav-logo {
-  color: var(--color-charcoal);
-}
-
-.logo-icon {
-  color: var(--color-evergreen);
 }
 
 .nav-links {
@@ -2947,8 +2916,8 @@ main {
 
 .final-cta {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(122, 155, 132, 0.22), transparent 58%),
-    linear-gradient(180deg, var(--color-charcoal), #1f2a24 58%, var(--color-charcoal));
+    radial-gradient(ellipse at 50% 15%, var(--color-evergreen), transparent 75%),
+    var(--color-charcoal);
   border-top: 1px solid rgba(245, 245, 242, 0.08);
 }
 
@@ -2964,7 +2933,7 @@ main {
 .footer {
   min-height: clamp(460px, 50vw, 620px);
   padding: clamp(4rem, 8vw, 6rem) 0 clamp(4rem, 8vw, 6rem);
-  background: #030504;
+  background: #04120e;
   border-top: 1px solid rgba(122, 155, 132, 0.18);
   isolation: isolate;
 }
@@ -3042,11 +3011,8 @@ main {
 }
 
 .footer-logo {
-  color: var(--color-off-white);
-  font-size: clamp(3rem, 7vw, 5.8rem);
-  font-weight: 760;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  align-self: start;
+  line-height: 1;
 }
 
 .footer-tagline {
@@ -3072,7 +3038,6 @@ main {
   border: 1px solid rgba(245, 245, 242, 0.14);
   background: rgba(160, 167, 170, 0.18);
   color: rgba(245, 245, 242, 0.78);
-  font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -3088,8 +3053,7 @@ main {
   position: relative;
   display: inline-flex;
   align-items: center;
-  color: rgba(160, 167, 170, 0.78);
-  font-family: var(--font-mono);
+  color: var(--color-muted-gray);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -3114,7 +3078,7 @@ main {
 }
 
 .footer-links a:hover {
-  color: var(--color-sage);
+  color: var(--color-sage-light);
 }
 
 .footer-bottom {
@@ -3129,7 +3093,7 @@ main {
 
 .footer-bottom p {
   justify-content: flex-start;
-  color: rgba(160, 167, 170, 0.72);
+  color: var(--color-muted-gray);
   line-height: 1.4;
 }
 

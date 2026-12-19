@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { brandName, navLinks } from "../data/nav";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -21,7 +22,9 @@ export function Footer() {
       <div className="container">
         <div className="footer-inner">
           <div className="footer-brand">
-            <span className="logo-text footer-logo">{brandName}</span>
+            <NavLink to="/" className="footer-logo" aria-label={`${brandName} Home`}>
+              <BrandLogo />
+            </NavLink>
             <p className="footer-tagline">
               GTM infrastructure for outbound teams.
             </p>

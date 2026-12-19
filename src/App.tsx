@@ -101,7 +101,7 @@ function App() {
       cal("ui", {
         theme,
         styles: {
-          branding: { brandColor: theme === "dark" ? "#06b6d4" : "#7c3aed" },
+          branding: { brandColor: theme === "dark" ? "#c4d5ba" : "#0a3c2c" },
         },
       });
     });

@@ -1,6 +1,6 @@
 interface SectionHeaderProps {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   subtitle?: string;
   centered?: boolean;
 }

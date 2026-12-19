@@ -1,7 +1,7 @@
 body {
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(122, 155, 132, 0.13), transparent 34rem),
-    #050505;
+    radial-gradient(ellipse at 50% -10%, var(--color-evergreen), transparent 34rem),
+    var(--color-charcoal);
 }
 
 .home-main {
@@ -43,15 +43,15 @@ body {
 }
 
 .btn-primary {
-  background:
-    linear-gradient(135deg, rgba(245, 245, 242, 0.96), rgba(169, 191, 176, 0.96));
-  color: #06100b;
+  background: var(--color-sage-light);
+  color: var(--color-evergreen);
   box-shadow:
     0 18px 48px rgba(122, 155, 132, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .btn-primary:hover {
+  background: var(--color-off-white);
   transform: translateY(-2px);
   box-shadow:
     0 24px 66px rgba(122, 155, 132, 0.3),
@@ -76,7 +76,7 @@ body {
   width: min(1180px, calc(100% - 2rem));
   padding: 0.48rem 0;
   border-radius: 999px;
-  background: rgba(8, 10, 9, 0.58);
+  background: rgba(7, 33, 25, 0.9);
   border-color: rgba(245, 245, 242, 0.09);
   box-shadow:
     0 18px 70px rgba(0, 0, 0, 0.28),
@@ -84,7 +84,7 @@ body {
 }
 
 .nav--scrolled {
-  background: rgba(8, 10, 9, 0.88);
+  background: rgba(6, 29, 22, 0.96);
   border-color: rgba(245, 245, 242, 0.14);
 }
 
@@ -93,24 +93,32 @@ body {
   padding-inline: clamp(0.7rem, 2vw, 1.15rem);
 }
 
-.nav-logo {
-  gap: 0.55rem;
-}
-
-.logo-icon {
-  width: 28px;
-  height: 28px;
-  padding: 5px;
-  border: 1px solid rgba(122, 155, 132, 0.36);
-  border-radius: 50%;
-  background: rgba(122, 155, 132, 0.1);
-  color: var(--color-sage);
-}
-
-.logo-text {
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 800 1.4rem/1 var(--font-heading);
+  letter-spacing: -0.04em;
   color: var(--color-off-white);
-  font-size: 1rem;
-  font-weight: 780;
+}
+
+.brand-logo img {
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 28%;
+}
+
+.brand-logo__name span {
+  display: block;
+  margin-top: 0.46em;
+  font: 600 0.36em/1 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-sage-light);
+}
+
+.footer-logo .brand-logo {
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
 }
 
 .nav-menu {
@@ -179,10 +187,8 @@ body {
 
 .hero-gradient {
   background:
-    radial-gradient(ellipse 64% 45% at 50% 18%, rgba(122, 155, 132, 0.29), transparent 62%),
-    radial-gradient(ellipse 34% 24% at 50% 60%, rgba(245, 245, 242, 0.08), transparent 72%),
-    radial-gradient(ellipse 40% 28% at 16% 76%, rgba(255, 120, 68, 0.1), transparent 68%),
-    linear-gradient(180deg, #050505 0%, #0b0d0c 52%, #050505 100%);
+    radial-gradient(ellipse at 50% 18%, var(--color-evergreen), transparent 74%),
+    var(--color-charcoal);
 }
 
 .hero-gradient::after {
@@ -311,8 +317,8 @@ body {
   position: relative;
   min-height: 210svh;
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(122, 155, 132, 0.13), transparent 42rem),
-    #050505;
+    radial-gradient(ellipse at 25% 16%, var(--color-evergreen), transparent 68%),
+    var(--color-charcoal);
   border-bottom: 1px solid rgba(245, 245, 242, 0.08);
 }
 
@@ -378,20 +384,22 @@ body {
   font-family: var(--font-heading);
   font-size: clamp(2.1rem, 3.25vw, 3.5rem);
   font-weight: 760;
-  line-height: 1.02;
-  letter-spacing: 0;
-  text-wrap: pretty;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-.home-video-summary h1 span {
-  color: var(--color-sage);
+.home-video-summary h1 em {
+  display: block;
+  font-size: 1.08em;
 }
 
 .home-video-summary p {
   width: 100%;
   max-width: 38rem;
+  text-wrap: pretty;
   margin-top: clamp(1rem, 2vw, 1.4rem);
-  color: rgba(245, 245, 242, 0.62);
+  color: var(--color-muted-gray);
   font-size: clamp(0.95rem, 1.3vw, 1.08rem);
   line-height: 1.65;
 }
@@ -403,7 +411,7 @@ body {
 
 .trust-strip {
   padding: 1.2rem 0 1.35rem;
-  background: #050505;
+  background: #05110d;
   border-top: 1px solid rgba(245, 245, 242, 0.08);
   border-bottom: 1px solid rgba(245, 245, 242, 0.08);
 }
@@ -411,7 +419,7 @@ body {
 .trust-strip__label {
   margin-bottom: 0.75rem;
   text-align: center;
-  color: rgba(160, 167, 170, 0.72);
+  color: var(--color-sage-light);
   font-size: 0.72rem;
   font-weight: 760;
   letter-spacing: 0.16em;
@@ -469,9 +477,10 @@ body {
 }
 
 .home-statement p {
+  font-family: var(--font-heading);
   color: rgba(245, 245, 242, 0.94);
   font-size: clamp(2.15rem, 5.4vw, 6.35rem);
-  line-height: 0.98;
+  line-height: 1.06;
   font-weight: 760;
   letter-spacing: 0;
   text-align: center;
@@ -508,33 +517,33 @@ body {
   background:
     radial-gradient(ellipse at 78% 12%, rgba(245, 245, 242, 0.055), transparent 34rem),
     radial-gradient(ellipse at 18% 0%, rgba(122, 155, 132, 0.1), transparent 44rem),
-    #050505;
+    var(--color-charcoal);
 }
 
 .home-choose {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(122, 155, 132, 0.08), transparent 44rem),
-    linear-gradient(180deg, #11110f 0%, #080807 100%);
+    linear-gradient(180deg, var(--color-dark-slate), var(--color-charcoal));
 }
 
 .home-fit {
   background:
     radial-gradient(ellipse at 20% 10%, rgba(122, 155, 132, 0.12), transparent 36rem),
     radial-gradient(ellipse at 86% 18%, rgba(190, 70, 70, 0.08), transparent 34rem),
-    #070807;
+    var(--color-charcoal);
 }
 
 .home-case-studies {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 50% 20%, rgba(122, 155, 132, 0.1), transparent 46rem),
-    #030303;
+    #05110d;
 }
 
 .home-process {
   background:
     radial-gradient(ellipse at 76% 52%, rgba(95, 135, 110, 0.12), transparent 42rem),
-    #090c0b;
+    var(--color-dark-slate);
 }
 
 .home-process__header {
@@ -553,14 +562,10 @@ body {
   text-wrap: balance;
 }
 
-.home-process__header h2 span {
-  color: #9ebca7;
-}
-
 .faq {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(122, 155, 132, 0.09), transparent 40rem),
-    #050706;
+    var(--color-charcoal);
 }
 
 .home-systems > .pinned-section__content,
@@ -591,9 +596,9 @@ body {
   max-width: 860px;
   color: var(--color-off-white);
   font-size: clamp(2.35rem, 5.25vw, 5.85rem);
-  line-height: 0.96;
+  line-height: 1.06;
   font-weight: 780;
-  letter-spacing: 0;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -898,7 +903,8 @@ body {
 }
 
 .proof-card__label {
-  color: rgba(122, 155, 132, 0.86);
+  color: var(--color-sage-light);
+  border-color: var(--color-sage);
 }
 
 .proof-card h3 {
@@ -1866,10 +1872,11 @@ body {
 .faq__item:hover,
 .faq__item[open] {
   border-color: rgba(122, 155, 132, 0.28);
-  background: rgba(21, 23, 22, 0.94);
+  background: var(--color-dark-slate);
 }
 
 .faq__item summary {
+  font-family: var(--font-heading);
   padding: 1.28rem 1.45rem;
   color: var(--color-off-white);
   font-size: clamp(1rem, 1.5vw, 1.18rem);
@@ -2386,6 +2393,7 @@ body {
   .nav {
     width: calc(100% - 1rem);
     border-radius: 24px;
+    overflow: visible;
   }
 
   .nav-inner {
@@ -2418,7 +2426,7 @@ body {
     padding: 0.7rem;
     border: 1px solid rgba(245, 245, 242, 0.1);
     border-radius: 24px;
-    background: rgba(8, 10, 9, 0.97);
+    background: rgba(6, 29, 22, 0.98);
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
   }
 

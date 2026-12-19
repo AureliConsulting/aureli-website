@@ -1,0 +1,119 @@
+[
+  {
+    "width": 1440,
+    "height": 7436,
+    "body": 1440,
+    "h1": 369.34375,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 9401,
+    "body": 390,
+    "h1": 228.359375,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 10542,
+    "body": 320,
+    "h1": 209.328125,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 375,
+    "height": 9586,
+    "body": 375,
+    "h1": 224.734375,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 430,
+    "height": 9169,
+    "body": 430,
+    "h1": 238.0625,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 8429,
+    "body": 768,
+    "h1": 285.0625,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 6742,
+    "body": 1024,
+    "h1": 304.765625,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 7122,
+    "body": 1280,
+    "h1": 367.21875,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 7558,
+    "body": 1920,
+    "h1": 388.546875,
+    "logos": 36,
+    "videoReady": 0,
+    "animation": [
+      "paused",
+      "paused",
+      "paused"
+    ]
+  }
+]

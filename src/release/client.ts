@@ -1,0 +1,242 @@
+import "./style.css";
+import { actions } from "../../shared/offer.mjs";
+const get = <T extends HTMLElement = HTMLElement>(s: string) =>
+  document.querySelector<T>(s)!;
+const all = (s: string) => document.querySelectorAll<HTMLElement>(s);
+const toggle = get(".toggle"),
+  links = get("#links");
+function menu(open: boolean) {
+  toggle.setAttribute("aria-expanded", String(open));
+  links.classList.toggle("open", open);
+  toggle.textContent = open ? "Close" : "Menu";
+}
+toggle.onclick = () => menu(!links.classList.contains("open"));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && links.classList.contains("open")) {
+    menu(false);
+    toggle.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  if (!(e.target as Element).closest(".toggle")) menu(false);
+});
+document.addEventListener("focusin", (e) => {
+  if (!(e.target as Element).closest("#links,.toggle")) menu(false);
+});
+all("[data-path]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      all("[data-path]").forEach((tab) =>
+        tab.setAttribute("aria-pressed", String(tab === button)),
+      );
+      all("[data-steps]").forEach(
+        (group) => (group.hidden = group.dataset.steps !== button.dataset.path),
+      );
+    }),
+);
+const strip = get(".tools");
+if (strip) {
+  const pause = get<HTMLButtonElement>("#pause"),
+    motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false,
+    paused = motion.matches;
+  const sync = () => {
+    strip.classList.toggle(
+      "moving",
+      visible && !document.hidden && !paused && !motion.matches,
+    );
+    strip.classList.toggle("static", paused || motion.matches);
+    pause.hidden = motion.matches;
+    pause.textContent = paused ? "Resume logos" : "Pause logos";
+  };
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    sync();
+  }).observe(strip);
+  document.addEventListener("visibilitychange", sync);
+  motion.onchange = () => {
+    paused = motion.matches;
+    sync();
+  };
+  pause.onclick = () => {
+    paused = !paused;
+    sync();
+  };
+  sync();
+}
+type EventName =
+  | "page_view"
+  | "cta_select"
+  | "video_start"
+  | "video_quartile"
+  | "video_complete"
+  | "form_start"
+  | "request_saved"
+  | "calendar_open"
+  | "booking_verified";
+const control = get<HTMLDialogElement>("#privacy");
+const usage = get<HTMLInputElement>("#usage"),
+  media = get<HTMLInputElement>("#media");
+const gpc =
+  (navigator as Navigator & { globalPrivacyControl?: boolean })
+    .globalPrivacyControl === true;
+const consentKey = "aureli.optional.1";
+let allow = { usage: false, media: false };
+try {
+  const saved = JSON.parse(localStorage.getItem(consentKey) || "null");
+  if (saved && !gpc)
+    allow = { usage: saved.usage === true, media: saved.media === true };
+} catch {
+  /* Storage is optional. */
+}
+const seen = new Set<string>();
+function event(name: EventName, label = "", once = false) {
+  const type = name.startsWith("video_") ? "media" : "usage";
+  if (gpc || !allow[type] || seen.has(name + label)) return;
+  if (once) seen.add(name + label);
+  document.dispatchEvent(
+    new CustomEvent("aureli:test", {
+      detail: { name, label, page: document.body.dataset.page },
+    }),
+  );
+}
+event("page_view", "", true);
+get("#preferences").onclick = () => {
+  usage.checked = allow.usage;
+  media.checked = allow.media;
+  get("#gpc").hidden = !gpc;
+  usage.disabled =
+    media.disabled =
+    get<HTMLButtonElement>("[value=accept]").disabled =
+      gpc;
+  control.showModal();
+};
+get(".close").onclick = () => control.close();
+control.querySelectorAll<HTMLButtonElement>("button[value]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      const accepted = (box: HTMLInputElement) =>
+        !gpc && (b.value === "accept" || (b.value === "custom" && box.checked));
+      allow = { usage: accepted(usage), media: accepted(media) };
+      try {
+        localStorage.setItem(consentKey, JSON.stringify(allow));
+      } catch {
+        /* In-memory settings still apply. */
+      }
+      control.close();
+      event("page_view", "", true);
+    }),
+);
+document.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    if (a.hasAttribute("data-calendar")) event("calendar_open");
+    for (const [id, [path]] of Object.entries(actions))
+      if (a.getAttribute("href") === path) event("cta_select", id);
+  }),
+);
+document.querySelectorAll("video").forEach((video, i) => {
+  video.onplay = () => event("video_start", String(i), true);
+  video.ontimeupdate = () => {
+    if (video.seeking || !video.duration) return;
+    for (const q of [25, 50, 75])
+      if (video.currentTime >= (video.duration * q) / 100)
+        event("video_quartile", i + "-" + q, true);
+  };
+  video.onended = () => event("video_complete", String(i), true);
+});
+const form = get<HTMLFormElement>("#intake");
+if (form) {
+  const kind = form.dataset.kind!,
+    status = get("#status"),
+    submit = get<HTMLButtonElement>("button[type=submit]");
+  const receipt = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
+    v.toString(16).padStart(2, "0"),
+  ).join("");
+  function options() {
+    if (kind !== "demo") return;
+    const values = new FormData(form),
+      selected = values.getAll("channels");
+    const show = (name: string, on: boolean) => {
+      const field = get<HTMLInputElement | HTMLSelectElement>("#" + name);
+      field.disabled = !on;
+      field.parentElement!.hidden = !on;
+      if (!on) field.value = "";
+    };
+    show("delivery", selected.includes("video"));
+    show(
+      "linkedin",
+      selected.includes("linkedin") ||
+        (selected.includes("video") && values.get("delivery") === "linkedin"),
+    );
+    show("phone", selected.includes("phone"));
+  }
+  options();
+  form.onchange = options;
+  form.oninput = () => event("form_start", kind, true);
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    const data = new FormData(form);
+    submit.disabled = true;
+    status.textContent = "Saving your request…";
+    form.setAttribute("aria-busy", "true");
+    all(".error").forEach((el) => (el.textContent = ""));
+    all("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    try {
+      const response = await fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...Object.fromEntries(data),
+          channels: data.getAll("channels"),
+          kind,
+          version: form.dataset.version,
+          receipt,
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        status.textContent =
+          result.error ||
+          (result.errors
+            ? "Check the highlighted fields and try again."
+            : "Request unavailable. Try again or contact us.");
+        for (const [name, message] of Object.entries(result.errors || {})) {
+          const label = document.getElementById("error-" + name);
+          if (!label) continue;
+          label.textContent = String(message);
+          get('[name="' + name + '"]').setAttribute("aria-invalid", "true");
+        }
+        (get("[aria-invalid=true]") || status).focus();
+        return;
+      }
+      event("request_saved", kind, true);
+      get("#inputs").hidden = true;
+      status.textContent =
+        kind === "withdraw"
+          ? "If this code matched an active demonstration, permission has been withdrawn. Contact us if you need help."
+          : kind === "audit"
+            ? "Request saved. Your audit is pending confirmation. No time has been booked."
+            : kind === "list"
+              ? "Request saved for human review. We won’t contact the prospects."
+              : "Your demonstration request is saved. Keep this private withdrawal code.";
+      if (kind === "demo") {
+        const code = document.createElement("code");
+        code.textContent = receipt;
+        const link = document.createElement("a");
+        link.href = "/withdraw";
+        link.textContent = "Withdraw permission";
+        status.append(code, link);
+      }
+      status.focus();
+    } catch {
+      status.textContent =
+        "We couldn’t confirm your request. Retry here to avoid duplicates, or contact us.";
+      status.focus();
+    } finally {
+      submit.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
+  };
+}

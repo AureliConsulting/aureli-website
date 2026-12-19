@@ -1,0 +1,5 @@
+200 https://aureliconsulting.com/ <title>Aureli Automation Labs | AI for Local Businesses</title>
+404 https://aureliconsulting.com/book
+404 https://aureliconsulting.com/services
+000 https://www.aureliconsulting.com/
+200 https://cal.com/ali-sulaiman-b2yeyp/30min <title>30 Min Meeting | Aureli Consulting | Cal.com</title>

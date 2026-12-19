@@ -1,0 +1,78 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects/wf-001",
+      "destination": "/services/gtm-engineering#infrastructure",
+      "permanent": true
+    },
+    {
+      "source": "/projects/wf-002",
+      "destination": "/services/managed-outbound#channels",
+      "permanent": true
+    },
+    {
+      "source": "/projects/wf-003",
+      "destination": "/services/managed-outbound#research",
+      "permanent": true
+    },
+    {
+      "source": "/projects/wf-004",
+      "destination": "/services/managed-outbound#channels",
+      "permanent": true
+    },
+    {
+      "source": "/projects/wf-005",
+      "destination": "/services/managed-outbound#qualification",
+      "permanent": true
+    },
+    {
+      "source": "/projects/wf-006",
+      "destination": "/services/gtm-engineering#integration",
+      "permanent": true
+    },
+    {
+      "source": "/results",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/100-free-prospects",
+      "destination": "/free-prospect-list",
+      "permanent": true
+    },
+    {
+      "source": "/free-gtm-audit",
+      "destination": "/book",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/notifications",
+      "schedule": "*/10 * * * *"
+    }
+  ]
+}

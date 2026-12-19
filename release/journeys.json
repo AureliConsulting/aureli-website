@@ -1,0 +1,57 @@
+{
+  "navigation": "skip, touch, Escape and all three navigation destinations passed",
+  "motion": "keyboard process, manual pause, offscreen suspension and reduced motion passed",
+  "forms": "demo consent, conditional validation, 503 recovery, private withdrawal, list and audit after rejection passed",
+  "privacy": {
+    "outside": [],
+    "stages": [
+      "default",
+      "refused",
+      "accepted",
+      "withdrawn",
+      "GPC"
+    ],
+    "eventNames": [
+      "page_view",
+      "form_start",
+      "request_saved"
+    ]
+  },
+  "resize": [
+    {
+      "url": "/",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/pricing",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/book",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/services",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/test-aureli",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/free-prospect-list",
+      "before": 320,
+      "resized": 320
+    },
+    {
+      "url": "/case-studies",
+      "before": 320,
+      "resized": 320
+    }
+  ]
+}

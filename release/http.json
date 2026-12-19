@@ -1,0 +1,161 @@
+[
+  {
+    "url": "/",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/services",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/services/managed-outbound",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/services/gtm-engineering",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/services/collaborative-implementation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/pricing",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/case-studies",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/about",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/contact",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/faq",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/insights",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/insights/meeting-fees",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/insights/choose-an-engagement",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/book",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/test-aureli",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/free-prospect-list",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/privacy",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/terms",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/withdraw",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "url": "/not-found",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "url": "/projects/no",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "url": "/projects/wf-001",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/gtm-engineering#infrastructure"
+  },
+  {
+    "url": "/projects/wf-002",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/managed-outbound#channels"
+  },
+  {
+    "url": "/projects/wf-003",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/managed-outbound#research"
+  },
+  {
+    "url": "/projects/wf-004",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/managed-outbound#channels"
+  },
+  {
+    "url": "/projects/wf-005",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/managed-outbound#qualification"
+  },
+  {
+    "url": "/projects/wf-006",
+    "status": 308,
+    "expected": 308,
+    "location": "/services/gtm-engineering#integration"
+  },
+  {
+    "url": "/results",
+    "status": 308,
+    "expected": 308,
+    "location": "/case-studies"
+  },
+  {
+    "url": "/100-free-prospects",
+    "status": 308,
+    "expected": 308,
+    "location": "/free-prospect-list"
+  },
+  {
+    "url": "/free-gtm-audit",
+    "status": 308,
+    "expected": 308,
+    "location": "/book"
+  }
+]

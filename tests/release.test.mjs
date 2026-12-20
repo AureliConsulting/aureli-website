@@ -231,11 +231,43 @@ const html = (path) =>
 test("public HTML contains approved pricing, evidence, calls and unique metadata", async () => {
   const home = await html("/"),
     price = await html("/pricing");
-  for (const page of [home, price, await html("/faq"), await html("/terms")])
+  for (const page of [price, await html("/faq"), await html("/terms")])
     assert.ok(page.includes(guarantee));
   for (const p of plans)
-    for (const page of [home, price])
-      assert.ok(page.includes(p.price) && page.includes(p.extra));
+    assert.ok(price.includes(p.price) && price.includes(p.extra));
+  assert.ok(!home.includes(guarantee));
+  assert.match(home, /\$3,000 upfront/);
+  assert.match(home, /href="\/pricing"/);
+  assert.doesNotMatch(home, /class="fee-group"|class="pledge"|class="invoice"/);
+  assert.equal(price.match(/class="fee-group"/g)?.length, 3);
+  assert.equal(price.match(/class="rate"/g)?.length, 4);
+  assert.match(price, /Questions about fees/);
+  const services = await html("/services");
+  for (const path of [
+    "/services",
+    "/services/managed-outbound",
+    "/services/gtm-engineering",
+  ]) {
+    const service = await html(path);
+    assert.doesNotMatch(
+      service,
+      /\$[0-9]|class="pledge"|When to hire, outsource or build/,
+    );
+    assert.match(service, /href="\/pricing/);
+  }
+  for (const name of [
+    "Prospect research",
+    "Buying signals",
+    "Personalized outreach",
+    "Follow-ups",
+    "Pipeline management",
+    "Qualified meetings",
+  ])
+    assert.ok(services.includes("<h2>" + name + "</h2>"));
+  assert.match(services, /RemovedFast/);
+  assert.match(services, /download="aureli-prospect-tracker.csv"/);
+  assert.equal(services.match(/src="\/images\/stack\//g)?.length, 36);
+  assert.doesNotMatch(await html("/services/gtm-engineering"), /class="rail"/);
   for (const [url] of Object.values(actions))
     assert.ok(home.includes('href="' + url + '"'));
   assert.match(price, /\$250–\$750/);

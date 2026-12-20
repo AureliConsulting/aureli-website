@@ -83,7 +83,10 @@ try {
       .then((t) => t.includes("Integration")),
     true,
   );
-  await go("/services/gtm-engineering");
+  await click('[data-steps="1"] a');
+  await p.waitForURL(base + "/services/gtm-engineering");
+  await click('a[href="/services#tools"]');
+  await p.waitForURL(base + "/services#tools");
   await p.locator(".tools").scrollIntoViewIfNeeded();
   await p.waitForSelector(".tools.moving");
   await click("#pause");
@@ -95,7 +98,17 @@ try {
   assert.equal(await p.evaluate(() => document.getAnimations().length), 0);
   log.motion =
     "keyboard process, manual pause, offscreen suspension and reduced motion passed";
-  await go("/pricing");
+  await go("/services");
+  const tracker = p.waitForEvent("download");
+  await click(".resource a[download]");
+  assert.equal(
+    (await tracker).suggestedFilename(),
+    "aureli-prospect-tracker.csv",
+  );
+  await click(".services .end a");
+  await p.waitForURL(base + "/pricing");
+  await click('a[href="#example-invoice"]');
+  await p.waitForURL(base + "/pricing#example-invoice");
   const subtotal = p.locator("#subtotal");
   assert.equal(await subtotal.innerText(), "$5,000–$9,000");
   await p.selectOption("#attended", "0");

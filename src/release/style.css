@@ -112,7 +112,6 @@ header {
 #links,
 .btn,
 .row,
-.diagram,
 .end {
   display: flex;
   align-items: center;
@@ -503,18 +502,6 @@ details p {
 .steps details[open] p {
   margin-bottom: 1.2rem;
 }
-.diagram {
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  font-size: 0.9rem;
-  color: var(--green);
-  font-weight: 620;
-}
-.diagram span + span::before {
-  content: "→";
-  margin-right: 0.85rem;
-  color: var(--muted);
-}
 #faq > p {
   margin-bottom: 0;
 }
@@ -616,6 +603,24 @@ blockquote {
 }
 .tools.static .rail > div {
   animation: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+}
+.tools.static .rail span {
+  width: auto;
+}
+@media (max-width: 48rem) {
+  .tools.static .rail > div {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .tools.static .rail span {
+    height: 3.5rem;
+  }
+  .tools.static .rail + .rail {
+    border-top: 1px solid var(--line);
+  }
 }
 @keyframes slide {
   to {
@@ -640,9 +645,6 @@ blockquote {
   max-width: 76ch;
 }
 .pledge p:last-child {
-  margin-bottom: 0;
-}
-#plans .pledge:last-child {
   margin-bottom: 0;
 }
 .end {
@@ -1077,14 +1079,186 @@ dialog .row {
 .collaboration p:first-child {
   margin-top: 0;
 }
-.routing {
-  max-width: 66ch;
-  padding-left: 1.5rem;
-  margin-bottom: 2rem;
+.overview h2,
+.fee-group h2 {
+  margin: 0;
 }
-.routing li {
-  margin-bottom: 0.85rem;
+.overview p:first-child,
+.campaign dl,
+.fee-group p,
+.brief dd,
+.routing-checks dl,
+.routing-checks dd {
+  margin: 0;
+}
+.overview p + p {
+  margin-top: 1rem;
+}
+.work {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+.capabilities > div {
+  border-top: 1px solid var(--line);
+  padding: 1.4rem 0;
+}
+.capabilities h2 {
+  font-size: clamp(1.4rem, 2vw, 1.75rem);
+  margin: 0 0 0.6rem;
+}
+.capabilities p {
+  margin: 0;
+}
+.campaign {
+  padding-top: 1px;
+}
+.brief {
+  background: var(--wash);
+  padding: clamp(1.4rem, 3vw, 2.35rem);
+  border-top: 3px solid var(--green);
+}
+.brief h2 {
+  font-size: clamp(1.9rem, 3vw, 2.45rem);
+  margin: 0.6rem 0 1rem;
+}
+.brief dl > div,
+.routing-checks dl > div {
+  border-top: 1px solid var(--line);
+  padding: 1.05rem 0;
+}
+.brief dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-bottom: 0.2rem;
+}
+.brief dd,
+.routing-checks dt {
+  font-weight: 610;
+}
+.brief a,
+.steps > a {
+  display: inline-block;
+  margin-top: 1rem;
+}
+.resource {
+  margin: 2rem 0 0;
+  padding-inline: clamp(0rem, 2vw, 2rem);
+}
+.resource h3 {
+  font-size: 1.28rem;
+}
+.resource p,
+.campaign a,
+.fee-group a {
+  font-size: 0.95rem;
+}
+.steps > p {
+  font-size: 1.13rem;
+  max-width: 60ch;
+}
+.services .collaboration h2 {
+  margin: 0;
+}
+.routing-checks {
+  max-width: 68ch;
+  padding: 1.8rem clamp(1rem, 3vw, 2.1rem);
+  margin: 2rem 0;
+  background: var(--wash);
+}
+.routing-checks figcaption {
+  font-weight: 680;
+  color: var(--green);
+  margin: 0 0 1rem;
+}
+.routing-checks dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 1rem;
+}
+.routing-checks dl > div:last-child {
+  padding-bottom: 0;
+}
+.routing-checks dd {
   color: var(--body);
+}
+.pricing .intro > p {
+  max-width: 58ch;
+}
+.pricing #plans {
+  padding-bottom: 0;
+}
+.fee-group {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: var(--gap);
+  padding: 2.1rem 0;
+  border-top: 1px solid var(--line);
+}
+.fee-group h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  text-wrap: balance;
+}
+.fee-group p {
+  margin-top: 0.6rem;
+}
+.fee-group a {
+  display: inline-block;
+  margin-top: 0.85rem;
+}
+.fee-group > div:first-child p {
+  max-width: 32ch;
+}
+.rate + .rate {
+  border-top: 1px solid var(--line);
+  padding-top: 1.4rem;
+  margin-top: 1.4rem;
+}
+.rate h3 {
+  font-size: 1.12rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.2rem;
+}
+.billing {
+  border: 0;
+  padding: 0 0 var(--space);
+}
+.billing .invoice {
+  margin: 0 0 2.6rem;
+}
+.invoice h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  margin: 1rem 0;
+}
+.billing .pledge {
+  margin-bottom: 0;
+}
+.billing-questions .btn {
+  margin-top: 2rem;
+}
+@media (max-width: 53rem) {
+  .work,
+  .fee-group,
+  .routing-checks dl > div {
+    grid-template-columns: 100%;
+  }
+  .overview,
+  .fee-group {
+    gap: 1.3rem;
+  }
+  .resource {
+    padding-inline: 0;
+  }
+  .fee-group > div:first-child p {
+    max-width: none;
+  }
+  .fee-group h2 {
+    font-size: 1.8rem;
+  }
+  .routing-checks dl > div {
+    gap: 0.45rem;
+  }
 }
 .worksheet {
   padding: 1.6rem 0;
@@ -1105,7 +1279,6 @@ dialog .row {
 .invoice dd {
   margin: 0;
 }
-.rates article,
 .invoice {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
@@ -1113,35 +1286,12 @@ dialog .row {
   padding: 1.55rem 0;
   border-top: 1px solid var(--line);
 }
-.rates h3 {
-  margin-bottom: 0.4rem;
-  font-size: 1.22rem;
-  letter-spacing: -0.02em;
-}
-.rates p {
-  margin: 0;
-}
-.rates summary {
-  justify-content: flex-start;
-  font-size: 0.98rem;
-  padding: 0.8rem 0;
-  color: var(--green);
-}
-.rates details {
-  border: none;
-}
-.rates summary::after {
-  margin: 0;
-}
 .invoice {
   grid-template-columns: repeat(2, 1fr);
   background: var(--wash);
   padding: clamp(1.3rem, 3vw, 2.3rem);
   margin: 1.2rem 0 2rem;
   border: 0;
-}
-.invoice h3 {
-  margin: 1rem 0;
 }
 .invoice select {
   max-width: 7rem;
@@ -1201,13 +1351,9 @@ dialog .row {
   margin-top: 1rem;
 }
 @media (max-width: 53rem) {
-  .invoice,
-  .rates article {
+  .invoice {
     grid-template-columns: 100%;
     gap: 1.2rem;
-  }
-  .rates article {
-    gap: 0.8rem;
   }
   .worksheet dl {
     grid-template-columns: 100%;

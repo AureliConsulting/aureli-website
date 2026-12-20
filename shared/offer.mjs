@@ -43,6 +43,7 @@ export function meetingCosts(attended) {
     total: fees(upfront),
   };
 }
+export const projectRange = "$3,500–$7,000";
 export const plans = [
   {
     title: "Performance managed outbound",
@@ -56,9 +57,9 @@ export const plans = [
   },
   {
     title: "Fixed-price managed outbound",
-    price: "Individual fixed quote",
+    price: "Custom quote",
     extra:
-      "Your quote sets the upfront and recurring amounts. No automatic meeting fee. Check which software, labor and operating costs it includes.",
+      "The price depends on how many people we contact, how much research each takes and which channels we use. The quote lists upfront and monthly payments, inclusions and extra costs. There’s no automatic meeting fee.",
     scope:
       "We agree on lead volume, research depth and channels, then run the program.",
     ownership:
@@ -67,11 +68,10 @@ export const plans = [
   },
   {
     title: "GTM engineering",
-    price: "Typically $3,500–$7,000",
+    price: "Typically " + projectRange,
     extra:
-      "Initial project range. We quote maintenance separately. Larger builds, independent deployments and IP acquisition depend on scope.",
-    scope:
-      "We design, integrate and test a custom acquisition system. Upfront terms follow your quote.",
+      "Your quote sets the payment schedule for the initial build. We price maintenance separately. Larger builds, independent deployments and buying the IP rights require a custom quote.",
+    scope: "We build and test a system your team can run.",
     ownership:
       "Hosting, ownership, account access, handover and operations depend on your agreement.",
     eligibility:
@@ -81,8 +81,8 @@ export const plans = [
     title: "Collaborative implementation",
     price: "From $500",
     extra:
-      "We agree on payment, support and maintenance up front. Third-party software costs extra.",
-    scope: "Your team implements with our guidance and review.",
+      "We agree on the payment schedule, support and maintenance before you start. Third-party software costs extra.",
+    scope: "Your team does the build. We guide the work and test it with you.",
     ownership:
       "We agree where the work lives, what you can reuse and who maintains it.",
     eligibility: "Outside the 10-call guarantee.",

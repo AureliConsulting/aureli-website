@@ -12,7 +12,7 @@ The ivory design pairs Michael Vega’s words and video with the Vega’s PCs re
 
 [Test Aureli](http://127.0.0.1:4180/test-aureli) · [Invoice calculator](http://127.0.0.1:4180/pricing#example-invoice) · [Sales conversation worksheet](http://127.0.0.1:4180/insights/choose-an-engagement) · [California privacy review](california-privacy-review.md)
 
-The [critique](site-critique.md) describes the site before this pass. The homepage pairs the Vega’s PCs result with a way to try the outreach on your own business. Services hosts the interactive process and collaborative option. GTM engineering hosts the tool carousel. Only the homepage uses the closing audit section. Prospect exclusions are optional.
+The [critique](site-critique.md) describes the site before this pass. The homepage pairs the Vega’s PCs result with a way to try the outreach on your own business. [Services](http://127.0.0.1:4180/services) includes the RemovedFast campaign, a blank prospect tracker, the interactive process, collaborative implementation and the tool carousel. [Pricing](http://127.0.0.1:4180/pricing) groups the two managed plans together and covers project costs, meeting fees, the guarantee and ownership. Only the homepage uses the closing audit section. Prospect exclusions are optional.
 
 **Owner review before launch.** Ali’s existing recording and captions retain the original fee wording. The player displays the correction. Record the replacement from the [commercial reference](commercial-source-of-truth.md), then update audio, captions and transcript together. Confirm the proposed list-use and contract language with counsel and check advertising, retention and broker classification against actual operations.
 

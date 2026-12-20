@@ -67,8 +67,9 @@ try {
     await p.evaluate(() => document.fonts.ready);
     await p.locator("#process").evaluate((e) => e.scrollIntoView());
     await snap("process-" + width);
-    await p.goto(base + "/services/gtm-engineering");
     assert.equal(await p.locator(".rail img").count(), 36);
+    await p.goto(base + "/services/gtm-engineering");
+    assert.equal(await p.locator(".rail img").count(), 0);
   }
   for (const url of [
     ...routes,

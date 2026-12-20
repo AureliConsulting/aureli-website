@@ -2,25 +2,23 @@ import type { ReactNode } from "react";
 import {
   CTA,
   Paths,
-  Process,
   FAQ,
-  Tools,
   Testimonial,
   Media,
   Pricing,
+  PriceOverview,
   Pledge,
   managed,
   engineering,
   collab,
 } from "./parts";
+import { Services, RoutingChecks } from "./services";
 import { Form } from "./form";
 import { PrivacyPolicy } from "./privacy";
 import {
   actions,
   email,
   facts,
-  plans,
-  optional,
   rights,
   calendar,
   deliverable,
@@ -75,7 +73,7 @@ function Home() {
           <CTA kind="list" soft />
         </div>
       </section>
-      <Pricing />
+      <PriceOverview />
       <FAQ />
       <section className="end" id="final-cta">
         <div>
@@ -88,44 +86,6 @@ function Home() {
         <CTA kind="audit" />
       </section>
     </>
-  );
-}
-function Alternatives() {
-  return (
-    <section>
-      <h2>When to hire, outsource or build</h2>
-      <div className="grid two">
-        {[
-          [
-            "Hire a sales development rep",
-            "A dedicated employee gives you direct control and room to adjust daily. Budget for salary, hiring, tools and coaching. Best when someone has time to manage the role.",
-          ],
-          [
-            "Use a lead generation agency",
-            "Useful when you already know your market and need additional prospecting capacity. Compare retainer and appointment charges, data access and flexibility to change targeting.",
-          ],
-          [
-            "Build internally",
-            "Your team can own the accounts, rules and day-to-day decisions. Allow time for integration and maintenance. This can suit strict internal access requirements.",
-          ],
-          [
-            "Work with Aureli",
-            "Work with one partner on strategy and execution or commission a specific build. You handle sales conversations and approve targeting. Managed work uses Aureli infrastructure. Compare fees and ownership before choosing.",
-          ],
-        ].map(([h, p]) => (
-          <article key={h} className="panel">
-            <h3>{h}</h3>
-            <p>{p}</p>
-          </article>
-        ))}
-      </div>
-      <p>
-        <a href="/insights/choose-an-engagement">
-          Review your last ten conversations with our worksheet →
-        </a>
-      </p>
-      <a href="/pricing">Compare fees →</a>
-    </section>
   );
 }
 export type Page = {
@@ -156,39 +116,10 @@ add(
 );
 add(
   "/services",
-  "Who should run your outbound?",
-  "If you have time to sell but no time to prospect, we can run outreach. If good replies go unanswered, we can fix how they reach your team.",
-  <>
-    <Paths heading="h2" />
-    <section className="split collaboration" id="collaborative-implementation">
-      <div>
-        <span className="eyebrow">Collaborative implementation</span>
-        <h2>Build it with us</h2>
-        <p>
-          <strong>{plans[3].price}.</strong> {plans[3].extra}
-        </p>
-      </div>
-      <div>
-        <p>
-          Your team does the build. Bring one workflow and the person who will
-          run it. We’ll agree on the result, the review points and what counts
-          as complete before you start.
-        </p>
-        <p>
-          For example, your team could set up a rule to assign incoming replies.
-          We’d review the rule together and test what happens when two reps own
-          the same account. The agreed tests define when the work is done.
-        </p>
-        <p>
-          {plans[3].ownership} The managed outbound guarantee excludes this
-          work.
-        </p>
-        <a href="/contact">Ask about a workflow →</a>
-      </div>
-    </section>
-    <Process />
-    <Alternatives />
-  </>,
+  "Outbound sales services",
+  "We find buyers, start conversations and book sales calls. If your reps already do the outreach, we can build the tools they need to keep track of every reply.",
+  <Services />,
+  "services",
 );
 add(
   managed,
@@ -202,9 +133,9 @@ add(
       us a starting point for the search.
     </p>
     <p id="proof">
-      For RemovedFast, a reputation management company, we looked for local
-      businesses with poor reviews, verified their contact details and built a
-      four-step email sequence.
+      <a href="/services#campaign-name">
+        See how we chose businesses for RemovedFast →
+      </a>
     </p>
     <h2 id="channels">How would we approach you?</h2>
     <p>
@@ -223,15 +154,11 @@ add(
     <p>
       We typically spend the first month on research, setup and launch. In month
       two we test messages and channels against the replies. In month three we
-      review which buyers took calls and adjust the next list. Your guarantee
-      clock starts when the first campaign goes live.
+      review which buyers took calls and adjust the next list.
     </p>
-    <p>
-      You can see who we contacted, how they responded and what led to each
-      meeting. {rights}
-    </p>
-    <Pledge />
-    <a href="/pricing">Compare managed fees and see an example invoice →</a>
+    <a href="/pricing#managed-outbound">
+      Compare managed plans and try the invoice calculator →
+    </a>
   </>,
   "service",
 );
@@ -240,58 +167,45 @@ add(
   "GTM engineering",
   "We connect your research tools, inbox and CRM so every interested buyer reaches the right sales rep with the full conversation.",
   <>
-    <h2 id="infrastructure">A buyer replies to an old sales rep</h2>
+    <h2 id="infrastructure">
+      A buyer replies to a rep who’s changed territories
+    </h2>
     <p>
-      Suppose a distributor asks for a quote. The rep who started the thread has
-      changed territories. The CRM lists a new owner, but the message is sitting
-      in the old inbox.
+      Suppose a distributor asks for a quote. The CRM lists a new account owner,
+      but the message is sitting in the previous rep’s inbox.
     </p>
     <h2 id="integration">How we’d route that reply</h2>
-    <ol className="routing">
-      <li>
-        <strong>Find the account.</strong> Match the sender to an existing CRM
-        record and check the current territory owner.
-      </li>
-      <li>
-        <strong>Assign the follow-up.</strong> Give the current rep a task with
-        the original thread. Send missing or conflicting matches to a person for
-        review.
-      </li>
-      <li>
-        <strong>Check for failures.</strong> If the CRM is offline, queue the
-        message for retry. Check for an existing task before creating another.
-      </li>
-    </ol>
+    <p>
+      We match the sender to an account, look up the current owner and send that
+      rep the original conversation. Then we test what happens when a match
+      isn’t straightforward.
+    </p>
+    <RoutingChecks />
     <h2>What your team would receive</h2>
     <p>
-      For this example, a handover could include the routing rules, test results
-      for duplicate and unassigned accounts, and a guide to replaying a failed
-      message. We agree on the exact files, access, hosting and ongoing support
-      in your proposal.
+      For this workflow, we’d walk your team through the routing rules and leave
+      you with the test results and instructions for retrying a failed message.
+      We’ll <a href="/services#tools">check your current tools</a> before we
+      scope the build.
     </p>
     <p>
-      <strong>{plans[2].price}.</strong> {plans[2].extra} {plans[2].ownership}
+      <a href="/pricing#engineering">See project costs</a> or{" "}
+      <a href={collab}>build it yourself with our help</a>.
     </p>
     <p>
-      {optional} This option only covers management fees. Project and
-      maintenance charges are separate. The 10-call guarantee applies only to
-      managed outbound.
-    </p>
-    <p>
-      <a href={collab}>Prefer to build with our guidance? →</a>
-    </p>
-    <Tools />
-    <p>
-      <a href="/book">Bring a missed reply to a free audit →</a>
+      <a className="btn" href="/book">
+        Bring a missed reply to a free audit →
+      </a>
     </p>
   </>,
   "service",
 );
 add(
   "/pricing",
-  "What does outbound cost?",
-  "Compare what you pay at kickoff, what changes each month and when a meeting earns a fee.",
-  <Pricing full />,
+  "Pricing",
+  "Compare monthly fees and meeting charges for managed outbound, or see what it costs to build a system for your own team.",
+  <Pricing />,
+  "pricing",
 );
 add(
   "/case-studies",

@@ -123,6 +123,15 @@ export function PrivacyPolicy() {
         Contact the company identified in the message or ask us to help identify
         the appropriate contact.
       </p>
+      <h2 id="editorial">Editorial accounts</h2>
+      <p>
+        For invited staff, we store names, email addresses, roles and password
+        hashes to manage access. The studio uses a sign-in cookie that expires
+        after 12 hours. We use a hash of the network address to limit repeated
+        sign-in attempts. Account records, review notes and revision history
+        identify who changed or approved an article. We keep these records
+        until manually removed. A released article shows its public byline.
+      </p>
       <h2 id="tracking">Browser storage and tracking</h2>
       <p>
         This site serves its own videos, logos and fonts. The calendar opens

@@ -37,6 +37,7 @@ export const nav = [
   ["/services", "Services"],
   ["/pricing", "Pricing"],
   ["/case-studies", "Results"],
+  ["/insights","Blog"],
   actions.list,
 ];
 export function Header({ path }: { path: string }) {
@@ -92,7 +93,6 @@ export function Footer() {
           {[
             [
               ...nav.slice(0, -1),
-              ["/insights", "Buyer guides"],
               ["/contact", "Contact"],
             ],
             [

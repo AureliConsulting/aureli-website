@@ -22,7 +22,7 @@ The [critique](site-critique.md) describes the site before this pass. The homepa
 - [Updated commercial source and recording discrepancies](commercial-source-of-truth.md)
 - [All 54 issue dispositions](issue-register.csv) · [All 126 transcript observations](vsl-traceability-matrix.csv)
 - [Score review](score-review.md) · [Scoring workbook data](scorecard.csv)
-- [Editorial and industry program](editorial.md)
+- [Blog](http://127.0.0.1:4180/insights) · [Studio](http://127.0.0.1:4180/studio) · [Team access, release process and Hermes integration](editorial.md)
 
 **Hold publication.** Five audit findings remain blocked. COM-02 concerns the recorded fee conflict. COM-07 requires evidence release clearance. ANA-02 requires verified booking and CRM wiring. SEO-01 and SEO-02 need the approved deployment, domain and certificate checks. Separately provision production database and notifications, finish the privacy and legal review, and confirm manual fulfillment ownership. The unsupported Motogistics number is withheld. These are not conditions for opening the local review.
 

@@ -1,9 +1,15 @@
+import { releases, rss } from "./blog.mjs";
 import { build } from "vite";
 import { mkdir, writeFile, readFile, cp, unlink } from "node:fs/promises";
 import sharp from "sharp";
 import { site } from "../shared/offer.mjs";
 import { redirects } from "../shared/redirects.mjs";
-const base = { configFile: false, publicDir: false, logLevel: "warn" };
+const base = {
+  configFile: false,
+  esbuild: { jsx: "automatic" },
+  publicDir: false,
+  logLevel: "warn",
+};
 await build({
   ...base,
   build: {
@@ -17,15 +23,22 @@ const { generate } = await import("../.local/ssg/render.mjs");
 const preview =
   process.env.VERCEL_ENV === "preview" ||
   process.env.VERCEL_ENV === "development";
-const pages = generate(preview);
+const articles = await releases();
+const pages = generate(preview, articles);
 await build({
   ...base,
   build: {
-    rollupOptions: { input: "src/release/entry.html" },
+    rollupOptions: {
+      input: ["src/release/entry.html", "src/studio/studio.html"],
+    },
     outDir: "dist",
     emptyOutDir: true,
   },
 });
+const studioFile = "dist/src/studio/studio.html";
+await writeFile("dist/studio.html", await readFile(studioFile));
+await unlink(studioFile);
+await writeFile("dist/feed.xml", rss(articles));
 const templatePath = "dist/src/release/entry.html";
 const template = await readFile(templatePath, "utf8");
 await unlink(templatePath);
@@ -48,19 +61,28 @@ for (const page of pages) {
     .replace("<!--page-->", () => page.html)
     .replace("<body>", '<body data-page="' + page.path + '">');
   await writeFile(file, html);
-  const lines = [""];
-  for (const word of page.title.split(" ")) {
-    if ((lines.at(-1) + word).length > 25) lines.push("");
-    lines[lines.length - 1] += word + " ";
+  const lines = [];
+  let rest = Array.from(page.title);
+  while (rest.length) {
+    let length = Math.min(28, rest.length);
+    if (rest.length > length) {
+      const space = rest.slice(0, length).lastIndexOf(" ");
+      if (space >= 18) length = space;
+    }
+    lines.push(rest.splice(0, length).join("").trim());
+    if (rest[0] === " ") rest.shift();
   }
+  const size = Math.min(60, Math.floor(340 / lines.length));
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf8f2"/><g font-family="Arial" fill="#0c4939"><text x="205" y="135" font-size="44">Aureli Consulting</text>' +
     lines
       .map(
         (l, i) =>
           '<text x="80" y="' +
-          (300 + i * 85) +
-          '" font-size="68" fill="#22231f">' +
+          (260 + i * size * 1.15) +
+          '" font-size="' +
+          size +
+          '" fill="#22231f">' +
           escape(l) +
           "</text>",
       )

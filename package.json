@@ -7,9 +7,10 @@
     "dev": "npm run build && npm run preview",
     "build": "tsc && node scripts/build.mjs",
     "preview": "node scripts/preview.mjs",
-    "lint": "eslint src/release shared scripts api server tests",
+    "lint": "eslint src/release src/studio shared scripts api server tests",
     "test": "node --test tests/*.test.mjs",
-    "e2e": "node tests/browser.mjs"
+    "e2e": "node tests/browser.mjs",
+    "test:studio": "node tests/studio-browser.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

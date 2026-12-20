@@ -9,6 +9,10 @@ Use Node 24 and npm from the repository root. The production build statically re
 3. With Chrome available, run `npm run e2e`, `node tests/render.mjs` and `node tests/lighthouse.mjs` in sequence. Tests use loopback port 4180. The form suite uses synthetic requests. Repeat runs within the same hour can encounter the abuse limit. Keep production credentials out of these tests.
 4. The sandbox stores PostgreSQL data using PGlite under .local/review-db and emits one reference-only file per notification into .local/inbox. These ignored files are private. The preview process never uses the hosted database or sends a webhook. The local rate key rotates when restarted. The server binds only to loopback and sends a noindex header.
 
+## Editorial access
+
+Read the [Studio deployment notes](editorial.md) before configuring a hosted build. The blog requires migration 002 and a separate read-only build connection for production. The Studio uses its own client bundle and staff sessions.
+
 ## Database and internal notifications
 
 No live changes have been made. After approval, use a separate test environment before production. Do not use real prospects to test.

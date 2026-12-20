@@ -72,6 +72,8 @@ try {
   }
   for (const url of [
     ...routes,
+    "/studio",
+    "/feed.xml",
     "/withdraw",
     "/not-found",
     "/projects/no",
@@ -80,7 +82,8 @@ try {
     const response = await p.request.get(base + url, { maxRedirects: 0 });
     const expected = redirects[url]
       ? 308
-      : routes.includes(url) || url === "/withdraw"
+      : routes.includes(url) ||
+          ["/withdraw", "/studio", "/feed.xml"].includes(url)
         ? 200
         : 404;
     checks.push({
@@ -131,7 +134,8 @@ try {
       for (const link of result.links)
         if (
           !routes.includes(link.split("#")[0]) &&
-          !link.startsWith("/withdraw")
+          !link.startsWith("/withdraw") &&
+          link !== "/feed.xml"
         )
           broken.push(link);
       delete result.links;

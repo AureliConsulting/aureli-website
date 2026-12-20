@@ -5,6 +5,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
       "source": "/about",
       "destination": "/contact",
       "permanent": true
@@ -61,6 +66,13 @@
     }
   ],
   "headers": [
+    {
+      "source": "/studio",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

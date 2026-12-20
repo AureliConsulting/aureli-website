@@ -1,0 +1,113 @@
+.inner.blog {
+  max-width: 1120px;
+}
+.blog-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: var(--space) 0 3rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.blog-intro p {
+  margin-bottom: 0;
+  font-size: 1.14rem;
+}
+.story-link {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.drawing {
+  display: block;
+  width: 100%;
+  background: #e6ebe0;
+  color: #174d3e;
+}
+.story-link:nth-child(even) .drawing {
+  background: #efe6d6;
+  color: #503e30;
+}
+.story-link h2 {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  margin: 0.8rem 0;
+}
+.story-link p {
+  font-weight: 400;
+  margin: 0.8rem 0;
+}
+.story-link:hover h2 {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-decoration-thickness: 1px;
+}
+.story-link div > span {
+  font-size: 0.94rem;
+  font-weight: 630;
+  color: var(--green);
+}
+.story-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 490;
+  letter-spacing: 0;
+}
+.story-meta span {
+  color: var(--green);
+  font-weight: 730;
+  margin-right: 1rem;
+}
+.back-blog {
+  display: inline-block;
+  margin: 2.75rem 0;
+}
+.story h1 {
+  margin: 1rem 0 1.4rem;
+  font-size: clamp(2.3rem, 4.7vw, 4rem);
+}
+.standfirst {
+  font-size: clamp(1.12rem, 1.55vw, 1.3rem);
+  line-height: 1.55;
+}
+.byline {
+  font-weight: 600;
+  font-size: 0.93rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+.story > div > p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.story h2 {
+  margin-top: 2.2rem;
+  font-size: 2rem;
+}
+.related {
+  margin-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.related a {
+  display: inline-block;
+  margin: 0 1rem 1rem 0;
+}
+@media (max-width: 44rem) {
+  .story-link {
+    grid-template-columns: 100%;
+    gap: 1.2rem;
+    padding: 1.8rem 0;
+  }
+  .story-link .drawing {
+    height: 11rem;
+  }
+  .story > div > p {
+    font-size: 1rem;
+  }
+}

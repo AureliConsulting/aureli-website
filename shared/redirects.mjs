@@ -1,4 +1,5 @@
 export const redirects = {
+  "/blog": "/insights",
   "/about": "/contact",
   "/services/collaborative-implementation":
     "/services#collaborative-implementation",

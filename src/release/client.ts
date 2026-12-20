@@ -1,4 +1,5 @@
 import "./style.css";
+import "./blog.css";
 import { actions, meetingCosts } from "../../shared/offer.mjs";
 const get = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;

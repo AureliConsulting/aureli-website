@@ -3,6 +3,7 @@ import { readFile, mkdir, writeFile } from "node:fs/promises";
 export async function local(path) {
   const db = new PGlite(path);
   await db.exec(await readFile(new URL("./001.sql", import.meta.url), "utf8"));
+  await db.exec(await readFile(new URL("./002.sql", import.meta.url), "utf8"));
   const wrap =
     (tx) =>
     async (sql, params = []) =>

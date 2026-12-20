@@ -15,7 +15,6 @@ import {
 } from "./parts";
 import { Form } from "./form";
 import { PrivacyPolicy } from "./privacy";
-import { published } from "../../shared/editorial.mjs";
 import {
   actions,
   email,
@@ -27,7 +26,6 @@ import {
   deliverable,
   demo,
 } from "../../shared/offer.mjs";
-const articles = published();
 function Home() {
   return (
     <>
@@ -357,91 +355,6 @@ add(
   "Fees, ownership and what happens if a buyer misses a call.",
   <FAQ full />,
 );
-add(
-  "/insights",
-  "Buyer guides",
-  "Work through a sample meeting fee or review your last ten sales conversations.",
-  <div className="grid two">
-    {articles.map((a) => (
-      <a className="panel path" href={"/" + a.type + "/" + a.slug} key={a.slug}>
-        <h2>{a.title}</h2>
-        <p>{a.summary}</p>Read guide →
-      </a>
-    ))}
-  </div>,
-);
-// Look up titles during rendering, after every route has been registered.
-function RelatedPages({ urls }: { urls: string[] }) {
-  return (
-    <>
-      <h2>Related pages</h2>
-      {urls.map((url) => {
-        const page = pages.find((p) => p.path === url);
-        if (!page) throw new Error("Unknown guide link " + url);
-        return (
-          <p key={url}>
-            <a href={url}>{page.title}</a>
-          </p>
-        );
-      })}
-    </>
-  );
-}
-function ConversationWorksheet() {
-  const columns = ["Origin", "Trigger", "Reply", "Owner", "Next step"];
-  const prompts = [
-    "Who reached out first?",
-    "Why then?",
-    "What did the buyer ask?",
-    "Who followed up?",
-    "What did you agree to do?",
-  ];
-  const csv =
-    [columns.join(","), ...Array(10).fill(",,,,")].join("\r\n") + "\r\n";
-  return (
-    <div className="worksheet">
-      <h2>Ten-conversation worksheet</h2>
-      <p>
-        Fill one row per conversation. Leave a cell blank if you don’t know what
-        happened. Look for the column with the most gaps.
-      </p>
-      <dl>
-        {columns.map((col, i) => (
-          <div key={col}>
-            <dt>{col}</dt>
-            <dd>{prompts[i]}</dd>
-          </div>
-        ))}
-      </dl>
-      <a
-        download="aureli-conversation-review.csv"
-        href={"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}
-      >
-        Download the blank worksheet (CSV) ↓
-      </a>
-    </div>
-  );
-}
-for (const a of articles)
-  add(
-    "/" + a.type + "/" + a.slug,
-    a.title,
-    a.summary,
-    <article>
-      <p>
-        By {a.author} · <time>{a.date}</time>
-      </p>
-      {a.paragraphs.map(([h, p]) => (
-        <div key={h}>
-          <h2>{h}</h2>
-          <p>{p}</p>
-        </div>
-      ))}
-      {a.slug === "choose-an-engagement" && <ConversationWorksheet />}
-      <RelatedPages urls={[...a.sources, ...a.related]} />
-    </article>,
-    a.type === "insights" ? "article" : "industry",
-  );
 add(
   actions.audit[0],
   "Free GTM audit",

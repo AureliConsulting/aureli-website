@@ -1,0 +1,354 @@
+.studio {
+  font-size: 1rem;
+}
+.studio .bar,
+.studio nav,
+.between,
+.filters,
+.invitation,
+.person,
+.postrow,
+.pair {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  flex-wrap: wrap;
+}
+.studio .bar {
+  justify-content: start;
+  padding-block: 1rem;
+}
+.studio-title {
+  font:
+    italic 1.5rem Instrument,
+    serif;
+  border-left: 1px solid var(--line);
+  padding-left: 1.3rem;
+}
+.studio nav {
+  margin-left: auto;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+.studio nav span {
+  color: var(--muted);
+  font-weight: 460;
+}
+.studio button:hover:not(.btn, .postrow),
+.studio nav [aria-current],
+.studio nav a:hover,
+.textlink {
+  text-decoration: underline;
+  text-underline-offset: 0.32em;
+  color: var(--green);
+}
+.studio button:disabled {
+  opacity: 0.57;
+  cursor: default;
+}
+.studio .btn {
+  font-size: 0.94rem;
+  padding: 0.86rem 1.05rem;
+}
+.studio .textlink {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.desk,
+.login {
+  width: min(89%, 1180px);
+  margin: clamp(2rem, 5vw, 4.6rem) auto 6rem;
+}
+.login {
+  max-width: 27rem;
+}
+.login h1,
+.desk > h1,
+.between h1 {
+  font-size: clamp(2.3rem, 4.5vw, 3.55rem);
+  margin: 0.55rem 0 1rem;
+}
+.login form,
+.login .textlink,
+.desk .filters,
+.invitation {
+  margin-top: 1.75rem;
+}
+.login .btn,
+.workspace aside .btn {
+  width: 100%;
+}
+.studio label {
+  display: block;
+  font-weight: 630;
+  letter-spacing: 0;
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+}
+.studio input:not([type="checkbox"]),
+.studio select,
+.studio textarea {
+  display: block;
+  margin-top: 0.38rem;
+  font:
+    400 1rem/1.5 Inter,
+    sans-serif;
+  width: 100%;
+  color: var(--ink);
+  background: #fffefa;
+  border: 1px solid #b4b3a8;
+  border-radius: 5px;
+  padding: 0.73rem 0.8rem;
+}
+.studio textarea {
+  resize: vertical;
+}
+.studio input[type="checkbox"] {
+  margin-right: 0.7rem;
+}
+.studio .banner {
+  text-align: center;
+  background: #dae9df;
+  padding: 0.65rem;
+}
+.studio .problem {
+  background: #f9e6db;
+  color: #762c14;
+}
+.between {
+  justify-content: space-between;
+}
+.filters {
+  border-bottom: 1px solid var(--line);
+  gap: 0.5rem 1.6rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.7rem;
+}
+.filters button {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+}
+.filters small {
+  margin-left: 0.2rem;
+}
+.filters [aria-pressed="true"] {
+  color: var(--green);
+  font-weight: 700;
+  box-shadow: 0 2px var(--green);
+}
+.studio .filters input[type="search"] {
+  width: 15rem;
+  margin: 0 0 0 auto;
+  padding: 0.52rem 0.85rem;
+}
+.studio small,
+.stamp {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.postrow,
+.person {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9rem 10rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  width: 100%;
+  padding: 1.5rem 0.6rem;
+}
+.postrow small,
+.person small {
+  display: block;
+  margin-top: 0.35rem;
+}
+.postrow strong {
+  font:
+    720 1.25rem/1.3 Manrope,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.postrow.labels {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding-block: 0.55rem;
+}
+button.postrow:hover {
+  background: var(--wash);
+}
+.badge {
+  display: inline-block;
+  justify-self: start;
+  background: var(--wash);
+  font-size: 0.8rem;
+  border-radius: 5px;
+  padding: 0.22rem 0.65rem;
+  font-weight: 600;
+}
+.badge.review {
+  background: #f2e7cf;
+  color: #76491b;
+}
+.badge.approved {
+  background: #dbeadf;
+  color: var(--green);
+}
+.badge.released {
+  background: var(--green);
+  color: white;
+}
+.invitation {
+  align-items: end;
+  padding: 1.5rem;
+  background: var(--wash);
+}
+.invitation label,
+.pair label {
+  flex: 1 1 11rem;
+  margin: 0;
+}
+.invitation .btn {
+  min-height: 3.08rem;
+}
+.invitecode,
+.snippet {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  margin-block: 1.25rem;
+  background: #fffefa;
+}
+.invitecode code {
+  user-select: all;
+}
+.invitecode button,
+.snippet button {
+  display: block;
+  margin-top: 1rem;
+}
+.person {
+  grid-template-columns: 1fr 5rem 10rem 5rem 5rem;
+}
+.editor {
+  margin-top: 2rem;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  gap: clamp(1.6rem, 4vw, 4rem);
+  align-items: start;
+}
+.workspace aside {
+  border-left: 1px solid var(--line);
+  padding-left: 1.6rem;
+  font-size: 0.94rem;
+}
+.workspace aside > * {
+  display: block;
+  margin: 0 0 1rem;
+}
+.workspace aside h3 {
+  margin-bottom: 0.1rem;
+}
+.workspace aside ul {
+  padding-left: 1rem;
+}
+.studio .headline {
+  font:
+    720 1.5rem/1.45 Manrope,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.studio .copy {
+  line-height: 1.78;
+  padding: 1.25rem;
+}
+.pair,
+.workspace details {
+  margin-bottom: 1.5rem;
+}
+.workspace summary {
+  font-size: 1.05rem;
+}
+.workspace h2 {
+  font-size: 2rem;
+}
+.workspace .pre,
+.note {
+  white-space: pre-wrap;
+}
+.note {
+  background: var(--wash);
+  padding: 1rem;
+}
+.snippet h3 {
+  color: var(--green);
+  margin: 0.6rem 0;
+}
+.proofsheet .story h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 58rem) and (min-height: 56rem) {
+  .workspace aside {
+    position: sticky;
+    top: 7rem;
+  }
+}
+@media (max-width: 58rem) {
+  .workspace {
+    grid-template-columns: 100%;
+  }
+  .workspace aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.4rem 0;
+  }
+  .studio header {
+    position: static;
+  }
+  .studio nav {
+    width: 100%;
+    gap: 0.75rem 1.05rem;
+  }
+  .postrow {
+    grid-template-columns: 1fr 7rem;
+  }
+  .postrow > span:last-child,
+  .postrow .stamp {
+    display: none;
+  }
+  .person {
+    grid-template-columns: 1fr auto;
+  }
+  .studio .filters input[type="search"] {
+    width: 100%;
+  }
+}
+@media (max-width: 36rem) {
+  .studio nav span,
+  .postrow.labels {
+    display: none;
+  }
+  .studio .bar,
+  .filters,
+  .postrow {
+    gap: 0.65rem;
+  }
+  .studio-title {
+    padding-left: 0.7rem;
+    font-size: 1.22rem;
+  }
+  .postrow {
+    grid-template-columns: 1fr;
+    padding: 1.35rem 0;
+  }
+  .person {
+    padding-inline: 0;
+  }
+  .studio .invitation label {
+    flex-basis: 100%;
+  }
+  .desk .row {
+    gap: 0.65rem;
+  }
+}

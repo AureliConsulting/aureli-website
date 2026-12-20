@@ -247,7 +247,18 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   );
   const titles = new Set(),
     descriptions = new Set();
-  assert.equal(pages.length, 16);
+  const articles = pages.filter((path) => path.startsWith("/insights/"));
+  assert.equal(pages.length - articles.length, 14);
+  assert.ok(
+    articles.includes("/insights/meeting-fees") &&
+      articles.includes("/insights/choose-an-engagement"),
+  );
+  const feed = await readFile("dist/feed.xml", "utf8");
+  assert.equal(feed.match(/<item>/g)?.length, articles.length);
+  for (const path of articles)
+    assert.ok(feed.includes("<link>" + site + path + "</link>"));
+  assert.ok(!pages.includes("/studio"));
+  assert.match(await html("/studio"), /noindex/);
   assert.ok(!pages.includes("/services/collaborative-implementation"));
   assert.ok(!pages.includes("/about"));
   assert.ok(!pages.includes("/withdraw"));

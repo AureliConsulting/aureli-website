@@ -4,6 +4,7 @@ export const entries = [
     type: "insights",
     author: "Aureli Consulting",
     date: "2026-12-19",
+    topic: "Pricing",
     slug: "meeting-fees",
     title: "When does a meeting earn a fee?",
     summary:
@@ -34,6 +35,7 @@ export const entries = [
     type: "insights",
     author: "Aureli Consulting",
     date: "2026-12-19",
+    topic: "Sales operations",
     slug: "choose-an-engagement",
     title: "Review your last ten sales conversations",
     summary:
@@ -70,8 +72,8 @@ export function published(list = entries) {
       item.summary &&
       item.author &&
       /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
-      item.sources?.length &&
-      item.related?.length &&
-      item.paragraphs?.length >= 2,
+      Array.isArray(item.sources) &&
+      Array.isArray(item.related) &&
+      item.paragraphs?.length >= 1,
   );
 }

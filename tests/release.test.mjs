@@ -16,6 +16,38 @@ import {
 } from "../shared/offer.mjs";
 import { published } from "../shared/editorial.mjs";
 import { verifiedBooking } from "../server/booking.mjs";
+import { releases } from "../scripts/blog.mjs";
+test("Vercel builds without a CMS database use the bundled articles", async () => {
+  const keys = [
+    "VERCEL_ENV",
+    "DATABASE_URL",
+    "CMS_PUBLIC_DATABASE_URL",
+    "CMS_STAGING_DATABASE_URL",
+    "CMS_STAGING_PUBLIC_DATABASE_URL",
+  ];
+  const original = Object.fromEntries(keys.map((key) => [key, process.env[key]]));
+  try {
+    for (const key of keys) delete process.env[key];
+    for (const env of ["production", "preview"]) {
+      process.env.VERCEL_ENV = env;
+      assert.deepEqual(
+        (await releases()).map((article) => article.slug).sort(),
+        published().map((article) => article.slug).sort(),
+      );
+    }
+    process.env.VERCEL_ENV = "production";
+    process.env.DATABASE_URL = "postgres://example.invalid/cms";
+    await assert.rejects(releases(), /Configure the CMS read-only database/);
+    process.env.VERCEL_ENV = "preview";
+    process.env.CMS_STAGING_DATABASE_URL = "postgres://example.invalid/cms-staging";
+    await assert.rejects(releases(), /Configure the CMS read-only database/);
+  } finally {
+    for (const key of keys) {
+      if (original[key] === undefined) delete process.env[key];
+      else process.env[key] = original[key];
+    }
+  }
+});
 test("calendar opens never establish a booking and retries count once", async () => {
   const queue = new Map();
   const deps = {

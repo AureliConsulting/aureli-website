@@ -12,7 +12,7 @@ export async function releases() {
       ? process.env.CMS_STAGING_PUBLIC_DATABASE_URL
       : process.env.CMS_PUBLIC_DATABASE_URL;
   if (
-    (env === "production" ||
+    ((env === "production" && process.env.DATABASE_URL) ||
       (env === "preview" && process.env.CMS_STAGING_DATABASE_URL)) &&
     !url
   )

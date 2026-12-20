@@ -11,7 +11,7 @@ Use Node 24 and npm from the repository root. The production build statically re
 
 ## Editorial access
 
-Read the [Studio deployment notes](editorial.md) before configuring a hosted build. The blog requires migration 002 and a separate read-only build connection for production. The Studio uses its own client bundle and staff sessions.
+Read the [Studio deployment notes](editorial.md) before configuring a hosted Studio. The public blog builds from the bundled articles until a CMS database is configured. Hosted Studio releases require migration 002 and a separate read-only build connection. The Studio uses its own client bundle and staff sessions.
 
 ## Form submissions
 

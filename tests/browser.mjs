@@ -1,6 +1,7 @@
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { writeFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { actions } from "../shared/offer.mjs";
 const base = "http://127.0.0.1:4180";
 const browser = await chromium.launch({
@@ -23,6 +24,18 @@ try {
     if (u.origin === base) return r.continue();
     outside.push([stage, u.hostname]);
     return r.abort();
+  });
+  const endpoint = "https://formspree.io/f/xzegjbol";
+  const cors = { "Access-Control-Allow-Origin": base };
+  const posted = [];
+  await p.route(endpoint, async (r) => {
+    assert.equal(r.request().method(), "POST");
+    assert.equal(r.request().headers().accept, "application/json");
+    const payload = await new Response(r.request().postDataBuffer(), {
+      headers: { "Content-Type": r.request().headers()["content-type"] },
+    }).formData();
+    posted.push(Object.fromEntries(payload));
+    await r.fulfill({ status: 200, headers: cors, json: { ok: true } });
   });
   await p.addInitScript(() => {
     window.audit = [];
@@ -182,6 +195,7 @@ try {
   await submit();
   assert.ok(await p.locator("#error-channels").innerText());
   assert.equal(await p.locator("[name=channels]:checked").count(), 0);
+  assert.equal(posted.length, 0);
   await click("[value=phone]");
   await fill("phone");
   await click("[value=phone]");
@@ -191,9 +205,26 @@ try {
   await fill("linkedin");
   await click("[value=cake]");
   await p.route(
-    "**/api/intake",
+    endpoint,
     (r) =>
-      r.fulfill({ status: 503, json: { error: "Temporary test failure" } }),
+      r.fulfill({
+        status: 422,
+        headers: cors,
+        json: { errors: [{ field: "email", message: "Check this email" }] },
+      }),
+    { times: 1 },
+  );
+  await submit();
+  assert.equal(await p.locator("#error-email").innerText(), "Check this email");
+  assert.equal(await p.locator("#email").getAttribute("aria-invalid"), "true");
+  await p.route(
+    endpoint,
+    (r) =>
+      r.fulfill({
+        status: 503,
+        headers: cors,
+        json: { error: "Temporary test failure" },
+      }),
     { times: 1 },
   );
   await submit();
@@ -201,6 +232,15 @@ try {
   await submit();
   const receipt = await p.locator("#status code").innerText();
   assert.equal(receipt.length, 64);
+  assert.equal(posted[0].kind, "demo");
+  assert.equal(posted[0].channels, "Personalized video, Cake");
+  assert.equal(posted[0].delivery, "linkedin");
+  assert.equal(posted[0].phone, undefined);
+  assert.equal(
+    posted[0].withdrawal_reference,
+    createHash("sha256").update(receipt).digest("hex"),
+  );
+  assert.ok(!JSON.stringify(posted[0]).includes(receipt));
   await p.evaluate(() => {
     Object.defineProperty(navigator, "clipboard", {
       value: {
@@ -220,7 +260,13 @@ try {
   await go("/withdraw");
   await p.fill("#code", receipt);
   await submit();
-  assert.match(await p.locator("#status").innerText(), /withdrawn/);
+  assert.match(
+    await p.locator("#status").innerText(),
+    /Withdrawal request received/,
+  );
+  assert.equal(posted[1].kind, "withdraw");
+  assert.equal(posted[1].withdrawal_reference, posted[0].withdrawal_reference);
+  assert.ok(!JSON.stringify(posted[1]).includes(receipt));
   stage = "withdrawn";
   await preferences("reject");
   for (const url of ["/free-prospect-list", "/book"]) {
@@ -233,6 +279,10 @@ try {
     assert.match(await p.locator("#status").innerText(), /saved/);
     assert.equal((await events()).length, 0);
   }
+  assert.deepEqual(
+    posted.map((payload) => payload.kind),
+    ["demo", "withdraw", "list", "audit"],
+  );
   log.forms =
     "demo consent, conditional validation, 503 recovery, private withdrawal, list and audit after rejection passed";
   await p.addInitScript(() =>

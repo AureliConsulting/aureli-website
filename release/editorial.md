@@ -25,7 +25,7 @@ Use a private, trusted HTTPS preview for remote team testing. Run [002.sql](../s
 | Purpose | Private Vercel preview | Approved production |
 | --- | --- | --- |
 | Exact Studio origin | `CMS_STAGING_ORIGIN` with scheme, no path or trailing slash | https://aureliconsulting.com |
-| Runtime | `CMS_STAGING_DATABASE_URL` | `DATABASE_URL` with the existing intake grants as well |
+| Runtime | `CMS_STAGING_DATABASE_URL` | `DATABASE_URL` |
 | Read-only build | `CMS_STAGING_PUBLIC_DATABASE_URL` | `CMS_PUBLIC_DATABASE_URL` |
 | Initial owner code | `CMS_STAGING_SETUP_TOKEN` | `CMS_SETUP_TOKEN` |
 | Optional agent | `CMS_STAGING_HERMES_TOKEN` | `HERMES_SEO_TOKEN` |

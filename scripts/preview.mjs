@@ -1,10 +1,7 @@
 import { createServer } from "node:http";
 import { createReadStream, statSync, mkdirSync } from "node:fs";
 import { resolve, sep } from "node:path";
-import { randomUUID } from "node:crypto";
-import { local, sandbox } from "../server/local.mjs";
-import { intake } from "../server/http.mjs";
-import { drain } from "../server/intake.mjs";
+import { local } from "../server/local.mjs";
 import { editorialRequest } from "../server/studio-http.mjs";
 import { previewStudio } from "../server/preview-studio.mjs";
 import { redirects } from "../shared/redirects.mjs";
@@ -12,7 +9,6 @@ mkdirSync(".local", { recursive: true });
 const db = await local(".local/review-db");
 const origin = "http://127.0.0.1:" + Number(process.env.PORT || 4180);
 const studio = await previewStudio(db, origin);
-const key = randomUUID();
 const types = {
   html: "text/html; charset=utf-8",
   css: "text/css",
@@ -27,20 +23,11 @@ const types = {
   txt: "text/plain",
   xml: "application/xml",
 };
-const tick = () =>
-  drain(db, sandbox).catch(() =>
-    console.error("Check local notification queue"),
-  );
-setInterval(tick, 10000).unref();
 createServer(async (req, res) => {
   const url = new URL(req.url, origin),
     path = url.pathname;
   res.setHeader("X-Robots-Tag", "noindex");
   if (path === "/api/studio") return editorialRequest(req, res, studio);
-  if (path === "/api/intake") {
-    await intake(req, res, { origin, ip: "loopback", key, db: () => db });
-    return tick();
-  }
   if (!["GET", "HEAD"].includes(req.method)) {
     res.writeHead(405);
     return res.end();

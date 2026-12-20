@@ -12,7 +12,7 @@ const notices = {
   demo: "We use your business details to prepare your demo and record your contact choices.",
   list: "We use your contact details and targeting criteria to research and deliver your list.",
   withdraw:
-    "We check your code against our records and log a withdrawal if it matches an active demo.",
+    "We use your code to identify your demo and process your request to withdraw permission.",
 };
 export function Form({ kind }: { kind: keyof typeof forms }) {
   const field = (name: string, conditional = false) => {
@@ -75,7 +75,7 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
       data-kind={kind}
       data-version={version}
       className="panel"
-      action="/api/intake"
+      action="https://formspree.io/f/xzegjbol"
       method="post"
       noValidate
     >
@@ -95,7 +95,7 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
         <input
           type="text"
           hidden
-          name="middleName"
+          name="_gotcha"
           autoComplete="off"
           tabIndex={-1}
         />
@@ -130,7 +130,7 @@ export function Form({ kind }: { kind: keyof typeof forms }) {
             </p>
           </>
         )}
-        <button className="btn" type="submit">
+        <button className="btn" type="submit" disabled>
           {
             {
               demo: "Request my demo",

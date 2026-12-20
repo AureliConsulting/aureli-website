@@ -1,6 +1,7 @@
 import "./style.css";
 import "./blog.css";
 import { actions, meetingCosts } from "../../shared/offer.mjs";
+import { validate } from "../../shared/intake.mjs";
 const get = <T extends HTMLElement = HTMLElement>(s: string) =>
   document.querySelector<T>(s)!;
 const all = (s: string) => document.querySelectorAll<HTMLElement>(s);
@@ -164,6 +165,35 @@ if (form) {
   const receipt = Array.from(crypto.getRandomValues(new Uint8Array(32)), (v) =>
     v.toString(16).padStart(2, "0"),
   ).join("");
+  async function reference(code: string) {
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(code),
+    );
+    return Array.from(new Uint8Array(digest), (v) =>
+      v.toString(16).padStart(2, "0"),
+    ).join("");
+  }
+  function showErrors(errors: object) {
+    const messages = [];
+    for (const [name, message] of Object.entries(errors)) {
+      if (typeof message !== "string") continue;
+      const label = document.getElementById("error-" + name);
+      const field = form.elements.namedItem(name);
+      if (
+        label &&
+        (field instanceof HTMLElement || field instanceof RadioNodeList)
+      ) {
+        label.textContent = message;
+        const input = field instanceof RadioNodeList ? field[0] : field;
+        if (input instanceof HTMLElement)
+          input.setAttribute("aria-invalid", "true");
+      } else messages.push(message);
+    }
+    status.textContent =
+      messages.join(" ") || "Check the highlighted fields and try again.";
+    (get("[aria-invalid=true]") || status).focus();
+  }
   function options() {
     if (kind !== "demo") return;
     const values = new FormData(form),
@@ -189,45 +219,80 @@ if (form) {
     e.preventDefault();
     if (submit.disabled) return;
     const data = new FormData(form);
-    submit.disabled = true;
-    status.textContent = "Saving your request…";
-    form.setAttribute("aria-busy", "true");
     all(".error").forEach((el) => (el.textContent = ""));
     all("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    const validation = validate({
+      ...Object.fromEntries(data),
+      channels: data.getAll("channels"),
+      kind,
+      version: form.dataset.version,
+      receipt,
+    });
+    if (Object.keys(validation.errors).length) {
+      showErrors(validation.errors);
+      return;
+    }
+    submit.disabled = true;
+    status.textContent = "Sending your request…";
+    form.setAttribute("aria-busy", "true");
     try {
-      const response = await fetch("/api/intake", {
+      const payload = new FormData();
+      const fields = validation.data as Record<string, string>;
+      for (const [name, value] of Object.entries(fields)) {
+        if (name !== "code") payload.set(name, value);
+      }
+      payload.set("kind", kind);
+      payload.set("request_reference", await reference(receipt));
+      payload.set("_gotcha", String(data.get("_gotcha") || ""));
+      if (validation.permissions) {
+        payload.set("channels", validation.permissions.labels.join(", "));
+        payload.set("permission", validation.permissions.wording);
+        payload.set("permission_version", validation.permissions.version);
+        payload.set(
+          "withdrawal_reference",
+          String(payload.get("request_reference")),
+        );
+      }
+      if (kind === "withdraw") {
+        payload.set("withdrawal_reference", await reference(fields.code));
+      }
+      const response = await fetch(form.action, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...Object.fromEntries(data),
-          channels: data.getAll("channels"),
-          kind,
-          version: form.dataset.version,
-          receipt,
-        }),
+        headers: { Accept: "application/json" },
+        body: payload,
         signal: AbortSignal.timeout(15000),
       });
-      const result = await response.json();
-      if (!response.ok || !result.ok) {
-        status.textContent =
-          result.error ||
-          (result.errors
-            ? "Check the highlighted fields and try again."
-            : "Request unavailable. Try again or contact us.");
-        for (const [name, message] of Object.entries(result.errors || {})) {
-          const label = document.getElementById("error-" + name);
-          if (!label) continue;
-          label.textContent = String(message);
-          get('[name="' + name + '"]').setAttribute("aria-invalid", "true");
+      if (!response.ok) {
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 429) {
+          status.textContent =
+            "Too many requests. Wait a moment and try again.";
+          status.focus();
+        } else if (Array.isArray(result.errors) && result.errors.length) {
+          showErrors(
+            Object.fromEntries(
+              result.errors.map(
+                (error: { field?: string; message: string }, index: number) => [
+                  error.field || `form-${index}`,
+                  error.message,
+                ],
+              ),
+            ),
+          );
+        } else {
+          status.textContent =
+            typeof result.error === "string"
+              ? result.error
+              : "Request unavailable. Try again or contact us.";
+          status.focus();
         }
-        (get("[aria-invalid=true]") || status).focus();
         return;
       }
       event("request_saved", kind, true);
       get("#inputs").hidden = true;
       status.textContent =
         kind === "withdraw"
-          ? "If this code matched an active demonstration, permission has been withdrawn. Contact us if you need help."
+          ? "Withdrawal request received. We’ll match your code to our records and process your request."
           : kind === "audit"
             ? "Request saved. Your audit is pending confirmation. No time has been booked."
             : kind === "list"
@@ -264,11 +329,12 @@ if (form) {
       status.focus();
     } catch {
       status.textContent =
-        "We couldn’t confirm your request. Retry here to avoid duplicates, or contact us.";
+        "We couldn’t confirm your request. Try again or contact us.";
       status.focus();
     } finally {
       submit.disabled = false;
       form.removeAttribute("aria-busy");
     }
   };
+  submit.disabled = false;
 }

@@ -24,7 +24,7 @@ The [critique](site-critique.md) describes the site before this pass. The homepa
 - [Score review](score-review.md) · [Scoring workbook data](scorecard.csv)
 - [Blog](http://127.0.0.1:4180/insights) · [Studio](http://127.0.0.1:4180/studio) · [Team access, release process and Hermes integration](editorial.md)
 
-**Hold publication.** Five audit findings remain blocked. COM-02 concerns the recorded fee conflict. COM-07 requires evidence release clearance. ANA-02 requires verified booking and CRM wiring. SEO-01 and SEO-02 need the approved deployment, domain and certificate checks. Separately provision production database and notifications, finish the privacy and legal review, and confirm manual fulfillment ownership. The unsupported Motogistics number is withheld. These are not conditions for opening the local review.
+**Hold publication.** Five audit findings remain blocked. COM-02 concerns the recorded fee conflict. COM-07 requires evidence release clearance. ANA-02 requires verified booking and CRM wiring. SEO-01 and SEO-02 need the approved deployment, domain and certificate checks. Separately provision the production Studio database, verify Formspree delivery, finish the privacy and legal review, and confirm manual fulfillment ownership. The unsupported Motogistics number is withheld. These are not conditions for opening the local review.
 
 ## Screenshots from the earlier dark design
 
@@ -40,7 +40,7 @@ The earlier audit measured 13,365 px height at 390. Incoming local work had redu
 
 ## Files and routes
 
-- [Release components](../src/release/) own markup, typography, forms, consent, accessible media and client controls. [Commercial records](../shared/offer.mjs) drive both server and browser. [Build](../scripts/build.mjs) emits a separate static HTML file and social preview per route. [Preview](../scripts/preview.mjs) serves the candidate and sandbox. [API](../api/) and [server](../server/) implement intake, PostgreSQL, notification leases and worker.
+- [Release components](../src/release/) own markup, typography, forms, consent, accessible media and client controls. [Commercial records](../shared/offer.mjs) drive both server and browser. [Build](../scripts/build.mjs) emits a separate static HTML file and social preview per route. [Preview](../scripts/preview.mjs) serves the candidate and Studio sandbox. Public forms submit directly to Formspree. [API](../api/) and [server](../server/) implement the PostgreSQL-backed editorial Studio.
 - Retain /, /services, /case-studies and /book. Redirect /about permanently to /contact, where the team and capacity information now lives. The six /projects/wf-001 through wf-006 entries use the [permanent redirect map](../shared/redirects.mjs) with context-specific anchors. Legacy homepage targets include #hero, #systems, #process, #why-aureli, #bottlenecks, #proof, #fit, #case-studies, #faq and #final-cta.
 - Redirect /services/collaborative-implementation to /services#collaborative-implementation.
 - Add /services/managed-outbound, /services/gtm-engineering, /pricing, /contact, /faq, /insights, /insights/meeting-fees, /insights/choose-an-engagement, /test-aureli, /free-prospect-list, /privacy and /terms. Exclude /withdraw and the 404 template from indexing. Dist contains no legacy employee screenshots, project exports, personal research records or audit files.

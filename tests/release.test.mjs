@@ -1,11 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { mkdtemp, readFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { local } from "../server/local.mjs";
-import { validate, submit, drain } from "../server/intake.mjs";
-import { intake } from "../server/http.mjs";
+import { readFile } from "node:fs/promises";
+import { validate } from "../shared/intake.mjs";
 import {
   guarantee,
   meetingCosts,
@@ -149,82 +146,13 @@ test("only permission-dependent details accepted", () => {
       );
     }
 });
-test("stored, deduplicated, independently retried and withdrawn", async () => {
-  const directory = await mkdtemp(tmpdir() + "/aureli-synthetic-");
-  let db = await local(directory);
-  try {
-    const save = (b) => submit(db, b, "synthetic", "test");
-    const result = await Promise.all([save(demo), save(demo)]);
-    assert.deepEqual(result, [
-      [200, { ok: true }],
-      [200, { ok: true }],
-    ]);
-    assert.equal((await save({ ...demo, name: "Altered" }))[0], 409);
-    await db.close();
-    db = await local(directory);
-    const records = await db.query("select * from requests");
-    assert.equal(records.length, 1);
-    assert.equal(records[0].permission.version, version);
-    assert.ok(records[0].permission.foodConfirmationRequired);
-    assert.ok(records[0].received_at);
-    assert.ok(!JSON.stringify(records).includes(demo.receipt));
-    await drain(db, async () => {
-      throw Error("provider failure");
-    });
-    assert.equal(
-      (await db.query("select attempts from notifications"))[0].attempts,
-      1,
-    );
-    const inbox = [];
-    await drain(db, async (item) => inbox.push(item));
-    assert.equal(inbox.length, 0);
-    await db.query("update notifications set available_at=now()");
-    for (let i = 0; i < 2; i++)
-      await drain(db, async (item) => inbox.push(item));
-    assert.equal(inbox.length, 1);
-    assert.deepEqual(Object.keys(inbox[0]), ["id", "request", "event", "kind"]);
-    for (let i = 0; i < 2; i++)
-      await save({ kind: "withdraw", receipt: token(), code: demo.receipt });
-    assert.ok(
-      (await db.query("select withdrawn_at from requests"))[0].withdrawn_at,
-    );
-    assert.equal((await db.query("select id from notifications")).length, 2);
-    await db.query("ALTER TABLE notifications RENAME TO paused");
-    await assert.rejects(save({ ...demo, receipt: token() }));
-    assert.equal((await db.query("select * from requests")).length, 1);
-    await db.query("ALTER TABLE paused RENAME TO notifications");
-    for (let i = 0; i < 31; i++) await save(demo);
-    assert.equal((await save(demo))[0], 429);
-  } finally {
-    await db.close();
-  }
-});
-test("no false acknowledgement in outage, cross-site POST rejected", async () => {
-  const req = {
-    method: "POST",
-    body: demo,
-    headers: { origin: site, "content-type": "application/json" },
-  };
-  const res = {
-    writeHead(code) {
-      this.code = code;
-    },
-    end(s) {
-      this.body = s;
-    },
-  };
-  const config = {
-    db: () => {
-      throw Error("private outage details");
-    },
-    origin: site,
-  };
-  await intake(req, res, config);
-  assert.equal(res.code, 503);
-  assert.doesNotMatch(res.body, /private|person/);
-  req.headers.origin = "https://example.invalid";
-  await intake(req, res, config);
-  assert.equal(res.code, 403);
+test("demo permission and withdrawal code validation", () => {
+  const result = validate(demo);
+  assert.equal(result.permissions.version, version);
+  assert.ok(result.permissions.foodConfirmationRequired);
+  const withdrawal = { kind: "withdraw", receipt: token(), code: demo.receipt };
+  assert.deepEqual(validate(withdrawal).errors, {});
+  assert.ok(validate({ ...withdrawal, code: "invalid" }).errors.code);
 });
 const html = (path) =>
   readFile("dist" + (path === "/" ? "/index" : path) + ".html", "utf8");
@@ -335,6 +263,10 @@ test("public HTML contains approved pricing, evidence, calls and unique metadata
   ]) {
     const form = (await html(path)).split("<form ")[1];
     assert.match(form.split("<input")[0], /href="\/privacy#collection"/);
+    assert.match(
+      form.split(">")[0],
+      /action="https:\/\/formspree\.io\/f\/xzegjbol"/,
+    );
   }
   const results = await html("/case-studies");
   assert.ok(results.includes(facts.media));

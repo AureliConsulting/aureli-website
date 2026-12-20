@@ -32,9 +32,10 @@ export function PrivacyPolicy() {
       </p>
       <p>
         For a Test Aureli demonstration, you can also{" "}
-        <a href="/withdraw">withdraw permission with your private code</a>.
-        Withdrawing stops future demo activity. To delete a record or opt out of
-        prospect lists, email us.
+        <a href="/withdraw">withdraw permission with your private code</a>. We
+        review withdrawal requests and stop future demo activity for the
+        matching record. To delete a record or opt out of prospect lists, email
+        us.
       </p>
       <h2 id="collection">Notice at collection</h2>
       <p>
@@ -71,10 +72,10 @@ export function PrivacyPolicy() {
         <li>
           <strong>Technical and activity data.</strong> Your browser sends
           network and device information, including an IP address, requested
-          page and browser headers, to deliver and protect the site. We use an
-          hourly identifier derived from the network address to limit form
-          abuse. We store privacy choices on your device. Optional activity
-          measurements are described <a href="#tracking">below</a>.
+          page and browser headers, to deliver and protect the site. We use
+          Formspree’s spam filtering to help prevent submission abuse. We store
+          privacy choices on your device. Optional activity measurements are
+          described <a href="#tracking">below</a>.
         </li>
       </ul>
       <p>
@@ -111,10 +112,10 @@ export function PrivacyPolicy() {
       <p>
         Providers that host and secure our site, store records, handle business
         email and manage scheduling may process the details needed for those
-        tasks. Internal request alerts contain references, the request type and
-        its status. Verification providers can receive business contacts to
-        check accuracy. Mailing and delivery providers may receive your name,
-        business address and delivery instructions for a requested item.
+        tasks. We use Formspree to receive form submissions and deliver them to
+        our team. Verification providers can receive business contacts to check
+        accuracy. Mailing and delivery providers may receive your name, business
+        address and delivery instructions for a requested item.
       </p>
       <p>
         We may disclose information to comply with a lawful request, protect
@@ -129,8 +130,8 @@ export function PrivacyPolicy() {
         hashes to manage access. The studio uses a sign-in cookie that expires
         after 12 hours. We use a hash of the network address to limit repeated
         sign-in attempts. Account records, review notes and revision history
-        identify who changed or approved an article. We keep these records
-        until manually removed. A released article shows its public byline.
+        identify who changed or approved an article. We keep these records until
+        manually removed. A released article shows its public byline.
       </p>
       <h2 id="tracking">Browser storage and tracking</h2>
       <p>
@@ -168,10 +169,9 @@ export function PrivacyPolicy() {
         We may keep records required by law or needed to resolve a claim.
       </p>
       <p>
-        Page events disappear when you leave or reload the page. Form abuse
-        counters expire after one hour and are cleared on a subsequent request.
-        Separate provider logs and backups follow the applicable provider’s
-        retention settings.
+        Page events disappear when you leave or reload the page. Provider logs,
+        form submissions and backups follow the applicable provider’s retention
+        settings.
       </p>
       <h2 id="rights">California privacy requests</h2>
       <p>
